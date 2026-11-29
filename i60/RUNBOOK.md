@@ -5,6 +5,10 @@
 - Goal is views + money, not 1–2K views. Inside 60: human-body 3D Shorts ("How your heart/eye/stomach works", series slug
   b###-...) get ~10x the views of machine Shorts on YouTube — prefer them. Money Machine Files (long, business) is the
   main earner. Owner said: no need to ask permission for content decisions; just do what is likely to go viral.
+- Body series ("series": "body", slugs b004+ are "todo" without a date): when production runs, make these FIRST.
+  Give each finished one publish_at = the earliest publish_at of a not-yet-uploaded (ready/todo) machine Short, and shift
+  that machine Short and all later non-uploaded Inside 60 items by +1 day. Examples: shorts/b001-human-heart (scene.js).
+  Keep body content clean: no gore, no surgery blood, no reproductive organs.
 
 # >>> PRODUCTION PAUSED (28 Nov, owner approved in main chat) <<<
 Enough videos are stored (Inside 60 until ~25 Mar 2027, Money Machine Files until ~24 Apr 2027) and the owner's

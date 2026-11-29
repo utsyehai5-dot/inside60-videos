@@ -1902,5 +1902,155 @@
   "status": "ready",
   "publish_at": "2026-12-07T17:05:00Z",
   "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/5c13b299a57ec69f3fedbc5d40fa34b67a9b6bfb/i60/up/b003-human-stomach.mp4"
+ },
+ {
+  "slug": "b004-lungs",
+  "topic": "Lungs",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b005-brain",
+  "topic": "Brain",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b006-kidneys",
+  "topic": "Kidneys",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b007-liver",
+  "topic": "Liver",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b008-ears-hearing",
+  "topic": "Ears (hearing)",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b009-nose-smell",
+  "topic": "Nose (smell)",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b010-tongue-taste",
+  "topic": "Tongue (taste)",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b011-muscles",
+  "topic": "Muscles",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b012-bones",
+  "topic": "Bones",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b013-red-blood-cells",
+  "topic": "Red blood cells",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b014-white-blood-cells-immune-system",
+  "topic": "White blood cells (immune system)",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b015-sneeze",
+  "topic": "Sneeze",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b016-hiccups",
+  "topic": "Hiccups",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b017-sweat",
+  "topic": "Sweat",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b018-teeth",
+  "topic": "Teeth",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b019-vocal-cords",
+  "topic": "Vocal cords",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b020-goosebumps",
+  "topic": "Goosebumps",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b021-how-a-cut-heals",
+  "topic": "How a cut heals",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b022-how-a-broken-bone-heals",
+  "topic": "How a broken bone heals",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b023-fever",
+  "topic": "Fever",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b024-vaccines",
+  "topic": "Vaccines",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b025-small-intestine",
+  "topic": "Small intestine",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b026-skin",
+  "topic": "Skin",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b027-blood-clotting",
+  "topic": "Blood clotting",
+  "status": "todo",
+  "series": "body"
+ },
+ {
+  "slug": "b028-heartbeat-electricity-pacemaker-cells",
+  "topic": "Heartbeat electricity (pacemaker cells)",
+  "status": "todo",
+  "series": "body"
  }
 ]
