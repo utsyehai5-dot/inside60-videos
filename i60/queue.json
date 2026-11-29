@@ -86,9 +86,11 @@
  {
   "slug": "s011-induction-cooktop",
   "topic": "Induction cooktop",
-  "status": "ready",
+  "status": "done",
   "publish_at": "2026-12-02T17:05:00Z",
-  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/f9f1580c38abd4843f26a7adfc91264cd7089639/i60/up/s011-induction-cooktop.mp4"
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/f9f1580c38abd4843f26a7adfc91264cd7089639/i60/up/s011-induction-cooktop.mp4",
+  "video_id": "bDo5P4Lw3Y4",
+  "uploaded_on": "2026-11-29"
  },
  {
   "slug": "s012-light-bulb--led",
