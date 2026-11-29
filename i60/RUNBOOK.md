@@ -64,7 +64,7 @@ INSIDE 60 header, countdown ring, numbered step pill, big yellow stat, word-by-w
    connection_id `021daa39-8c3c-859c-8b0f-225fcc754083` (= Inside 60 channel — NOT the other one).
    Host first: copy mp4 to `i60/up/<slug>.mp4`, `git add -f`, commit, push, URL
    https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/main/i60/up/<slug>.mp4
-   Params: title, description, tags, privacy_status "private", publish_at (queue value), made_for_kids false,
+   Params: title, description, tags, privacy_status "private", publish_at (queue value), made_for_kids false, public_stats_viewable "false" (owner: like count hamesha OFF — "Show how many viewers like this video" untick),
    category_id "28", default_language "en", default_audio_language "en". (2 Zapier tasks per upload.)
 5. Before deleting, save a permanent link for the Instagram/Facebook poster: `git rev-parse HEAD` of the commit that
    added the file → store in the queue item as

@@ -70,7 +70,7 @@ Owner talks Roman Urdu; videos are English.
    connection_id `023660ab-5fa1-861f-ba28-80d0e01e0df9` (= Money Machine Files; verify title once with
    GET channels?mine=true if unsure). Host the file first: copy to `mmf/up/`, `git add -f`, commit, push,
    use https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/main/mmf/up/<file>.
-   Params: privacy_status "private", publish_at (UTC Z), made_for_kids false, category_id "27",
+   Params: privacy_status "private", publish_at (UTC Z), made_for_kids false, public_stats_viewable "false" (owner: like count hamesha OFF), category_id "27",
    default_language "en", default_audio_language "en", tags, description (replace {CHAPTERS} with out/chapters.txt).
    Long video: also pass thumbnail = raw URL of the _thumb.png (if it errors, retry without thumbnail and note it).
    Shorts: description must include the long video's link https://youtu.be/<id from the long upload>.
