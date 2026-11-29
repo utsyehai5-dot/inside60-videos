@@ -1,0 +1,14 @@
+{
+ "title": "How Your Eye Works in 60 Seconds 👁️🧠 #shorts",
+ "description": "Your eye actually sees the world upside down. The clear cornea bends incoming light, the iris adjusts the pupil, and a flexible lens focuses it onto the retina, where about 120 million rods and 6 million cones turn light into electrical signals. The optic nerve sends them to your brain, which flips the image the right way up. Follow Inside 60 for a new \"how it works\" explained in 60 seconds.\n\n#eye #humanbody #howitworks",
+ "tags": ["how the eye works", "human eye", "eye animation", "3d eye", "retina", "rods and cones", "vision", "human body", "biology", "how it works", "inside 60", "shorts"],
+ "steps": [
+  {"label": "Upside Down", "text": "Your eye actually sees the whole world *upside down*."},
+  {"label": "Cornea", "text": "Light first hits the *cornea*, a clear dome that does most of the bending."},
+  {"label": "Pupil", "text": "The colored *iris* squeezes the pupil smaller in bright light, and opens it wide in the dark."},
+  {"label": "Lens", "text": "Behind it, a soft *lens* changes shape to focus near or far."},
+  {"label": "Retina", "text": "The light lands upside down on the *retina*, covered in light-sensing cells.", "stat": "126 MILLION", "statsub": "RODS + CONES"},
+  {"label": "Brain", "text": "The *optic nerve* carries the signal to your brain, which *flips* the picture right side up."},
+  {"label": "Recap", "text": "Bend, focus, sense, *flip*. Follow Inside 60 for more."}
+ ]
+}

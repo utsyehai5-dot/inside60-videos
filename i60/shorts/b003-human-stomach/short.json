@@ -1,0 +1,14 @@
+{
+ "title": "How Your Stomach Works in 60 Seconds 🍔🧪 #shorts",
+ "description": "Your stomach is full of acid as strong as pH 1.5, so why doesn't it digest itself? Muscle walls churn food about three times a minute, acid and the enzyme pepsin break it down, a thick layer of mucus protects the wall, and the lining renews itself every few days. Then the pylorus valve lets the soup into your intestine a little at a time. Follow Inside 60 for a new \"how it works\" explained in 60 seconds.\n\n#stomach #digestion #howitworks",
+ "tags": ["how the stomach works", "stomach", "digestion", "stomach acid", "3d animation", "digestive system", "human body", "biology", "how it works", "inside 60", "shorts"],
+ "steps": [
+  {"label": "Acid Bath", "text": "Your stomach is full of *acid*, as strong as pH 1.5. So why doesn't it digest itself?", "stat": "pH 1.5", "statsub": "STOMACH ACID"},
+  {"label": "Swallow", "text": "Food slides down your *esophagus*, and a ring of muscle *snaps shut* behind it."},
+  {"label": "Churn", "text": "Muscle walls *squeeze* about three times a minute, mashing food into a thick *soup*.", "stat": "3x", "statsub": "SQUEEZES A MINUTE"},
+  {"label": "Acid + Enzyme", "text": "Glands pour in *acid* and an enzyme called *pepsin* that breaks down protein."},
+  {"label": "Shield", "text": "A thick layer of *mucus* guards the wall, and the lining *rebuilds itself* every few days.", "stat": "3–5 DAYS", "statsub": "NEW LINING"},
+  {"label": "Release", "text": "Then a small valve, the *pylorus*, lets the soup into your intestine, a little at a time."},
+  {"label": "Recap", "text": "Squeeze, dissolve, protect, *release*. Follow Inside 60 for more."}
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "title": "How Your Heart Works in 60 Seconds ❤️🫀 #shorts",
+ "description": "Your heart beats about 100,000 times a day and pumps around 2,000 gallons of blood. It is really two pumps side by side: the right side sends blood to your lungs for oxygen, the left side blasts it out to your whole body, and one-way valves snapping shut make the lub-dub sound. Follow Inside 60 for a new \"how it works\" explained in 60 seconds.\n\n#heart #humanbody #howitworks",
+ "tags": ["how the heart works", "human heart", "heart animation", "3d heart", "blood flow", "heart valves", "human body", "biology", "how it works", "inside 60", "shorts"],
+ "steps": [
+  {"label": "Your Heart", "text": "Your heart beats about *100,000* times a day, and you never have to tell it to.", "stat": "100,000", "statsub": "BEATS A DAY"},
+  {"label": "Two Pumps", "text": "It's really *two pumps* side by side. Right side for the lungs, left side for the body."},
+  {"label": "Fill", "text": "Used, *blue* blood flows into the top chamber, then drops into the one below."},
+  {"label": "Lungs", "text": "One squeeze sends it to your *lungs*, where it dumps carbon dioxide and grabs fresh *oxygen*."},
+  {"label": "Body", "text": "Now bright *red*, it returns to the left side, and the strongest chamber *blasts* it to your whole body.", "stat": "2,000", "statsub": "GALLONS A DAY"},
+  {"label": "Lub-Dub", "text": "One-way *valves* snap shut behind the blood. That's the *lub-dub* you hear."},
+  {"label": "Recap", "text": "Fill, squeeze, lungs, *body*. Follow Inside 60 for more."}
+ ]
+}

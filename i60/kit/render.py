@@ -24,7 +24,7 @@ def voice():
     import edge_tts, edge_tts.communicate as c
     ca = os.path.expanduser("~/.ccr/ca-bundle.crt")
     if os.path.exists(ca):
-        c._SSL_CTX = ssl.create_default_context(cafile=ca)
+        c._SSL_CTX = c.SSL_CTX = ssl.create_default_context(cafile=ca)  # edge-tts <7 / >=7
 
     async def one(i, text):
         mp3 = os.path.join(OUT, f"v{i:02d}.mp3"); js = mp3 + ".words.json"

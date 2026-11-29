@@ -1,3 +1,11 @@
+# >>> OWNER RULES (29 Nov 2026) <<<
+- HALAL ONLY: never make topics about haram things — gambling/casinos/betting, alcohol/beer/wine brands, pork,
+  interest-based lending/credit cards as a product, nudity/reproductive anatomy, or any
+  indecent content. When unsure, skip the topic.
+- Goal is views + money, not 1–2K views. Inside 60: human-body 3D Shorts ("How your heart/eye/stomach works", series slug
+  b###-...) get ~10x the views of machine Shorts on YouTube — prefer them. Money Machine Files (long, business) is the
+  main earner. Owner said: no need to ask permission for content decisions; just do what is likely to go viral.
+
 # >>> PRODUCTION PAUSED (28 Nov, owner approved in main chat) <<<
 Enough videos are stored (Inside 60 until ~25 Mar 2027, Money Machine Files until ~24 Apr 2027) and the owner's
 Claude usage limit was being hit, which made uploads and Instagram posts fail. Until the owner says otherwise:
