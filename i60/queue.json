@@ -77,9 +77,11 @@
  {
   "slug": "s010-electric-kettle",
   "topic": "Electric kettle",
-  "status": "ready",
+  "status": "done",
   "publish_at": "2026-12-01T17:05:00Z",
-  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/fc0fcf018fbe57ce73b78417bb67f2caa3d269d4/i60/up/s010-electric-kettle.mp4"
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/fc0fcf018fbe57ce73b78417bb67f2caa3d269d4/i60/up/s010-electric-kettle.mp4",
+  "video_id": "UTmIg7Uce8o",
+  "uploaded_on": "2026-11-29"
  },
  {
   "slug": "s011-induction-cooktop",
