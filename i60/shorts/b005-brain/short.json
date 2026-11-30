@@ -1,0 +1,14 @@
+{
+ "title": "How Your Brain Works in 60 Seconds 🧠⚡ #shorts",
+ "description": "Your brain is about 2% of your body weight but burns about 20% of its energy. Inside, roughly 86 billion neurons pass electric pulses along their wires and chemical messengers across tiny gaps, with the fastest signals racing at up to 268 mph. Follow Inside 60 for a new \"how it works\" explained in 60 seconds.\n\n#brain #humanbody #howitworks",
+ "tags": ["how the brain works", "human brain", "brain animation", "3d brain", "neurons", "synapse", "nervous system", "human body", "biology", "how it works", "inside 60", "shorts"],
+ "steps": [
+  {"label": "Your Brain", "text": "Your brain is only about *2%* of your weight, but it burns about *20%* of your energy.", "stat": "20%", "statsub": "OF YOUR ENERGY"},
+  {"label": "Neurons", "text": "Inside are about *86 billion* nerve cells called *neurons*.", "stat": "86 BILLION", "statsub": "NEURONS"},
+  {"label": "Spark", "text": "A neuron fires an *electric pulse* down a long wire called the *axon*."},
+  {"label": "Synapse", "text": "At the end, it releases *chemical messengers* across a tiny gap to the next cell."},
+  {"label": "Speed", "text": "The fastest signals race at up to *268 mph*, so you react in a *blink*.", "stat": "268 MPH", "statsub": "TOP SIGNAL SPEED"},
+  {"label": "Teamwork", "text": "Different areas handle different jobs, like *vision* at the back and *planning* at the front."},
+  {"label": "Recap", "text": "Spark, cross, connect, *think*. Follow Inside 60 for more."}
+ ]
+}
