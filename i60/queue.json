@@ -1922,10 +1922,12 @@
  {
   "slug": "b005-brain",
   "topic": "Brain",
-  "status": "ready",
+  "status": "done",
   "series": "body",
   "publish_at": "2026-12-09T17:05:00Z",
-  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/c8ce64d2d12ac0151fb7ea8dfcd3b975e0303c7b/i60/up/b005-brain.mp4"
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/c8ce64d2d12ac0151fb7ea8dfcd3b975e0303c7b/i60/up/b005-brain.mp4",
+  "video_id": "7Ncwc0qtYNI",
+  "uploaded_on": "2026-11-30"
  },
  {
   "slug": "b006-kidneys",
