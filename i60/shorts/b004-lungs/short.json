@@ -1,0 +1,14 @@
+{
+ "title": "How Your Lungs Work in 60 Seconds 🫁💨 #shorts",
+ "description": "You take about 20,000 breaths a day without thinking. A dome-shaped muscle, the diaphragm, pulls air down a branching tree of tubes into about 480 million tiny air sacs, where oxygen slips into your blood and carbon dioxide slips out. Follow Inside 60 for a new \"how it works\" explained in 60 seconds.\n\n#lungs #humanbody #howitworks",
+ "tags": ["how the lungs work", "human lungs", "lungs animation", "3d lungs", "breathing", "alveoli", "diaphragm", "human body", "biology", "how it works", "inside 60", "shorts"],
+ "steps": [
+  {"label": "Your Lungs", "text": "You take about *20,000* breaths a day, and you almost never think about it.", "stat": "20,000", "statsub": "BREATHS A DAY"},
+  {"label": "Diaphragm", "text": "A dome muscle under your lungs, the *diaphragm*, pulls down. Your chest grows, and air *rushes in*."},
+  {"label": "Airways", "text": "Air flows down your *windpipe*, then splits into smaller and smaller *branches*."},
+  {"label": "Air Sacs", "text": "The branches end in about *480 million* tiny air sacs called *alveoli*.", "stat": "480M", "statsub": "TINY AIR SACS"},
+  {"label": "The Swap", "text": "Each sac is wrapped in blood vessels. *Oxygen* slips into the blood, and *carbon dioxide* slips out."},
+  {"label": "Breathe Out", "text": "Then the diaphragm relaxes, your lungs spring back, and the used air *flows out*."},
+  {"label": "Recap", "text": "Pull, branch, swap, *breathe out*. Follow Inside 60 for more."}
+ ]
+}
