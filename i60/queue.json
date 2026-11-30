@@ -1912,10 +1912,12 @@
  {
   "slug": "b004-lungs",
   "topic": "Lungs",
-  "status": "ready",
+  "status": "done",
   "series": "body",
   "publish_at": "2026-12-08T17:05:00Z",
-  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/8aebd3e0b41f150e98f7e48249d812431f9e7823/i60/up/b004-lungs.mp4"
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/8aebd3e0b41f150e98f7e48249d812431f9e7823/i60/up/b004-lungs.mp4",
+  "video_id": "xzQHKx_9VDM",
+  "uploaded_on": "2026-11-30"
  },
  {
   "slug": "b005-brain",
