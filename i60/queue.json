@@ -1935,7 +1935,8 @@
   "status": "ready",
   "series": "body",
   "publish_at": "2026-12-10T17:05:00Z",
-  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/fc9bd0eb894fc2c4077ec91db13a7259214e14d3/i60/up/b006-kidneys.mp4"
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/fc9bd0eb894fc2c4077ec91db13a7259214e14d3/i60/up/b006-kidneys.mp4",
+  "last_error": "30 Nov: Zapier upload throttled; still ready"
  },
  {
   "slug": "b007-liver",
