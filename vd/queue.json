@@ -49,7 +49,7 @@
  {
   "slug": "ep002-riemann-ai",
   "kind": "short",
-  "status": "ready",
+  "status": "done",
   "publish_at": "2026-12-02T23:30:00Z",
   "topic": "AI-assisted Riemann Hypothesis proof (Alpöge + Claude, 20 Nov 2026) and the $1M Clay prize",
   "title": "AI \"Solved\" a $1M Math Problem. So Who Gets Paid? 🧮 #shorts",
@@ -82,6 +82,8 @@
    "cover": 8,
    "competition": 8,
    "loop": 8
-  }
+  },
+  "video_id": "mvI7N-tUVmE",
+  "uploaded_on": "2026-12-01"
  }
 ]

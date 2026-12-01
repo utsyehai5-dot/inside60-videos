@@ -10,8 +10,16 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Voice: owner rule = `en-US-AndrewNeural` +8% (tested Christopher and BrianMultilingual too).
 - Engine: vd/kit/engine.py (cairo motion graphics). Avoid glyphs Anton lacks (✓ ✗ ≠ ₿). Call `cr.new_path()` after text to stop stray lines.
 
+## Production notes (Ep 2, 1 Dec 2026)
+- Zapier upload returns publicStatsViewable=true even when "false" is sent: like counts are NOT hidden via API; owner may need to hide them in Studio.
+- The YouTube connection's Zapier *default* is a different channel: always pass connection_id explicitly.
+- Weekly search (CAMSAggD) beats daily for finding waves: Riemann/AI proof had 2.4M (Fireship), 1.8M (Numberphile), 1.0M (Sky News) long videos but almost no strong Shorts -> gap.
+- Caption bug fixed: key-word pop ate the spaces ("amillion-dollarmath"); engine now adds 14px gap between caption words (Ep1 video still has the old spacing).
+- Hook frame: draw the hook visual fully at t=0 (no fade/scale from 0) so the Short's first frame works as the cover.
+
 ## Results log
 | Date | Video | Views 48h | Avg view duration | CTR | Lesson |
 |---|---|---|---|---|---|
-| (pending) | Ep1 Short: AI vs your bank's lock | | | | |
-| (pending) | Ep1 Long: Did AI Just Break the Internet's Encryption? | | | | |
+| (pending) | Ep1 Short: AI vs your bank's lock (gHTJuTXpW4E, live 1 Dec 23:30 UTC) | | | | |
+| (pending) | Ep1 Long: cancelled at quality gate | | | | |
+| (pending) | Ep2 Short: AI "Solved" a $1M Math Problem (mvI7N-tUVmE, live 2 Dec 23:30 UTC) | | | | |
