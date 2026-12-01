@@ -55,7 +55,8 @@ Any score < 8 → fix and re-check. Still < 8 after 2 fixes → cancel (status "
 5. Write vd/ep/<epNNN-slug>/spec.py (SHORT list, ~110–130 words, 8–10 beats; beat 1 = hook visual + question,
    last beat loops into the first). Add visuals to engine.py when needed (keep the palette; no glyphs Anton lacks:
    ✓ ✗ ≠ ₿). Preview with `--frames`, look at them (Read), fix, then render. Check first frame, mid frames, audio.
-6. Score card → queue item (status "ready", publish_at today 23:30 UTC) → upload as in step 2.
+6. Score card → queue item (status "ready", publish_at = 23:30 UTC on the first day from today that has no other
+   queued/uploaded video; one video per day) → upload as in step 2.
 7. Report to the owner in Roman Urdu, short: what was uploaded (link https://youtube.com/shorts/<id>), views of
    earlier videos, what was learned, a tiny score card, and end with "Mukhtasar:". Never claim an upload that did
    not happen. If Zapier is out of tasks, say so plainly.
