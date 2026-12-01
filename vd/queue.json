@@ -45,5 +45,43 @@
   "kind": "long",
   "status": "cancelled",
   "note": "quality gate: competition 6, retention 7, visuals 7 vs BBC 975K video; make a long only when a Short on the topic gets traction"
+ },
+ {
+  "slug": "ep002-riemann-ai",
+  "kind": "short",
+  "status": "ready",
+  "publish_at": "2026-12-02T23:30:00Z",
+  "topic": "AI-assisted Riemann Hypothesis proof (Alpöge + Claude, 20 Nov 2026) and the $1M Clay prize",
+  "title": "AI \"Solved\" a $1M Math Problem. So Who Gets Paid? 🧮 #shorts",
+  "description": "On November 20, a mathematician at Anthropic said he and Claude had proved the Riemann Hypothesis, a 167-year-old puzzle about prime numbers with a $1,000,000 prize. The proof is about 17 million lines of Lean code. Early computer checks look good, but experts say understanding it will take a long time, and the Clay prize requires journal publication plus two years. So it's not official yet.\n\nSources: Smithsonian Magazine, The Associated Press, The Telegraph, Clay Mathematics Institute.\n\nFollow ViralDecoded: the internet's biggest stories, explained.\n\n#AI #Math #RiemannHypothesis",
+  "tags": [
+   "Riemann Hypothesis",
+   "AI math",
+   "AI solves math problem",
+   "Claude",
+   "Anthropic",
+   "millennium prize",
+   "1 million dollar math problem",
+   "prime numbers",
+   "Lean proof",
+   "math news",
+   "AI news",
+   "science news",
+   "ViralDecoded"
+  ],
+  "local_file": "vd/up/ep002-riemann-ai-short.mp4",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/9a8f7c35627bc7bc0c96e4d059feee75c6ecc8eb/vd/up/ep002-riemann-ai-short.mp4",
+  "score": {
+   "hook": 8,
+   "topic": 9,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 8,
+   "title": 8,
+   "cover": 8,
+   "competition": 8,
+   "loop": 8
+  }
  }
 ]
