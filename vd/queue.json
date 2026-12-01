@@ -1,0 +1,46 @@
+[
+ {
+  "slug": "ep001-ai-encryption",
+  "kind": "short",
+  "status": "ready",
+  "publish_at": "2026-12-01T23:30:00Z",
+  "topic": "AI vs encryption (RSA factoring rumor, late Nov 2026)",
+  "title": "Did AI Just Crack Your Bank's Lock? 🔓 #shorts",
+  "description": "A top computer scientist says he's \"virtually certain\" AI labs are sitting on a code-breaking bombshell. The real scoreboard: AI agents pushed the public factoring record to 896 bits, but standard RSA keys are 2,048. No lab has shown a real break. Not yet.\n\nSources: MIT Technology Review (Nov 30, 2026), CoinDesk (Nov 29, 2026), PostQuantum.com (RSA-896).\n\nFollow ViralDecoded: the internet's biggest stories, explained.\n\n#AI #Encryption #Cybersecurity",
+  "tags": [
+   "AI",
+   "encryption",
+   "RSA",
+   "cybersecurity",
+   "AI breaks encryption",
+   "RSA encryption",
+   "Scott Aaronson",
+   "factoring",
+   "quantum computing",
+   "Q-Day",
+   "bank security",
+   "tech news",
+   "ViralDecoded"
+  ],
+  "local_file": "vd/up/ep001-ai-encryption-short.mp4",
+  "file_url": "",
+  "score": {
+   "hook": 8,
+   "topic": 8,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 9,
+   "title": 8,
+   "cover": 8,
+   "competition": 8,
+   "loop": 9
+  }
+ },
+ {
+  "slug": "ep001-ai-encryption",
+  "kind": "long",
+  "status": "cancelled",
+  "note": "quality gate: competition 6, retention 7, visuals 7 vs BBC 975K video; make a long only when a Short on the topic gets traction"
+ }
+]

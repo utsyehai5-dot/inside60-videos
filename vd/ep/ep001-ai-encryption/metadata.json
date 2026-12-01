@@ -1,0 +1,43 @@
+{
+ "short": {
+  "title": "Did AI Just Crack Your Bank's Lock? 🔓 #shorts",
+  "description": "A top computer scientist says he's \"virtually certain\" AI labs are sitting on a code-breaking bombshell. The real scoreboard: AI agents pushed the public factoring record to 896 bits, but standard RSA keys are 2,048. No lab has shown a real break. Not yet.\n\nSources: MIT Technology Review (Nov 30, 2026), CoinDesk (Nov 29, 2026), PostQuantum.com (RSA-896).\n\nFollow ViralDecoded: the internet's biggest stories, explained.\n\n#AI #Encryption #Cybersecurity",
+  "tags": [
+   "AI",
+   "encryption",
+   "RSA",
+   "cybersecurity",
+   "AI breaks encryption",
+   "RSA encryption",
+   "Scott Aaronson",
+   "factoring",
+   "quantum computing",
+   "Q-Day",
+   "bank security",
+   "tech news",
+   "ViralDecoded"
+  ],
+  "file": "short/final.mp4"
+ },
+ "long": {
+  "title": "Did AI Just Break the Internet's Encryption?",
+  "description": "A respected computer scientist says he's \"virtually certain\" AI labs are sitting on a code-breaking \"bombshell\". If true, RSA, the math behind a huge part of online security, could be in trouble. We decode what's real, what's rumor, and what it actually means for your bank account.\n\n0:00 Did AI break encryption?\n0:20 The Rumor\n0:55 How The Lock Works\n1:58 The Scoreboard\n3:01 The Real Fear\n3:50 What AI Has Done\n4:30 The Reaction\n5:11 The Verdict\n\nSources: MIT Technology Review (Nov 30, 2026), CoinDesk (Nov 29, 2026), Live Science, PostQuantum.com (RSA-896), Defense One.\nAll visuals are original motion graphics. Facts checked as of Dec 1, 2026.\n\nSubscribe to ViralDecoded: the internet's biggest stories, explained.\n\n#AI #Encryption #Cybersecurity",
+  "tags": [
+   "AI",
+   "encryption",
+   "RSA",
+   "cybersecurity",
+   "AI breaks encryption",
+   "RSA encryption",
+   "Scott Aaronson",
+   "factoring",
+   "quantum computing",
+   "Q-Day",
+   "bank security",
+   "tech news",
+   "ViralDecoded"
+  ],
+  "file": "long/final.mp4",
+  "thumbnail": "thumb_1280x720.jpg"
+ }
+}

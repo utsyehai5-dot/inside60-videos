@@ -1,0 +1,86 @@
+# ViralDecoded Ep1 — AI vs encryption (RSA rumor, late Nov 2026). Facts checked 1 Dec 2026.
+# Each beat = one voice line + one visual. *word* = highlighted in captions.
+
+SHORT = [
+ dict(t="Did AI just break the lock on your *bank account*?", v="lockcrack", head="DID AI BREAK IT?"),
+ dict(t="A top computer scientist says he's *virtually certain* AI labs are sitting on a bombshell.", v="quote",
+      q="“virtually certain”", who="Scott Aaronson, computer scientist", sub="on AI labs' “bombshells”"),
+ dict(t="The bombshell? A shortcut for *factoring* giant numbers.", v="factor"),
+ dict(t="Multiplying two primes is easy. Going *backwards* is brutally hard.", v="mult", a="61", b="53", c="3,233"),
+ dict(t="That one-way trick is *RSA*, the math behind a huge chunk of online security.", v="network"),
+ dict(t="And AI is closing in. AI agents broke the public factoring record *twice* in sixteen days.", v="bars", stage=1),
+ dict(t="But standard keys are *2,048 bits*. With today's math, that takes longer than the age of the universe.", v="bars", stage=2),
+ dict(t="No lab has shown a real break. *Not yet.* But if that shortcut exists, everything changes.", v="stamp", stamp="UNCONFIRMED"),
+ dict(t="And that's why everyone is asking:", v="loop"),
+]
+
+LONG = [
+ # cold open
+ dict(t="One of the world's most respected computer scientists says he's *virtually certain* AI labs are sitting on a bombshell.", v="quote",
+      q="“virtually certain”", who="Scott Aaronson, computer scientist", sub="late November 2026"),
+ dict(t="If he's right, the lock on a huge part of the internet could be *picked*.", v="lockcrack", head="THE INTERNET'S LOCK"),
+ dict(t="Banking. Shopping. Software updates. Digital signatures.", v="icons"),
+ dict(t="So let's *decode* it. What's real, what's rumor, and what it actually means for you.", v="split3"),
+ # chapter 1
+ dict(t="Here's how this started.", v="chapter", n="01", head="THE RUMOR"),
+ dict(t="In late November, Scott Aaronson posted that, based on multiple sources, he believed Anthropic and OpenAI had *bombshells* relevant to breaking codes.", v="quote",
+      q="“bombshells”", who="Scott Aaronson", sub="relevant to cryptanalysis"),
+ dict(t="Elon Musk and others amplified it, and within days the internet had a new fear.", v="viral"),
+ dict(t="Crypto investors got nervous, because their wallets depend on encryption too.", v="coinfear"),
+ dict(t="The rumor: AI found a way to *factor* huge numbers far faster than anyone thought possible.", v="factor"),
+ dict(t="Some versions go further, claiming other kinds of encryption could be at risk too.", v="risklist"),
+ dict(t="As of now, neither lab has *confirmed* or denied it.", v="stamp", stamp="UNCONFIRMED"),
+ # chapter 2
+ dict(t="To see why factoring is such a big deal, you need to know how the lock works.", v="chapter", n="02", head="HOW THE LOCK WORKS"),
+ dict(t="Take two prime numbers. Sixty-one and fifty-three. Multiply them, and you get *3,233*. Easy.", v="mult", a="61", b="53", c="3,233", mode="fwd"),
+ dict(t="Now go backwards. I give you 3,233. Which two primes made it? That's *much harder*.", v="mult", a="61", b="53", c="3,233", mode="back"),
+ dict(t="That one-way street is the heart of *RSA*, one of the most widely used kinds of encryption on Earth.", v="network"),
+ dict(t="When you see the little padlock in your browser, math like this helps prove you're talking to the *real website*, not an impostor.", v="browser"),
+ dict(t="Your public key is the product. Anyone can use it to lock a message or check a signature.", v="keys", stage=1),
+ dict(t="But only the person holding the two *secret primes* can unlock it.", v="keys", stage=2),
+ dict(t="And real keys don't use four digits. A standard RSA key is about *617 digits* long.", v="digits"),
+ dict(t="With today's best methods, factoring one would take longer than the *age of the universe*.", v="universe"),
+ dict(t="Here's the uncomfortable part. Nobody has ever *proven* RSA is safe. It's trusted because, so far, nobody has cracked it.", v="trust"),
+ # chapter 3
+ dict(t="So why are people suddenly nervous? Because the scoreboard just moved.", v="chapter", n="03", head="THE SCOREBOARD"),
+ dict(t="Since 1991, there's been a public contest to factor huge RSA numbers.", v="timeline", stage=0),
+ dict(t="In 2020, a team of researchers set the record: *829 bits*, using about 2,700 core-years of computing.", v="timeline", stage=1),
+ dict(t="That record stood for six and a half years.", v="timeline", stage=2),
+ dict(t="Then, on September 3rd, an engineer using *AI coding agents* factored an 862-bit number.", v="timeline", stage=3),
+ dict(t="Sixteen days later, an Anthropic engineer did *896 bits*, with Claude porting the software to run on up to 2,048 graphics chips.", v="gpus"),
+ dict(t="The 2020 record took about 2,700 core-years. This one ran for roughly *ten days*.", v="stat", big="10 DAYS", unit="ON UP TO 2,048 GPUs", sub="RSA-896, factored September 19, 2026"),
+ dict(t="Two records in sixteen days. That's the scary part.", v="bars", stage=1),
+ dict(t="But here's the catch: neither one used *new math*. AI made the old method run faster, on more hardware.", v="oldmath"),
+ dict(t="And the gap is enormous. Standard keys are *2,048 bits*, and every extra bit makes the job dramatically harder.", v="bars", stage=2),
+ # chapter 4
+ dict(t="So what would it take to really break the lock?", v="chapter", n="04", head="THE REAL FEAR"),
+ dict(t="Today's best factoring methods slow down *explosively* as numbers get bigger.", v="curve", stage=1),
+ dict(t="The rumored breakthrough is a method that only slows down *gently*. Mathematicians call that polynomial time.", v="curve", stage=2),
+ dict(t="We already know one exists: *Shor's algorithm*. But it needs a powerful quantum computer that hasn't been built yet.", v="quantum"),
+ dict(t="The fear is that AI found a way to do it on *normal computers*, years before quantum arrives.", v="clock"),
+ dict(t="And if the rumor is true, the labs don't appear to be *releasing* the method publicly.", v="vault"),
+ dict(t="There's another worry. Some fear encrypted data is being *stockpiled* today, to be unlocked later. It's called harvest now, decrypt later.", v="harvest"),
+ dict(t="But even then, it might not be fast enough. Experts note a 617-digit key could still take *thousands of years* to crack.", v="stat", big="1,000s", unit="OF YEARS", sub="possible time to crack a 617-digit key, even with a polynomial-time method"),
+ # chapter 5
+ dict(t="Still, AI has been racking up real results in code-breaking.", v="chapter", n="05", head="WHAT AI HAS DONE"),
+ dict(t="In October, OpenAI shared a trove of more than *400 math results*, and some experts started asking what else these systems could find.", v="mathflood"),
+ dict(t="In July, Anthropic said its Claude Mythos Preview model found a faster attack on a *weakened version* of AES, another core standard.", v="aes", stage=1),
+ dict(t="It worked on 7 rounds. Real AES uses *10*, and the full version is not affected.", v="aes", stage=2),
+ dict(t="Earlier this month, Google DeepMind researchers said AI agents found *two weaknesses* in 1,024-bit RSA systems.", v="weak1024"),
+ dict(t="None of this breaks your bank. But it shows AI is getting very good at *probing* the math we trust.", v="probe"),
+ # chapter 6
+ dict(t="So how is the world reacting?", v="chapter", n="06", head="THE REACTION"),
+ dict(t="A group of *21 cryptographers*, including researchers from Stanford, MIT and Johns Hopkins, formed a review group.", v="people21"),
+ dict(t="Coinbase said it found *no evidence* of an immediate threat. And Bitcoin doesn't even use RSA.", v="coin"),
+ dict(t="A lot of web traffic has already moved to *post-quantum* key exchange, which doesn't rely on factoring.", v="pq"),
+ dict(t="And apps like iMessage and WhatsApp don't rely on RSA either.", v="apps"),
+ dict(t="The weak spots are the systems that are hard to upgrade. Hospitals. Critical infrastructure. *Air traffic control*.", v="infra"),
+ dict(t="Those can take *years* to switch to new encryption. That's where a real breakthrough would hurt the most.", v="infra2"),
+ # verdict
+ dict(t="So, did AI break encryption?", v="chapter", n="07", head="THE VERDICT"),
+ dict(t="*No*. Not publicly, and not yet. Your bank account is not cracked today.", v="verdict"),
+ dict(t="What should you do right now? Nothing dramatic. Just keep your phone and apps *updated*, because that's how new encryption reaches you.", v="todo"),
+ dict(t="What AI has done is run old math faster, and that alone moved a record that stood for years.", v="bars", stage=1),
+ dict(t="The real question is the shortcut. If it exists, the clock everyone set for quantum computers just *jumped forward*.", v="clock2"),
+ dict(t="We'll keep decoding this as it unfolds. Subscribe to *ViralDecoded* so you don't miss it.", v="outro"),
+]

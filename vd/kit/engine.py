@@ -1,0 +1,786 @@
+"""ViralDecoded motion-graphics engine (cairo -> ffmpeg).
+python3 engine.py <spec.py> <SHORT|LONG> <outdir> [--frames t1,t2,...] [--only i,j]
+"""
+import os, sys, re, json, math, random, asyncio, ssl, subprocess, importlib.util, html
+import cairo, numpy as np
+
+BG=(0.035,0.047,0.086); BG2=(0.06,0.09,0.16); CY=(0.133,0.894,1.0); YE=(1.0,0.824,0.247)
+RD=(1.0,0.231,0.36); GR=(0.2,0.9,0.5); WH=(1,1,1); GY=(0.62,0.68,0.78); DK=(0.09,0.12,0.2)
+FPS=30
+VOICE="en-US-AndrewNeural"
+
+# ---------------- utils
+def cl(x,a=0.0,b=1.0): return max(a,min(b,x))
+def eo(x): x=cl(x); return 1-(1-x)**3
+def eb(x):  # ease out back
+    x=cl(x); c=1.70158; return 1+(c+1)*(x-1)**3+c*(x-1)**2
+def ap(lt,st,d=0.45): return eo((lt-st)/d)
+def lerp(a,b,k): return a+(b-a)*k
+def mix(c1,c2,k): return tuple(lerp(a,b,k) for a,b in zip(c1,c2))
+
+class G:  # drawing context with unit scale
+    def __init__(s,cr,W,H,short):
+        s.cr=cr; s.W=W; s.H=H; s.short=short; s.u=W/1080 if short else H/1080
+        s.cx=W/2; s.cy=H*0.42 if short else H*0.45
+    def font(s,face,size):
+        s.cr.select_font_face(face,0,0); s.cr.set_font_size(size*s.u)
+    def tw(s,txt,face,size):
+        s.font(face,size); return s.cr.text_extents(txt).x_advance
+    def text(s,txt,face,size,x,y,col,a=1.0,align='c',outline=0):
+        cr=s.cr; s.font(face,size); e=cr.text_extents(txt)
+        xx={'c':x-e.x_advance/2,'l':x,'r':x-e.x_advance}[align]
+        if outline:
+            cr.move_to(xx,y); cr.text_path(txt); cr.set_source_rgba(0,0,0,0.85*a); cr.set_line_width(outline*s.u); cr.set_line_join(1); cr.stroke()
+        cr.move_to(xx,y); cr.set_source_rgba(*col,a); cr.show_text(txt); cr.new_path(); return e
+    def rr(s,x,y,w,h,r):
+        cr=s.cr; r=min(r,h/2,w/2); cr.new_sub_path()
+        cr.arc(x+w-r,y+r,r,-math.pi/2,0); cr.arc(x+w-r,y+h-r,r,0,math.pi/2); cr.arc(x+r,y+h-r,r,math.pi/2,math.pi); cr.arc(x+r,y+r,r,math.pi,1.5*math.pi); cr.close_path()
+    def box(s,x,y,w,h,r,fill,a=1.0,stroke=None,lw=3,sa=1.0):
+        s.rr(x,y,w,h,r); s.cr.set_source_rgba(*fill,a)
+        if stroke: s.cr.fill_preserve(); s.cr.set_source_rgba(*stroke,sa); s.cr.set_line_width(lw*s.u); s.cr.stroke()
+        else: s.cr.fill()
+    def glow(s,x,y,r,col,a=0.35):
+        g=cairo.RadialGradient(x,y,0,x,y,r); g.add_color_stop_rgba(0,*col,a); g.add_color_stop_rgba(1,*col,0)
+        s.cr.set_source(g); s.cr.arc(x,y,r,0,2*math.pi); s.cr.fill()
+    def push(s,x,y,sc=1.0,rot=0.0):
+        s.cr.save(); s.cr.translate(x,y); s.cr.rotate(rot); s.cr.scale(sc,sc)
+    def pop(s): s.cr.restore()
+    def headline(s,txt,y,size=96,col=WH,a=1.0,hi=YE,maxw=None):
+        """multi-word headline; words in [brackets] highlighted. auto-wrap to maxw"""
+        maxw=maxw or (s.W*0.88)
+        words=txt.split(); lines=[[]]
+        for w in words:
+            test=' '.join(x.strip('[]') for x in lines[-1]+[w])
+            if s.tw(test,"Anton",size)>maxw and lines[-1]: lines.append([w])
+            else: lines[-1].append(w)
+        lh=size*1.12*s.u; y0=y-(len(lines)-1)*lh/2
+        for i,ln in enumerate(lines):
+            full=' '.join(x.strip('[]') for x in ln); x=s.W/2-s.tw(full,"Anton",size)/2
+            for w in ln:
+                h=w.startswith('['); ww=w.strip('[]')+' '
+                s.text(ww,"Anton",size,x,y0+i*lh,hi if h else col,a,'l'); x+=s.tw(ww,"Anton",size)
+
+# ---------------- icons
+def padlock(g,x,y,sz,open_=0.0,crack=0.0,col=CY,a=1.0):
+    cr=g.cr; cr.new_path(); s=sz*g.u
+    cr.save(); cr.translate(x,y)
+    cr.set_line_width(s*0.13); cr.set_source_rgba(*col,a); cr.set_line_cap(1)
+    lift=open_*s*0.35
+    cr.arc(0,-s*0.15-lift,s*0.33,math.pi,2*math.pi); cr.line_to(s*0.33,-s*0.15-lift+(0 if open_<0.5 else -s*0.1)); cr.stroke()
+    cr.move_to(-s*0.33,-s*0.15-lift); cr.line_to(-s*0.33,-s*0.02); cr.stroke()
+    g.rr(-s*0.5,-s*0.05,s,s*0.78,s*0.12); cr.set_source_rgba(*col,a); cr.fill()
+    cr.set_source_rgba(*BG,a); cr.arc(0,s*0.27,s*0.09,0,2*math.pi); cr.fill(); cr.rectangle(-s*0.035,s*0.3,s*0.07,s*0.2); cr.fill()
+    if crack>0:
+        random.seed(7); cr.set_source_rgba(*RD,a); cr.set_line_width(s*0.035)
+        pts=[(0,-s*0.05),(s*0.08,s*0.12),(-s*0.06,s*0.25),(s*0.1,s*0.42),(-s*0.03,s*0.6),(s*0.05,s*0.73)]
+        n=int(1+crack*(len(pts)-1)); cr.move_to(*pts[0])
+        for p in pts[1:n+1]: cr.line_to(*p)
+        cr.stroke()
+    cr.restore()
+
+def icon(g,kind,x,y,sz,col=CY,a=1.0):
+    cr=g.cr; cr.new_path(); s=sz*g.u; cr.save(); cr.translate(x,y); cr.set_source_rgba(*col,a); cr.set_line_width(s*0.08); cr.set_line_cap(1); cr.set_line_join(1)
+    if kind=='bank':
+        cr.move_to(-s*0.5,-s*0.15); cr.line_to(0,-s*0.48); cr.line_to(s*0.5,-s*0.15); cr.close_path(); cr.fill()
+        for i in range(4): cr.rectangle(-s*0.4+i*s*0.24,-s*0.08,s*0.1,s*0.42); cr.fill()
+        cr.rectangle(-s*0.5,s*0.38,s,s*0.1); cr.fill()
+    elif kind=='cart':
+        cr.move_to(-s*0.5,-s*0.35); cr.line_to(-s*0.32,-s*0.35); cr.line_to(-s*0.2,s*0.15); cr.line_to(s*0.38,s*0.15); cr.line_to(s*0.48,-s*0.2); cr.line_to(-s*0.27,-s*0.2); cr.stroke()
+        cr.arc(-s*0.12,s*0.33,s*0.08,0,7); cr.fill(); cr.arc(s*0.3,s*0.33,s*0.08,0,7); cr.fill()
+    elif kind=='download':
+        cr.move_to(0,-s*0.45); cr.line_to(0,s*0.15); cr.stroke(); cr.move_to(-s*0.22,-s*0.05); cr.line_to(0,s*0.18); cr.line_to(s*0.22,-s*0.05); cr.stroke()
+        cr.move_to(-s*0.45,s*0.12); cr.line_to(-s*0.45,s*0.42); cr.line_to(s*0.45,s*0.42); cr.line_to(s*0.45,s*0.12); cr.stroke()
+    elif kind=='sign':
+        cr.move_to(-s*0.48,s*0.25); cr.curve_to(-s*0.3,-s*0.3,-s*0.15,s*0.4,0,0); cr.curve_to(s*0.1,-s*0.2,s*0.2,s*0.3,s*0.48,s*0.05); cr.stroke()
+        cr.move_to(-s*0.48,s*0.45); cr.line_to(s*0.48,s*0.45); cr.stroke()
+    elif kind=='coin':
+        cr.arc(0,0,s*0.45,0,7); cr.stroke(); cr.restore(); g.text("BTC","Anton",sz*0.3,x,y+sz*0.11*g.u,col,a); return
+    elif kind=='chip':
+        g.rr(-s*0.32,-s*0.32,s*0.64,s*0.64,s*0.06); cr.stroke()
+        for i in range(4):
+            o=-s*0.24+i*s*0.16
+            for (x1,y1,x2,y2) in ((o,-s*0.32,o,-s*0.48),(o,s*0.32,o,s*0.48),(-s*0.32,o,-s*0.48,o),(s*0.32,o,s*0.48,o)):
+                cr.move_to(x1,y1); cr.line_to(x2,y2)
+        cr.stroke(); cr.rectangle(-s*0.14,-s*0.14,s*0.28,s*0.28); cr.fill()
+    elif kind=='person':
+        cr.arc(0,-s*0.2,s*0.2,0,7); cr.fill(); cr.arc(0,s*0.45,s*0.38,math.pi,2*math.pi); cr.fill()
+    elif kind=='hospital':
+        g.rr(-s*0.42,-s*0.42,s*0.84,s*0.84,s*0.1); cr.stroke(); cr.rectangle(-s*0.08,-s*0.26,s*0.16,s*0.52); cr.fill(); cr.rectangle(-s*0.26,-s*0.08,s*0.52,s*0.16); cr.fill()
+    elif kind=='bolt':
+        cr.move_to(s*0.1,-s*0.5); cr.line_to(-s*0.3,s*0.05); cr.line_to(-s*0.02,s*0.05); cr.line_to(-s*0.12,s*0.5); cr.line_to(s*0.3,-s*0.08); cr.line_to(s*0.02,-s*0.08); cr.close_path(); cr.fill()
+    elif kind=='plane':
+        cr.move_to(0,-s*0.5); cr.line_to(s*0.06,-s*0.1); cr.line_to(s*0.48,s*0.12); cr.line_to(s*0.06,s*0.05); cr.line_to(s*0.04,s*0.32); cr.line_to(s*0.16,s*0.45); cr.line_to(-s*0.16,s*0.45); cr.line_to(-s*0.04,s*0.32); cr.line_to(-s*0.06,s*0.05); cr.line_to(-s*0.48,s*0.12); cr.line_to(-s*0.06,-s*0.1); cr.close_path(); cr.fill()
+    elif kind=='chat':
+        g.rr(-s*0.45,-s*0.35,s*0.9,s*0.6,s*0.18); cr.fill(); cr.move_to(-s*0.2,s*0.2); cr.line_to(-s*0.32,s*0.45); cr.line_to(0,s*0.22); cr.fill()
+    elif kind=='phone':
+        g.rr(-s*0.25,-s*0.48,s*0.5,s*0.96,s*0.08); cr.stroke(); cr.arc(0,s*0.36,s*0.04,0,7); cr.fill()
+    elif kind=='globe':
+        cr.arc(0,0,s*0.45,0,7); cr.stroke(); cr.save(); cr.scale(0.45,1); cr.arc(0,0,s*0.45,0,7); cr.restore(); cr.stroke()
+        cr.move_to(-s*0.45,0); cr.line_to(s*0.45,0); cr.stroke()
+    elif kind=='check':
+        cr.set_line_width(s*0.14); cr.move_to(-s*0.35,0); cr.line_to(-s*0.08,s*0.28); cr.line_to(s*0.4,-s*0.3); cr.stroke()
+    elif kind=='x':
+        cr.set_line_width(s*0.14); cr.move_to(-s*0.3,-s*0.3); cr.line_to(s*0.3,s*0.3); cr.move_to(s*0.3,-s*0.3); cr.line_to(-s*0.3,s*0.3); cr.stroke()
+    elif kind=='vault':
+        g.rr(-s*0.45,-s*0.45,s*0.9,s*0.9,s*0.08); cr.stroke(); cr.arc(0,0,s*0.22,0,7); cr.stroke()
+        for k in range(6):
+            an=k*math.pi/3; cr.move_to(math.cos(an)*s*0.22,math.sin(an)*s*0.22); cr.line_to(math.cos(an)*s*0.32,math.sin(an)*s*0.32)
+        cr.stroke()
+    elif kind=='update':
+        cr.arc(0,0,s*0.38,-0.3,math.pi*1.6); cr.stroke(); cr.move_to(s*0.38,-s*0.32); cr.line_to(s*0.38,0.02*s); cr.line_to(s*0.08,-s*0.06); cr.stroke()
+    cr.restore()
+
+# ---------------- background
+class Bg:
+    def __init__(s,W,H):
+        random.seed(11); s.W,s.H=W,H
+        s.cols=[(random.random()*W, random.random()*H, random.uniform(20,60), random.choice("01"), random.random()) for _ in range(90)]
+    def draw(s,g,t):
+        cr=g.cr; W,H=s.W,s.H
+        lg=cairo.LinearGradient(0,0,0,H); lg.add_color_stop_rgb(0,*BG2); lg.add_color_stop_rgb(1,*BG); cr.set_source(lg); cr.paint()
+        step=90*g.u; off=(t*12*g.u)%step
+        cr.set_line_width(1.2*g.u); cr.set_source_rgba(*CY,0.05)
+        x=-off
+        while x<W: cr.move_to(x,0); cr.line_to(x,H); x+=step
+        y=-off
+        while y<H: cr.move_to(0,y); cr.line_to(W,y); y+=step
+        cr.stroke()
+        g.font("DejaVu Sans Mono",22)
+        for (x,y,sp,ch,ph) in s.cols:
+            yy=(y+t*sp*g.u)%H; a=0.05+0.08*(0.5+0.5*math.sin(t*1.3+ph*6))
+            cr.set_source_rgba(*CY,a); cr.move_to(x,yy); cr.show_text(ch)
+        for k_,(px,py,col) in enumerate(((0.2,0.25,CY),(0.8,0.7,(0.45,0.3,1.0)))):
+            ox=W*(px+0.06*math.sin(t*0.25+k_*2)); oy=H*(py+0.05*math.cos(t*0.21+k_))
+            rg=cairo.RadialGradient(ox,oy,0,ox,oy,max(W,H)*0.45); rg.add_color_stop_rgba(0,*col,0.10); rg.add_color_stop_rgba(1,*col,0)
+            cr.set_source(rg); cr.paint()
+        vg=cairo.RadialGradient(W/2,H/2,min(W,H)*0.3,W/2,H/2,max(W,H)*0.75); vg.add_color_stop_rgba(0,0,0,0,0); vg.add_color_stop_rgba(1,0,0,0,0.55)
+        cr.set_source(vg); cr.paint(); cr.new_path()
+
+# ---------------- visuals: each f(g, b, lt, d, wt) ; wt(word)->time word spoken (or None)
+V={}
+def vis(name):
+    def deco(f): V[name]=f; return f
+    return deco
+
+@vis('lockcrack')
+def _(g,b,lt,d,wt):
+    k=ap(lt,0,0.35); cx,cy=g.cx,g.cy-40*g.u
+    g.glow(cx,cy,420*g.u,RD if lt>0.6 else CY,0.22*k)
+    sh=(math.sin(lt*60)*6*g.u)*cl((lt-0.6)*3)*cl((1.6-lt)*2)
+    padlock(g,cx+sh,cy-30*g.u,330*(0.75+0.25*eb(lt/0.4)),open_=0,crack=cl((lt-0.5)/0.8),col=mix(CY,RD,cl((lt-0.6)*2)))
+    g.headline(b.get('head',''),cy+340*g.u,120,WH,1.0)
+
+@vis('quote')
+def _(g,b,lt,d,wt):
+    k=ap(lt,0); w=g.W*0.84; h=420*g.u; x=g.cx-w/2; y=g.cy-h/2+ (1-k)*60*g.u
+    g.box(x,y,w,h,36*g.u,DK,0.92*k,CY,4,0.8*k)
+    g.text("“","Anton",260,x+70*g.u,y+230*g.u,CY,0.35*k,'l')
+    g.text(b['q'],"Anton",120 if g.short else 130,g.cx,y+h*0.52,YE,ap(lt,0.25),'c')
+    g.text(b['who'],"Inter Black",40,g.cx,y+h*0.74,WH,ap(lt,0.45))
+    g.text(b.get('sub',''),"Inter",34,g.cx,y+h*0.87,GY,ap(lt,0.6))
+
+@vis('factor')
+def _(g,b,lt,d,wt):
+    big="8,247,203,991,104,627,…"
+    k=ap(lt,0); g.text("FACTORING","Anton",130,g.cx,g.cy-170*g.u,WH,k)
+    n=int(cl(lt/1.2)*len(big)); g.text(big[:n],"DejaVu Sans Mono",64 if g.short else 72,g.cx,g.cy,CY,1)
+    t2=ap(lt,1.3); g.text("= ?  ×  ?","Anton",120,g.cx,g.cy+170*g.u,YE,t2)
+    g.text("find the two secret primes","Inter",38,g.cx,g.cy+240*g.u,GY,ap(lt,1.6))
+
+@vis('mult')
+def _(g,b,lt,d,wt):
+    back=b.get('mode')=='back'; s=150 if g.short else 170; y=g.cy+30*g.u
+    if not back:
+        g.text(b['a'],"Anton",s,g.cx-280*g.u,y,CY,ap(lt,0)); g.text("×","Anton",s*0.8,g.cx-110*g.u,y,WH,ap(lt,0.25))
+        g.text(b['b'],"Anton",s,g.cx+60*g.u,y,CY,ap(lt,0.4))
+        k=ap(lt,max(0.9,(wt('get') or 1.6)-0.2)); g.text("=  "+b['c'],"Anton",s,g.cx,y+190*g.u,YE,k)
+        g.text("EASY","Inter Black",44,g.cx,y-200*g.u,GR,ap(lt,(wt('Easy') or d-1.2)-0.1))
+        if g.short:
+            k2=ap(lt,d*0.55); g.text("← BACKWARDS?","Anton",90,g.cx,y+360*g.u,RD,k2)
+    else:
+        g.text(b['c'],"Anton",s*1.2,g.cx,y-60*g.u,YE,ap(lt,0))
+        sp=lt*14; cand=["2 × 1,617?","7 × 462?","11 × 294?","13 × 249?","17 × 190?","29 × 111?","37 × 87?","43 × 75?"]
+        solved=lt>d*0.72
+        txt=("61 × 53" if solved else cand[int(sp)%len(cand)])
+        g.text(txt,"Anton",s*0.8,g.cx,y+150*g.u,GR if solved else RD,ap(lt,0.3))
+        g.text("MUCH HARDER","Inter Black",44,g.cx,y-250*g.u,RD,ap(lt,0.5))
+
+@vis('network')
+def _(g,b,lt,d,wt):
+    random.seed(4); n=14; R=380*g.u if g.short else 400*g.u; cr=g.cr
+    pts=[(g.cx+math.cos(i/n*6.283)*R*(0.75+0.25*random.random()), g.cy+math.sin(i/n*6.283)*R*(0.62 if not g.short else 0.9)*(0.75+0.25*random.random())) for i in range(n)]
+    cr.set_line_width(2.5*g.u)
+    for i,p in enumerate(pts):
+        k=ap(lt,i*0.05); cr.set_source_rgba(*CY,0.35*k); cr.move_to(g.cx,g.cy); cr.line_to(*p); cr.stroke()
+        q=pts[(i+3)%n]; cr.set_source_rgba(*CY,0.15*k); cr.move_to(*p); cr.line_to(*q); cr.stroke()
+        # packet
+        f=(lt*0.7+i*0.13)%1; cr.set_source_rgba(*YE,0.9*k); cr.arc(lerp(g.cx,p[0],f),lerp(g.cy,p[1],f),6*g.u,0,7); cr.fill()
+        padlock(g,p[0],p[1],48,col=CY,a=k)
+    g.glow(g.cx,g.cy,200*g.u,CY,0.3)
+    k=ap(lt,0.1); g.box(g.cx-140*g.u,g.cy-80*g.u,280*g.u,160*g.u,30*g.u,DK,0.95*k,YE,4,k)
+    g.text("RSA","Anton",110,g.cx,g.cy+40*g.u,YE,k)
+
+@vis('bars')
+def _(g,b,lt,d,wt):
+    st=b.get('stage',1); cr=g.cr
+    rows=[("2020","829",829,GY),("SEP 3","862",862,CY),("SEP 19","896",896,YE)]
+    if st>=2: rows.append(("YOUR KEY","2,048",2048,RD))
+    maxv=2048 if st>=2 else 950
+    left=g.W*(0.25 if g.short else 0.24); right=g.W*0.9; full=right-left
+    h=(100 if g.short else 90)*g.u; gap=(60 if g.short else 40)*g.u; tot=len(rows)*h+(len(rows)-1)*gap; y0=g.cy-tot/2
+    title="PUBLIC FACTORING RECORD (BITS)" if st<2 else "RECORD vs. A STANDARD KEY"
+    g.text(title,"Inter Black",40,g.cx,y0-60*g.u,WH,ap(lt,0))
+    for i,(lab,txt,v,col) in enumerate(rows):
+        delay=i*0.35 if st<2 else (0 if i<3 else 0.4)
+        k=ap(lt,delay,0.9); y=y0+i*(h+gap)
+        g.text(lab,"Inter Black",34,left-24*g.u,y+h*0.62,GY,ap(lt,delay),'r')
+        g.box(left,y,full,h,14*g.u,(1,1,1),0.06)
+        w=max(h*0.3,full*(v/maxv)*k); g.box(left,y,w,h,14*g.u,col,0.95)
+        g.text(txt,"Anton",62,left+w-16*g.u if w>220*g.u else left+w+16*g.u,y+h*0.74,BG if w>220*g.u else WH,ap(lt,delay+0.3),'r' if w>220*g.u else 'l')
+    if st>=2:
+        k=ap(lt,1.4); y=y0+tot+80*g.u
+        g.text("AGE OF THE UNIVERSE+","Anton",76,g.cx,y+10*g.u,RD,k) if g.short else g.text("still out of reach with today's math","Inter Black",40,g.cx,y,RD,k)
+
+@vis('stamp')
+def _(g,b,lt,d,wt):
+    padlock(g,g.cx,g.cy-30*g.u,300,col=CY,a=0.5)
+    k=cl(lt/0.25); sc=lerp(2.2,1.0,eo(k)); g.push(g.cx,g.cy,sc,-0.12); cr=g.cr
+    w=760*g.u; h=170*g.u; g.cr.set_line_width(12*g.u)
+    g.rr(-w/2,-h/2,w,h,20*g.u); cr.set_source_rgba(*RD,k); cr.stroke()
+    g.text(b['stamp'],"Anton",120,0,48*g.u,RD,k); g.pop()
+    if g.short: g.text("NOT YET.","Anton",110,g.cx,g.cy+300*g.u,YE,ap(lt,(wt('Not') or 2.5)-0.1))
+
+@vis('loop')
+def _(g,b,lt,d,wt):
+    k=ap(lt,0); g.glow(g.cx,g.cy,400*g.u,RD,0.2*k)
+    padlock(g,g.cx,g.cy-40*g.u,260,crack=0.2,col=mix(CY,RD,0.5),a=k)
+    g.headline("DID AI BREAK IT?",g.cy+260*g.u,110,WH,k)
+
+@vis('icons')
+def _(g,b,lt,d,wt):
+    items=[('bank','BANKING','Banking'),('cart','SHOPPING','Shopping'),('download','UPDATES','updates'),('sign','SIGNATURES','signatures')]
+    cols=2 if g.short else 4; sp=(420 if g.short else 400)*g.u
+    for i,(ic,lab,w) in enumerate(items):
+        st=(wt(w) or i*0.6)-0.15; k=eb((lt-st)/0.4) if lt>st else 0
+        c=i%cols; r=i//cols; nr=math.ceil(len(items)/cols)
+        x=g.cx+(c-(cols-1)/2)*sp; y=g.cy+(r-(nr-1)/2)*sp*0.95
+        if k<=0: continue
+        g.box(x-150*g.u,y-150*g.u,300*g.u,300*g.u,40*g.u,DK,0.9,CY,3,0.6)
+        icon(g,ic,x,y-25*g.u,140*k,CY); g.text(lab,"Inter Black",34,x,y+105*g.u,WH)
+        padlock(g,x+110*g.u,y-110*g.u,60,col=YE)
+
+@vis('split3')
+def _(g,b,lt,d,wt):
+    items=[("REAL",GR,'real'),("RUMOR",RD,'rumor'),("FOR YOU",YE,'you')]
+    for i,(lab,col,w) in enumerate(items):
+        st=(wt(w) or i*0.8)-0.15; k=ap(lt,st,0.35)
+        if g.short: x=g.cx; y=g.cy-260*g.u+i*260*g.u
+        else: x=g.cx+(i-1)*560*g.u; y=g.cy
+        g.box(x-230*g.u,y-95*g.u,460*g.u,190*g.u,30*g.u,col,0.15*k,col,5,k)
+        g.text(lab,"Anton",100,x,y+38*g.u,col,k)
+
+@vis('chapter')
+def _(g,b,lt,d,wt):
+    k=ap(lt,0,0.5); cr=g.cr
+    g.text(b['n'],"Anton",110,g.cx,g.cy-110*g.u,CY,k)
+    w=g.tw(b['head'],"Anton",130)+120*g.u
+    cr.set_source_rgba(*YE,k); cr.rectangle(g.cx-w/2*k,g.cy+110*g.u,w*k,10*g.u); cr.fill()
+    g.text(b['head'],"Anton",130,g.cx,g.cy+60*g.u,WH,ap(lt,0.15))
+
+@vis('viral')
+def _(g,b,lt,d,wt):
+    random.seed(9); cr=g.cr
+    for i in range(18):
+        st=i*0.12; k=ap(lt,st,0.3)
+        if k<=0: continue
+        x=g.W*(0.12+0.76*random.random()); y=g.cy+(random.random()-0.5)*(820 if g.short else 600)*g.u
+        w=330*g.u; h=90*g.u
+        g.box(x-w/2,y-h/2,w,h,20*g.u,DK,0.95*k,CY,2,0.5*k)
+        cr.set_source_rgba(*CY,k); cr.arc(x-w/2+45*g.u,y,24*g.u,0,7); cr.fill()
+        cr.set_source_rgba(*GY,0.8*k); cr.rectangle(x-w/2+85*g.u,y-22*g.u,200*g.u,12*g.u); cr.fill(); cr.rectangle(x-w/2+85*g.u,y+6*g.u,140*g.u,12*g.u); cr.fill()
+    vv=int(eo(lt/max(1,d-0.5))*48)
+    g.box(g.cx-260*g.u,g.cy-90*g.u,520*g.u,180*g.u,30*g.u,RD,0.95*ap(lt,0.6))
+    g.text("ENCRYPTION","Anton",56,g.cx,g.cy-12*g.u,WH,ap(lt,0.6)); g.text("TRENDING ↑","Anton",56,g.cx,g.cy+58*g.u,YE,ap(lt,0.8))
+
+@vis('coinfear')
+def _(g,b,lt,d,wt):
+    k=eb(lt/0.45) if lt>0 else 0; cr=g.cr
+    icon(g,'coin',g.cx-(0 if g.short else 220)*g.u,g.cy-(120 if g.short else 0)*g.u,300*k,YE)
+    # falling chart
+    x0=g.cx+(-260 if g.short else 60)*g.u; y0=g.cy+(170 if g.short else -120)*g.u; w=520*g.u; h=240*g.u
+    pts=[(0,0.2),(0.15,0.3),(0.3,0.25),(0.45,0.45),(0.6,0.4),(0.75,0.7),(0.9,0.8),(1,0.95)]
+    n=cl((lt-0.4)/1.5); cr.set_line_width(8*g.u); cr.set_source_rgb(*RD); cr.move_to(x0,y0+h*0.2)
+    for (px,py) in pts:
+        if px>n: break
+        cr.line_to(x0+px*w,y0+py*h)
+    cr.stroke()
+    g.text("WALLETS USE ENCRYPTION TOO","Inter Black",36,g.cx,g.H*(0.62 if g.short else 0.72),WH,ap(lt,0.8))
+
+@vis('risklist')
+def _(g,b,lt,d,wt):
+    items=[("RSA","rumored",RD),("ELLIPTIC CURVE","rumored",RD),("LATTICE (POST-QUANTUM)","rumored",YE)]
+    for i,(a,s_,col) in enumerate(items):
+        k=ap(lt,0.3+i*0.6); y=g.cy-200*g.u+i*200*g.u; w=(900 if g.short else 1100)*g.u
+        g.box(g.cx-w/2,y-70*g.u,w*k,140*g.u,24*g.u,DK,0.95,col,3,k)
+        if k>0.5:
+            g.text(a,"Anton",62,g.cx-w/2+40*g.u,y+22*g.u,WH,k,'l'); g.text("? "+s_.upper(),"Inter Black",34,g.cx+w/2-40*g.u,y+14*g.u,col,k,'r')
+
+@vis('keys')
+def _(g,b,lt,d,wt):
+    st=b['stage']; cr=g.cr
+    k=ap(lt,0)
+    xL=g.cx-(0 if g.short else 300)*g.u; yL=g.cy-(230 if g.short else 0)*g.u
+    xR=g.cx+(0 if g.short else 300)*g.u; yR=g.cy+(230 if g.short else 0)*g.u
+    g.box(xL-260*g.u,yL-150*g.u,520*g.u,300*g.u,36*g.u,DK,0.95,CY,4,1 if st==1 else 0.35)
+    g.text("PUBLIC KEY","Inter Black",40,xL,yL-70*g.u,CY,1 if st==1 else 0.4); g.text("3,233","Anton",110,xL,yL+70*g.u,WH,1 if st==1 else 0.4)
+    k2=ap(lt,0.2) if st==2 else 0.25
+    g.box(xR-260*g.u,yR-150*g.u,520*g.u,300*g.u,36*g.u,DK,0.95,YE,4,k2)
+    g.text("PRIVATE KEY","Inter Black",40,xR,yR-70*g.u,YE,k2); g.text("61 × 53" if st==2 else "? × ?","Anton",110,xR,yR+70*g.u,WH,k2)
+    if st==1:
+        g.text("anyone can lock","Inter",36,xL,yL+200*g.u,GY,ap(lt,0.6))
+    else:
+        padlock(g,xR+(0 if g.short else 0),yR+(260 if g.short else 260)*g.u,90,open_=ap(lt,1.0),col=YE)
+
+@vis('digits')
+def _(g,b,lt,d,wt):
+    random.seed(1); cr=g.cr; g.font("DejaVu Sans Mono",30 if g.short else 26)
+    cols=30 if g.short else 66; rows=21 if g.short else 10; ch=g.cr.text_extents("0").x_advance*1.05
+    tot=617; shown=int(cl(lt/max(0.8,d*0.6))*tot); x0=g.cx-cols*ch/2; y0=g.cy-rows*44*g.u/2
+    s="".join(random.choice("0123456789") for _ in range(tot))
+    for i in range(min(shown,cols*rows)):
+        r,c=divmod(i,cols); cr.set_source_rgba(*CY,0.85); cr.move_to(x0+c*ch,y0+r*44*g.u); cr.show_text(s[i])
+    k=ap(lt,0.3); g.box(g.cx-300*g.u,g.cy-110*g.u,600*g.u,220*g.u,30*g.u,BG,0.92*k,YE,5,k)
+    g.text(f"{min(tot,max(4,int(tot*cl(lt/max(0.8,d*0.6))))):,}","Anton",120,g.cx,g.cy+30*g.u,YE,k); g.text("DIGITS","Inter Black",40,g.cx,g.cy+85*g.u,WH,k)
+
+@vis('universe')
+def _(g,b,lt,d,wt):
+    random.seed(5); cr=g.cr
+    for i in range(160):
+        x=random.random()*g.W; y=random.random()*g.H; a=0.3+0.7*random.random()
+        cr.set_source_rgba(1,1,1,a*ap(lt,0)*(0.6+0.4*math.sin(lt*2+i))); cr.arc(x,y,random.uniform(1,3)*g.u,0,7); cr.fill()
+    g.glow(g.cx,g.cy,500*g.u,(0.5,0.3,1.0),0.25)
+    yrs=int(eo(lt/max(1,d-0.8))*13.8*10)/10
+    g.text(f"{yrs:.1f}B","Anton",200,g.cx,g.cy+40*g.u,WH,ap(lt,0)); g.text("YEARS: AGE OF THE UNIVERSE","Inter Black",40,g.cx,g.cy+120*g.u,GY,ap(lt,0.2))
+    g.text("STILL NOT ENOUGH","Anton",90,g.cx,g.cy+260*g.u,RD,ap(lt,d*0.6))
+
+@vis('browser')
+def _(g,b,lt,d,wt):
+    k=ap(lt,0); w=(900 if g.short else 1200)*g.u; h=560*g.u; x=g.cx-w/2; y=g.cy-h/2
+    g.box(x,y,w,h,30*g.u,DK,0.95*k,GY,3,0.6*k)
+    g.box(x+30*g.u,y+30*g.u,w-60*g.u,80*g.u,40*g.u,(1,1,1),0.08*k)
+    padlock(g,x+80*g.u,y+70*g.u,46,col=GR,a=ap(lt,0.5)); g.text("https://yourbank.example","Inter",36,x+120*g.u,y+84*g.u,WH,k,'l')
+    # cert
+    k2=ap(lt,1.2); g.box(g.cx-260*g.u,y+170*g.u,520*g.u,300*g.u,24*g.u,BG,0.95*k2,GR,4,k2)
+    g.text("CERTIFICATE","Inter Black",36,g.cx,y+230*g.u,GR,k2); icon(g,'sign',g.cx,y+330*g.u,140,WH,k2)
+    g.text("REAL SITE","Anton",60,g.cx,y+440*g.u,GR,ap(lt,(wt('real') or 2.5)-0.1))
+
+@vis('trust')
+def _(g,b,lt,d,wt):
+    k=ap(lt,0)
+    g.text("PROVEN SAFE?","Anton",120,g.cx,g.cy-130*g.u,WH,k)
+    icon(g,'x',g.cx,g.cy+40*g.u,180,RD,ap(lt,(wt('proven') or 1)-0.1))
+    g.text("just never cracked… yet","Anton",80,g.cx,g.cy+250*g.u,YE,ap(lt,(wt('trusted') or d*0.6)-0.1))
+
+@vis('timeline')
+def _(g,b,lt,d,wt):
+    st=b['stage']; cr=g.cr
+    ev=[("1991","Challenge begins",GY),("2020","829 bits",CY),("6.5 YEARS","no new record",GY),("SEP 3 2026","862 bits · AI agents",YE)]
+    if g.short:
+        x=g.W*0.22; y0=g.cy-420*g.u; L=840*g.u
+        cr.set_source_rgba(*CY,0.5); cr.set_line_width(6*g.u); cr.move_to(x,y0); cr.line_to(x,y0+L*ap(lt,0,0.8)); cr.stroke()
+        for i,(a,s_,col) in enumerate(ev):
+            if i>st: continue
+            k=ap(lt,0 if i<st else 0.2); y=y0+i*L/3.2
+            cr.set_source_rgba(*col,k); cr.arc(x,y,22*g.u,0,7); cr.fill()
+            g.text(a,"Anton",70,x+60*g.u,y+10*g.u,col,k,'l'); g.text(s_,"Inter Black",36,x+60*g.u,y+62*g.u,WH,k,'l')
+    else:
+        y=g.cy; x0=g.W*0.12; L=g.W*0.76
+        cr.set_source_rgba(*CY,0.5); cr.set_line_width(6*g.u); cr.move_to(x0,y); cr.line_to(x0+L*ap(lt,0,0.8),y); cr.stroke()
+        for i,(a,s_,col) in enumerate(ev):
+            if i>st: continue
+            k=ap(lt,0 if i<st else 0.2); x=x0+i*L/3
+            cr.set_source_rgba(*col,k); cr.arc(x,y,22*g.u,0,7); cr.fill()
+            up=-1 if i%2==0 else 1
+            if up<0: g.text(a,"Anton",68,x,y-110*g.u,col,k); g.text(s_,"Inter Black",32,x,y-60*g.u,WH,k)
+            else: g.text(a,"Anton",68,x,y+110*g.u,col,k); g.text(s_,"Inter Black",32,x,y+160*g.u,WH,k)
+
+
+@vis('gpus')
+def _(g,b,lt,d,wt):
+    cr=g.cr; cols=64; rows=32; cell=(12 if g.short else 13)*g.u; gp=3*g.u
+    tw=cols*(cell+gp); th=rows*(cell+gp); x0=g.cx-tw/2; y0=g.cy-th/2-(60 if g.short else 30)*g.u
+    random.seed(2); order=list(range(cols*rows)); random.shuffle(order); rank={v:i for i,v in enumerate(order)}
+    on=int(cl((lt-0.3)/max(1,d*0.7))*cols*rows)
+    for r in range(rows):
+        for c in range(cols):
+            i=r*cols+c; lit=rank[i]<on
+            cr.set_source_rgba(*(YE if lit else CY),0.95 if lit else 0.12); cr.rectangle(x0+c*(cell+gp),y0+r*(cell+gp),cell,cell); cr.fill()
+    g.text(f"{min(2048,on):,} GPUs","Anton",110,g.cx,y0+th+140*g.u,YE,ap(lt,0.2))
+    g.text("RSA-896 · 896 BITS","Inter Black",40,g.cx,y0-40*g.u,WH,ap(lt,0))
+
+@vis('stat')
+def _(g,b,lt,d,wt):
+    k=eb(lt/0.45) if lt>0 else 0; g.glow(g.cx,g.cy,450*g.u,YE,0.18)
+    g.push(g.cx,g.cy-20*g.u,max(0.01,k)); g.text(b['big'],"Anton",230,0,60*g.u,YE); g.pop()
+    g.text(b['unit'],"Anton",70,g.cx,g.cy+150*g.u,WH,ap(lt,0.3))
+    g.headline(b['sub'],g.cy+260*g.u,40,GY,ap(lt,0.6),maxw=g.W*0.8) if False else g.text(b['sub'],"Inter",34 if g.short else 38,g.cx,g.cy+235*g.u,GY,ap(lt,0.6))
+
+@vis('oldmath')
+def _(g,b,lt,d,wt):
+    k=ap(lt,0); w=(860 if g.short else 900)*g.u
+    g.box(g.cx-w/2,g.cy-260*g.u,w,180*g.u,30*g.u,DK,0.95*k,GY,3,k)
+    g.text("SAME OLD METHOD","Anton",80,g.cx,g.cy-145*g.u,WH,k)
+    k2=ap(lt,0.9); g.text("+","Anton",100,g.cx,g.cy+10*g.u,CY,k2)
+    k3=ap(lt,1.3); g.box(g.cx-w/2,g.cy+60*g.u,w,180*g.u,30*g.u,DK,0.95*k3,YE,3,k3)
+    g.text("FASTER CODE, MORE CHIPS","Anton",70 if g.short else 76,g.cx,g.cy+175*g.u,YE,k3)
+    g.text("NEW MATH?  NO","Anton",80,g.cx,g.cy+360*g.u,RD,ap(lt,(wt('new') or 0.6)))
+
+@vis('curve')
+def _(g,b,lt,d,wt):
+    st=b['stage']; cr=g.cr; w=(860 if g.short else 1100)*g.u; h=(720 if g.short else 560)*g.u; x0=g.cx-w/2; y0=g.cy+h/2
+    cr.set_source_rgba(*GY,0.8); cr.set_line_width(4*g.u); cr.move_to(x0,y0-h); cr.line_to(x0,y0); cr.line_to(x0+w,y0); cr.stroke()
+    g.text("KEY SIZE →","Inter Black",32,x0+w,y0+50*g.u,GY,1,'r'); g.text("TIME","Inter Black",32,x0,y0-h-20*g.u,GY,1,'l')
+    def draw(fn,col,k,lab):
+        cr.set_source_rgba(*col,1); cr.set_line_width(9*g.u); cr.move_to(x0,y0)
+        N=80
+        for i in range(int(N*k)+1):
+            x=i/N; y=min(1.05,fn(x)); cr.line_to(x0+x*w,y0-y*h)
+        cr.stroke()
+        if k>0.95: g.text(lab,"Anton",56,x0+w*0.98,y0-min(1.0,fn(0.98))*h-20*g.u if fn(0.98)<1 else y0-h+50*g.u,col,1,'r')
+    k1=ap(lt,0,1.4) if st==1 else 1
+    draw(lambda x:(math.exp(6*x)-1)/(math.exp(6*0.8)-1),RD,k1,"TODAY: EXPLOSIVE")
+    if st==2: draw(lambda x:0.25*x*x+0.1*x,GR,ap(lt,0.3,1.4),"RUMORED: GENTLE")
+
+@vis('quantum')
+def _(g,b,lt,d,wt):
+    cr=g.cr; k=ap(lt,0); cx,cy=g.cx,g.cy-30*g.u
+    for i in range(5):
+        r=(90+i*60)*g.u; cr.set_source_rgba(*CY,(0.5-i*0.08)*k); cr.set_line_width(4*g.u); cr.arc(cx,cy,r,0,7); cr.stroke()
+    for i in range(6):
+        an=lt*1.5+i*1.05; r=(150+(i%3)*60)*g.u; cr.set_source_rgba(*YE,k); cr.arc(cx+math.cos(an)*r,cy+math.sin(an)*r,12*g.u,0,7); cr.fill()
+    g.text("SHOR'S ALGORITHM","Anton",90,cx,cy-360*g.u if g.short else cy-330*g.u,WH,k)
+    k2=ap(lt,(wt('quantum') or d*0.5)-0.1)
+    g.box(g.cx-330*g.u,cy+300*g.u,660*g.u,120*g.u,24*g.u,RD,0.18*k2,RD,4,k2)
+    g.text("NEEDS A QUANTUM COMPUTER","Inter Black",36,g.cx,cy+372*g.u,RD,k2)
+
+def clockface(g,cx,cy,r,ang,col,k):
+    cr=g.cr; cr.new_path(); cr.set_source_rgba(*col,k); cr.set_line_width(10*g.u); cr.arc(cx,cy,r,0,7); cr.stroke()
+    for i in range(12):
+        a=i/12*6.283; cr.move_to(cx+math.cos(a)*r*0.82,cy+math.sin(a)*r*0.82); cr.line_to(cx+math.cos(a)*r*0.92,cy+math.sin(a)*r*0.92)
+    cr.set_line_width(6*g.u); cr.stroke()
+    cr.set_line_width(12*g.u); cr.move_to(cx,cy); cr.line_to(cx+math.cos(ang-1.57)*r*0.7,cy+math.sin(ang-1.57)*r*0.7); cr.stroke()
+
+@vis('clock')
+def _(g,b,lt,d,wt):
+    k=ap(lt,0); clockface(g,g.cx,g.cy-60*g.u,230*g.u,lt*0.6,CY,k)
+    g.text("NORMAL COMPUTERS","Anton",80,g.cx,g.cy+270*g.u,YE,ap(lt,(wt('normal') or 1)-0.1))
+    g.text("before quantum arrives","Inter Black",40,g.cx,g.cy+340*g.u,WH,ap(lt,(wt('before') or 2)-0.1))
+
+@vis('clock2')
+def _(g,b,lt,d,wt):
+    t0=(wt('jumped') or d*0.7)-0.2; jump=ap(lt,t0,0.5)
+    r=(230 if g.short else 170)*g.u
+    clockface(g,g.cx,g.cy-110*g.u,r,0.3+jump*3.5+math.sin(lt*40)*0.03*jump,mix(CY,RD,jump),1)
+    g.text("Q-DAY SOONER?","Anton",110,g.cx,g.cy-110*g.u+r+150*g.u,WH,ap(lt,0))
+
+@vis('vault')
+def _(g,b,lt,d,wt):
+    k=eb(lt/0.45) if lt>0 else 0; icon(g,'vault',g.cx,g.cy-60*g.u,340*k,CY)
+    g.text("NOT RELEASED","Anton",100,g.cx,g.cy+230*g.u,RD,ap(lt,(wt('releasing') or 1)-0.1))
+
+@vis('harvest')
+def _(g,b,lt,d,wt):
+    cr=g.cr; random.seed(3)
+    bx=g.cx; by=g.cy+120*g.u
+    g.box(bx-220*g.u,by-140*g.u,440*g.u,280*g.u,30*g.u,DK,0.95,YE,4,1)
+    g.text("STORED","Anton",70,bx,by+25*g.u,YE)
+    for i in range(14):
+        f=((lt*0.6+i/14)%1); sx=g.W*(0.1+0.8*((i*37)%14)/14); sy=g.cy-460*g.u
+        x=lerp(sx,bx,f); y=lerp(sy,by,f); padlock(g,x,y,50*(1-f*0.5),col=CY,a=(1-f))
+    g.text("HARVEST NOW","Anton",80,g.cx,g.cy-300*g.u if not g.short else g.cy-330*g.u,WH,ap(lt,(wt('harvest') or 2)-0.1))
+    g.text("DECRYPT LATER","Anton",80,g.cx,by+250*g.u,RD,ap(lt,(wt('decrypt') or 3)-0.1))
+
+@vis('aes')
+def _(g,b,lt,d,wt):
+    st=b['stage']; cr=g.cr; n=10; w=(80 if g.short else 100)*g.u; gp=14*g.u; tot=n*w+(n-1)*gp; x0=g.cx-tot/2
+    g.text("AES","Anton",140,g.cx,g.cy-170*g.u,WH,ap(lt,0)); g.text("10 ROUNDS","Inter Black",36,g.cx,g.cy-110*g.u,GY,ap(lt,0.1))
+    for i in range(n):
+        k=ap(lt,0.1+i*0.06); weak=i<7
+        col=(RD if weak else GR) if st==2 else (YE if weak else (0.3,0.35,0.45))
+        g.box(x0+i*(w+gp),g.cy-40*g.u,w,200*g.u,12*g.u,col,0.9*k)
+        g.text(str(i+1),"Anton",44,x0+i*(w+gp)+w/2,g.cy+80*g.u,BG,k)
+    if st==1: g.text("WEAKENED: 7 ROUNDS","Anton",70,g.cx,g.cy+290*g.u,YE,ap(lt,1))
+    else:
+        g.text("FULL AES: NOT AFFECTED","Anton",70,g.cx,g.cy+290*g.u,GR,ap(lt,(wt('full') or 1.5)-0.1))
+
+@vis('weak1024')
+def _(g,b,lt,d,wt):
+    k=ap(lt,0); g.text("1,024-BIT RSA","Anton",120,g.cx,g.cy-120*g.u,WH,k)
+    for i in range(2):
+        x=g.cx+(i-0.5)*360*g.u; k2=eb((lt-1-i*0.5)/0.4) if lt>1+i*0.5 else 0
+        g.push(x,g.cy+90*g.u,max(0.01,k2)); g.box(-140*g.u,-80*g.u,280*g.u,160*g.u,24*g.u,RD,0.2,RD,4,1); g.text(f"WEAKNESS {i+1}","Anton",48,0,18*g.u,RD); g.pop()
+    g.text("found by AI agents (human-supervised)","Inter",34,g.cx,g.cy+260*g.u,GY,ap(lt,0.8))
+
+@vis('probe')
+def _(g,b,lt,d,wt):
+    cr=g.cr; padlock(g,g.cx,g.cy-30*g.u,300,col=CY)
+    for i in range(3):
+        an=lt*1.2+i*2.09; r=300*g.u; x=g.cx+math.cos(an)*r; y=g.cy-30*g.u+math.sin(an)*r*0.8
+        cr.set_source_rgba(*YE,0.9); cr.arc(x,y,22*g.u,0,7); cr.fill(); cr.set_line_width(3*g.u); cr.set_source_rgba(*YE,0.4); cr.move_to(x,y); cr.line_to(g.cx,g.cy-30*g.u); cr.stroke()
+    g.text("NOT BROKEN","Anton",90,g.cx,g.cy+290*g.u,GR,ap(lt,0)); g.text("BUT BEING PROBED","Anton",90,g.cx,g.cy+400*g.u,YE,ap(lt,(wt('probing') or 2)-0.1))
+
+@vis('mathflood')
+def _(g,b,lt,d,wt):
+    random.seed(8); syms=["∫","∑","π","√","∂","∞","λ","≤","∈","≠"]
+    for i in range(60):
+        st=i*0.04; k=ap(lt,st,0.3)
+        x=g.W*random.random(); y=g.H*(0.1+0.75*random.random())
+        g.text(random.choice(syms),"DejaVu Sans",random.uniform(40,90),x,y,CY,0.35*k)
+    n=int(eo(lt/max(1,d*0.5))*400); g.text(f"{n}+","Anton",230,g.cx,g.cy+40*g.u,YE,ap(lt,0)); g.text("MATH RESULTS","Anton",80,g.cx,g.cy+150*g.u,WH,ap(lt,0.2))
+
+@vis('people21')
+def _(g,b,lt,d,wt):
+    cols=7; rows=3; sp=(120 if g.short else 130)*g.u
+    for i in range(21):
+        r,c=divmod(i,cols); k=eb((lt-i*0.05)/0.35) if lt>i*0.05 else 0
+        icon(g,'person',g.cx+(c-(cols-1)/2)*sp,g.cy-150*g.u+r*sp*1.1,90*k,CY)
+    g.text("21 CRYPTOGRAPHERS","Anton",90,g.cx,g.cy+260*g.u,WH,ap(lt,0.6)); g.text("STANFORD · MIT · JOHNS HOPKINS","Inter Black",34,g.cx,g.cy+330*g.u,YE,ap(lt,(wt('Stanford') or 1.5)-0.1))
+
+@vis('coin')
+def _(g,b,lt,d,wt):
+    k=ap(lt,0); icon(g,'coin',g.cx,g.cy-120*g.u,260,YE,k)
+    g.text("NO EVIDENCE OF AN IMMEDIATE THREAT","Inter Black",36 if g.short else 44,g.cx,g.cy+110*g.u,GR,ap(lt,(wt('evidence') or 1)-0.2))
+    g.text("BITCOIN USES NO RSA","Anton",90,g.cx,g.cy+260*g.u,WH,ap(lt,(wt('Bitcoin') or 3)-0.1))
+
+@vis('pq')
+def _(g,b,lt,d,wt):
+    cr=g.cr; k=ap(lt,0)
+    y=g.cy; x0=g.W*0.12; x1=g.W*0.88
+    cr.set_line_width(5*g.u); cr.set_source_rgba(*CY,0.4*k); cr.move_to(x0,y); cr.line_to(x1,y); cr.stroke()
+    icon(g,'phone',x0,y,160,WH,k); icon(g,'globe',x1,y,170,WH,k)
+    for i in range(5):
+        f=(lt*0.5+i/5)%1; x=lerp(x0+80*g.u,x1-90*g.u,f); padlock(g,x,y-10*g.u,52,col=GR)
+    g.text("POST-QUANTUM","Anton",100,g.cx,y-200*g.u,GR,ap(lt,(wt('post-quantum') or 1)-0.2)); g.text("no factoring needed","Inter Black",40,g.cx,y+180*g.u,WH,ap(lt,1.5))
+
+@vis('apps')
+def _(g,b,lt,d,wt):
+    for i,(lab) in enumerate(["iMessage","WhatsApp"]):
+        x=g.cx+(i-0.5)*(440 if not g.short else 420)*g.u; k=eb((lt-i*0.4)/0.4) if lt>i*0.4 else 0
+        g.push(x,g.cy-40*g.u,max(0.01,k)); g.box(-170*g.u,-170*g.u,340*g.u,340*g.u,60*g.u,DK,0.95,GR,4,1); icon(g,'chat',0,-20*g.u,170,GR); g.text(lab,"Inter Black",38,0,120*g.u,WH); g.pop()
+    g.text("DON'T RELY ON RSA","Anton",96,g.cx,g.cy+270*g.u,GR,ap(lt,1))
+
+@vis('infra')
+def _(g,b,lt,d,wt):
+    items=[('hospital','HOSPITALS','Hospitals'),('bolt','INFRASTRUCTURE','infrastructure'),('plane','AIR TRAFFIC','Air')]
+    for i,(ic,lab,w) in enumerate(items):
+        st=(wt(w) or i*0.7)-0.15; k=eb((lt-st)/0.4) if lt>st else 0
+        if g.short: x=g.cx; y=g.cy-330*g.u+i*330*g.u
+        else: x=g.cx+(i-1)*520*g.u; y=g.cy
+        if k<=0: continue
+        g.box(x-200*g.u,y-150*g.u,400*g.u,300*g.u,36*g.u,DK,0.95,RD,4,0.8)
+        icon(g,ic,x,y-30*g.u,150*k,RD); g.text(lab,"Inter Black",34,x,y+110*g.u,WH)
+    g.text("HARD TO UPGRADE","Anton",80,g.cx,g.H*(0.13 if g.short else 0.16),RD,ap(lt,0.2))
+
+@vis('infra2')
+def _(g,b,lt,d,wt):
+    cr=g.cr; k=ap(lt,0); w=(860 if g.short else 1100)*g.u; x0=g.cx-w/2; y=g.cy
+    g.text("UPGRADE TIME","Anton",90,g.cx,y-140*g.u,WH,k)
+    g.box(x0,y-40*g.u,w,80*g.u,40*g.u,(1,1,1),0.08)
+    p=cl(lt/max(1,d))*0.35; g.box(x0,y-40*g.u,max(80*g.u,w*p),80*g.u,40*g.u,YE,0.95)
+    g.text("YEARS","Anton",110,g.cx,y+200*g.u,RD,ap(lt,(wt('years') or 1)-0.1))
+
+@vis('verdict')
+def _(g,b,lt,d,wt):
+    k=cl(lt/0.25); sc=lerp(2.0,1.0,eo(k)); g.push(g.cx,g.cy-60*g.u,sc)
+    g.box(-300*g.u,-180*g.u,600*g.u,360*g.u,40*g.u,RD,0.15*k,RD,8,k); g.text("NO","Anton",260,0,95*g.u,RD,k); g.pop()
+    g.text("NOT PUBLICLY. NOT YET.","Anton",80,g.cx,g.cy+230*g.u,WH,ap(lt,0.6))
+
+@vis('todo')
+def _(g,b,lt,d,wt):
+    k=eb(lt/0.45) if lt>0 else 0; g.push(g.cx,g.cy-90*g.u,max(0.01,k)); icon(g,'update',0,0,260,GR); g.pop()
+    g.text("KEEP DEVICES UPDATED","Anton",86,g.cx,g.cy+190*g.u,GR,ap(lt,(wt('updated') or 2)-0.1))
+    g.text("no panic needed","Inter Black",40,g.cx,g.cy+270*g.u,WH,ap(lt,0.4))
+
+@vis('outro')
+def _(g,b,lt,d,wt):
+    cr=g.cr; k=ap(lt,0)
+    g.glow(g.cx,g.cy,500*g.u,CY,0.25*k)
+    cr.select_font_face("Anton",0,0); cr.set_font_size(150*g.u)
+    a=cr.text_extents("VIRAL "); bb=cr.text_extents("DECODED"); x=g.cx-(a.x_advance+bb.x_advance)/2
+    g.text("VIRAL ","Anton",150,x,g.cy+40*g.u,WH,k,'l'); g.text("DECODED","Anton",150,x+a.x_advance,g.cy+40*g.u,CY,k,'l')
+    k2=ap(lt,(wt('Subscribe') or 1)-0.1); g.box(g.cx-230*g.u,g.cy+120*g.u,460*g.u,110*g.u,55*g.u,RD,k2)
+    g.text("SUBSCRIBE","Anton",64,g.cx,g.cy+197*g.u,WH,k2)
+
+# ---------------- captions
+def captions(g,words,lt,keys):
+    if not words: return
+    n=3 if g.short else 6
+    groups=[]; cur=[]
+    for i,(a,b_,w) in enumerate(words):
+        cur.append(i)
+        if len(cur)==n or w.endswith(('.',',','?','!',':')) or i==len(words)-1: groups.append(cur); cur=[]
+    gi=None
+    for j,gr in enumerate(groups):
+        st=words[gr[0]][0]; en=words[groups[j+1][0]][0] if j+1<len(groups) else 1e9
+        if st-0.05<=lt<en: gi=gr
+    if gi is None: return
+    size=78 if g.short else 54; y=g.H*(0.79 if g.short else 0.9)
+    toks=[words[i][2] for i in gi]; full=' '.join(toks)
+    x=g.cx-g.tw(full,"Anton" if g.short else "Inter Black",size)/2
+    face="Anton" if g.short else "Inter Black"
+    if not g.short:
+        wbox=g.tw(full,face,size)+60*g.u; g.box(g.cx-wbox/2,y-size*g.u*0.95,wbox,size*g.u*1.35,16*g.u,(0,0,0),0.55)
+    for i in gi:
+        a,b_,w=words[i]; said=lt>=a-0.02
+        key=w.strip('.,!?:"“”').lower() in keys
+        col=YE if key else WH
+        al=1.0 if said else (0.45)
+        now=a-0.02<=lt<b_+0.08
+        pop_=1.0+(0.08 if (key and now) else 0.0)
+        if pop_>1:
+            ww=g.tw(w,face,size); g.push(x+ww/2,y-size*g.u*0.35,pop_); g.text(w,face,size,0,size*g.u*0.35,col,al,'c',outline=10 if g.short else 0); g.pop()
+        else:
+            g.text(w+' ',face,size,x,y,col,al,'l',outline=10 if g.short else 0)
+        x+=g.tw(w+' ',face,size)
+
+# ---------------- pipeline
+def load(spec,which):
+    sp=importlib.util.spec_from_file_location('s',spec); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return getattr(m,which)
+
+def tts(beats,out):
+    import edge_tts, edge_tts.communicate as c
+    ca=os.path.expanduser("~/.ccr/ca-bundle.crt")
+    if os.path.exists(ca): c._SSL_CTX=c.SSL_CTX=ssl.create_default_context(cafile=ca)
+    async def one(i,text):
+        mp3=f"{out}/v{i:02d}.mp3"; js=mp3+".json"
+        if os.path.exists(js) and json.load(open(js)).get('text')==text and json.load(open(js)).get('voice')==VOICE: return json.load(open(js))['words']
+        for k in range(8):
+            try:
+                com=edge_tts.Communicate(text,VOICE,rate="+8%",boundary="WordBoundary"); ws=[]; au=bytearray()
+                async for ch in com.stream():
+                    if ch["type"]=="audio": au+=ch["data"]
+                    elif ch["type"]=="WordBoundary": ws.append([ch["offset"]/1e7,(ch["offset"]+ch["duration"])/1e7,ch["text"]])
+                if not au or not ws: raise RuntimeError("empty")
+                open(mp3,"wb").write(au); json.dump({'text':text,'words':ws,'voice':VOICE},open(js,"w")); return ws
+            except Exception as e: print("tts retry",i,e,flush=True); await asyncio.sleep(4)
+        raise SystemExit("TTS failed")
+    async def main(): return [await one(i,re.sub(r"\*","",b['t'])) for i,b in enumerate(beats)]
+    return asyncio.run(main())
+
+def dur(p): return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",p]).decode())
+
+def attach_punct(words,text):
+    """edge-tts words lack punctuation: re-attach from the script text"""
+    toks=re.sub(r"\*","",text).split(); out=[]; j=0
+    for (a,b,w) in words:
+        best=w
+        for k in range(j,min(j+4,len(toks))):
+            if re.sub(r"[^\w']","",toks[k]).lower().startswith(re.sub(r"[^\w']","",w).lower()[:3] or w.lower()):
+                best=toks[k]; j=k+1; break
+        out.append([a,b,best])
+    return out
+
+def build_timeline(beats,words,out,short):
+    gap=0.18 if short else 0.32; T=[]; t=0.0
+    lst=open(f"{out}/alist.txt","w")
+    for i,b in enumerate(beats):
+        mp3=f"{out}/v{i:02d}.mp3"; d=dur(mp3)+gap
+        if b['v']=='chapter': d+=0.5
+        wav=f"{out}/p{i:02d}.wav"
+        subprocess.run(["ffmpeg","-y","-loglevel","error","-i",mp3,"-af","apad","-t",f"{d:.4f}","-ar","44100","-ac","2",wav],check=True)
+        lst.write(f"file 'p{i:02d}.wav'\n")
+        keys={x.lower() for m_ in re.findall(r"\*([^*]+)\*",b['t']) for x in re.findall(r"[\w',\-]+",m_)}
+        T.append(dict(s=t,d=d,words=attach_punct(words[i],b['t']),keys=keys)); t+=d
+    lst.close(); return T,t
+
+def make_frame(beats,T,bg,W,H,short,t,surf=None):
+    sf=surf or cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H); cr=cairo.Context(sf); g=G(cr,W,H,short)
+    bg.draw(g,t)
+    i=max(0,max(k for k in range(len(T)) if T[k]['s']<=t+1e-6) if t>=0 else 0); b=beats[i]; lt=t-T[i]['s']; d=T[i]['d']
+    words=T[i]['words']
+    def wt(w):
+        for a,_,x in words:
+            if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
+        return None
+    # beat push-in + flash-in
+    WIDE={'quote','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
+    sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
+    cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
+    V[b['v']](g,b,lt,d,wt)
+    cr.restore()
+    fin=cl(1-lt/0.16)
+    if fin>0 and i>0:
+        rnd=random.Random(i*31+int(lt*60))
+        for _ in range(7):
+            yy=rnd.random()*H; hh=rnd.uniform(4,26)*g.u
+            cr.set_source_rgba(*(CY if rnd.random()<0.6 else RD),0.55*fin); cr.rectangle(0,yy,W,hh); cr.fill()
+        cr.set_source_rgba(1,1,1,0.06*fin); cr.paint()
+    # chrome
+    if not short:
+        g.text("VIRAL","Anton",34,40*g.u,64*g.u,WH,0.85,'l'); g.text("DECODED","Anton",34,40*g.u+g.tw("VIRAL ","Anton",34),64*g.u,CY,0.85,'l')
+        cr.set_source_rgba(*CY,0.8); cr.rectangle(0,H-6*g.u,W*cl(t/T[-1]['s']/1.0 if T[-1]['s'] else 0),6*g.u); cr.fill()
+    else:
+        g.text("VIRAL DECODED","Anton",40,g.cx,150*g.u,WH,0.0)
+    captions(g,words,lt,T[i]['keys'])
+    return sf
+
+def render_beat(args):
+    spec,which,out,short,i=args
+    beats=load(spec,which); T=json.load(open(f"{out}/timeline.json"))
+    for x in T: x['keys']=set(x['keys'])
+    W,H=(1080,1920) if short else (1920,1080); bg=Bg(W,H)
+    s=T[i]['s']; n=int(round((s+T[i]['d'])*FPS))-int(round(s*FPS))
+    f0=int(round(s*FPS)); tmp=f"{out}/seg{i:02d}.tmp.mp4"
+    ff=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","bgra","-s",f"{W}x{H}","-r",str(FPS),"-i","-",
+        "-c:v","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p","-r",str(FPS),tmp],stdin=subprocess.PIPE)
+    sf=cairo.ImageSurface(cairo.FORMAT_ARGB32,W,H)
+    for f in range(n):
+        make_frame(beats,T,bg,W,H,short,(f0+f)/FPS,sf); sf.flush(); ff.stdin.write(bytes(sf.get_data()))
+    ff.stdin.close(); assert ff.wait()==0; os.rename(tmp,f"{out}/seg{i:02d}.mp4"); return i
+
+def sfx(T,total,out,short):
+    SR=44100; n=int(total*SR)+SR; a=np.zeros(n); rng=np.random.default_rng(1)
+    for k,x in enumerate(T):
+        if k==0: continue
+        i0=int(x['s']*SR)-int(0.12*SR); L=int(0.35*SR); tt=np.arange(L)/SR
+        noise=rng.standard_normal(L); env=np.sin(np.pi*np.clip(tt/0.35,0,1))**2
+        # simple lowpass sweep via cumulative smoothing
+        sm=np.convolve(noise,np.ones(30)/30,mode='same'); w=sm*env*0.5
+        if i0>=0: a[i0:i0+L]+=w[:max(0,min(L,n-i0))]
+    np.clip(a,-1,1,out=a); import wave
+    with wave.open(f"{out}/sfx.wav","w") as wf:
+        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR); wf.writeframes((a*32767*0.6).astype(np.int16).tobytes())
+
+def main():
+    spec,which,out=sys.argv[1],sys.argv[2],sys.argv[3]; os.makedirs(out,exist_ok=True)
+    short=(which=='SHORT'); beats=load(spec,which); W,H=(1080,1920) if short else (1920,1080)
+    words=tts(beats,out); T,total=build_timeline(beats,words,out,short)
+    json.dump([dict(x,keys=sorted(x['keys'])) for x in T],open(f"{out}/timeline.json","w"))
+    print("total",round(total,2),"s",flush=True)
+    if '--frames' in sys.argv:
+        ts=[float(x) for x in sys.argv[sys.argv.index('--frames')+1].split(',')]; bg=Bg(W,H)
+        for x in T: pass
+        for k,t in enumerate(ts):
+            make_frame(beats,T,bg,W,H,short,t).write_to_png(f"{out}/f{k}.png")
+        return
+    only=None
+    if '--only' in sys.argv: only=[int(x) for x in sys.argv[sys.argv.index('--only')+1].split(',')]
+    from multiprocessing import Pool
+    todo=[i for i in range(len(beats)) if (only is None or i in only)]
+    if only is None: todo=[i for i in todo if not os.path.exists(f"{out}/seg{i:02d}.mp4")]
+    with Pool(2) as p:
+        for i in p.imap_unordered(render_beat,[(spec,which,out,short,i) for i in todo]): print("seg",i,flush=True)
+    with open(f"{out}/vlist.txt","w") as f:
+        for i in range(len(beats)): f.write(f"file 'seg{i:02d}.mp4'\n")
+    subprocess.run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",f"{out}/vlist.txt","-c","copy",f"{out}/video.mp4"],check=True)
+    subprocess.run(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",f"{out}/alist.txt","-c","copy",f"{out}/voice.wav"],check=True)
+    sfx(T,total,out,short)
+    subprocess.run(["python3",os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../mmf/kit/music.py"),str(total+1)],cwd=out,check=True)
+    final=f"{out}/final.mp4"
+    subprocess.run(["ffmpeg","-y","-loglevel","error","-i",f"{out}/video.mp4","-i",f"{out}/voice.wav","-i",f"{out}/music.wav","-i",f"{out}/sfx.wav",
+        "-filter_complex","[2:a]volume=0.07[m];[3:a]volume=0.35[s];[1:a][m][s]amix=inputs=3:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5[a]",
+        "-map","0:v","-map","[a]","-c:v","copy","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",final],check=True)
+    print("DONE",final,round(total,1))
+
+if __name__=="__main__": main()
