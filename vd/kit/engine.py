@@ -611,6 +611,112 @@ def _(g,b,lt,d,wt):
     k2=ap(lt,(wt('Subscribe') or 1)-0.1); g.box(g.cx-230*g.u,g.cy+120*g.u,460*g.u,110*g.u,55*g.u,RD,k2)
     g.text("SUBSCRIBE","Anton",64,g.cx,g.cy+197*g.u,WH,k2)
 
+
+# ---------------- Ep2 visuals (Riemann / $1M prize)
+def isprime(n): return n>1 and all(n%k for k in range(2,int(n**0.5)+1))
+
+@vis('prize')
+def _(g,b,lt,d,wt):
+    k=lerp(0.85,1.0,eb(lt/0.4)); g.glow(g.cx,g.cy,480*g.u,YE,0.22)
+    g.push(g.cx,g.cy-60*g.u,k); g.box(-420*g.u,-150*g.u,840*g.u,300*g.u,40*g.u,DK,0.95,YE,6,1)
+    g.text("$1,000,000","Anton",170,0,62*g.u,YE); g.pop()
+    g.text("SOLVED BY AI","Anton",96,g.cx,g.cy-300*g.u,WH,1.0)
+    st=(wt('why') or 1.8)-0.15; k2=eb((lt-st)/0.35) if lt>st else 0
+    if k2>0:
+        g.push(g.cx,g.cy+250*g.u,max(0.01,k2),-0.06); g.box(-330*g.u,-80*g.u,660*g.u,160*g.u,24*g.u,RD,0.95)
+        g.text("NOBODY PAID?","Anton",92,0,34*g.u,WH); g.pop()
+
+@vis('primes')
+def _(g,b,lt,d,wt):
+    cols=8; rows=7; cs=92*g.u; x0=g.cx-cols*cs/2; y0=g.cy-rows*cs/2+80*g.u
+    g.text("1859","Anton",120,g.cx,y0-150*g.u,YE,ap(lt,0)); g.text("PRIME NUMBERS","Anton",70,g.cx,y0-40*g.u,CY,ap(lt,0.6))
+    for n in range(1,cols*rows+1):
+        r=(n-1)//cols; c=(n-1)%cols; x=x0+c*cs; y=y0+r*cs
+        p=isprime(n); on=p and lt>0.4+n*0.025
+        g.box(x+5*g.u,y+5*g.u,cs-10*g.u,cs-10*g.u,14*g.u,CY if on else (1,1,1),0.9 if on else 0.06)
+        g.text(str(n),"Anton",44,x+cs/2,y+cs*0.66,BG if on else GY,1.0 if on else 0.6)
+
+@vis('zeros')
+def _(g,b,lt,d,wt):
+    cr=g.cr; st=b.get('stage',1); top=g.cy-420*g.u; bot=g.cy+380*g.u; lx=g.cx
+    k=ap(lt,0)
+    cr.set_line_width(6*g.u); cr.set_source_rgba(*YE,0.9*k); cr.move_to(lx,top); cr.line_to(lx,bot); cr.stroke()
+    g.text("THE 1/2 LINE","Anton",60,lx,top-30*g.u,YE,k)
+    random.seed(7); n=26
+    for i in range(n):
+        y=bot-(i+0.5)*(bot-top)/n; t0=0.2+i*0.06
+        if lt<t0: continue
+        snap=(wt('perfect') or 1.6)-0.3; a=ap(lt,snap+i*0.02,0.5); jx=(random.random()-0.5)*700*g.u
+        x=lerp(lx+jx,lx,a) if st==1 else lx
+        g.glow(x,y,26*g.u,CY,0.6); cr.set_source_rgba(*WH,1); cr.arc(x,y,9*g.u,0,7); cr.fill()
+    if st==1:
+        g.text("HIDDEN PATTERN","Anton",78,g.cx,bot+110*g.u,CY,ap(lt,(wt('perfect') or 1.5)-0.1))
+    else:
+        cnt=int(10_000_000_000_000*eo(cl(lt/1.6)))
+        g.box(g.cx-390*g.u,g.cy-100*g.u,780*g.u,300*g.u,30*g.u,DK,1.0,GR,4,1)
+        g.text(f"{cnt:,}","Anton",84,g.cx,g.cy+30*g.u,GR)
+        g.text("CHECKED","Anton",70,g.cx,g.cy+150*g.u,WH,ap(lt,0.3))
+        g.text("NOT A PROOF","Anton",92,g.cx,bot+110*g.u,RD,ap(lt,(wt('proving') or 3)-0.3))
+
+@vis('datecard')
+def _(g,b,lt,d,wt):
+    k=eb(lt/0.4) if lt>0 else 0
+    g.push(g.cx,g.cy-170*g.u,max(0.01,k)); g.box(-230*g.u,-200*g.u,460*g.u,400*g.u,40*g.u,WH,0.96)
+    g.box(-230*g.u,-200*g.u,460*g.u,120*g.u,40*g.u,RD,1); g.box(-230*g.u,-130*g.u,460*g.u,50*g.u,0,RD,1)
+    g.text("NOV","Anton",76,0,-112*g.u,WH); g.text("20","Anton",210,0,150*g.u,BG); g.pop()
+    k2=ap(lt,(wt('mathematician') or 1)-0.1)
+    g.box(g.cx-420*g.u,g.cy+110*g.u,360*g.u,130*g.u,30*g.u,DK,0.95*k2,CY,4,k2); icon(g,'person',g.cx-330*g.u,g.cy+175*g.u,80,CY,k2)
+    g.text("HUMAN","Anton",56,g.cx-210*g.u,g.cy+197*g.u,WH,k2)
+    g.text("+","Anton",100,g.cx,g.cy+210*g.u,YE,k2)
+    k3=ap(lt,(wt('Claude') or 2)-0.1)
+    g.box(g.cx+60*g.u,g.cy+110*g.u,360*g.u,130*g.u,30*g.u,DK,0.95*k3,YE,4,k3); icon(g,'chip',g.cx+150*g.u,g.cy+175*g.u,80,YE,k3)
+    g.text("AI","Anton",64,g.cx+290*g.u,g.cy+200*g.u,WH,k3)
+    g.text("“PROVED IT”","Anton",110,g.cx,g.cy+420*g.u,GR,ap(lt,(wt('proved') or 3)-0.1))
+
+@vis('lines')
+def _(g,b,lt,d,wt):
+    cr=g.cr; x0=g.cx-400*g.u; w=800*g.u; top=g.cy-440*g.u; h=620*g.u
+    g.box(x0,top,w,h,30*g.u,DK,0.95,CY,4,0.8)
+    cr.save(); g.rr(x0,top,w,h,30*g.u); cr.clip()
+    rnd=random.Random(3); words=["theorem","lemma","have","exact","by","simp","intro","apply","rw","calc","zeta","∀","s","ζ"]
+    lh=34*g.u; off=(lt*900*g.u)%lh; first=int(lt*900*g.u/lh)
+    for j in range(int(h/lh)+2):
+        rr=random.Random(first+j); y=top+30*g.u+j*lh-off; ind=rr.randint(0,3)
+        txt=' '.join(rr.choice(words[:11]) for _ in range(rr.randint(2,6)))
+        g.text(f"{(first+j)%99999:>5}  "+"  "*ind+txt,"DejaVu Sans Mono",24,x0+24*g.u,y,CY if rr.random()<0.7 else GY,0.55,'l')
+    cr.restore()
+    cnt=int(17_000_000*eo(cl(lt/max(0.8,d*0.55))))
+    g.box(g.cx-390*g.u,top+h+40*g.u,780*g.u,170*g.u,30*g.u,BG,0.95,YE,5,1)
+    g.text(f"{cnt:,}","Anton",120,g.cx,top+h+170*g.u,YE)
+    g.text("LINES OF PROOF","Anton",70,g.cx,top+h+290*g.u,WH,ap(lt,0.4))
+
+@vis('rules')
+def _(g,b,lt,d,wt):
+    g.text("THE $1M RULES","Anton",100,g.cx,g.cy-330*g.u,YE,ap(lt,0))
+    items=[("PUBLISH IN A JOURNAL",'journal'),("WAIT 2 YEARS",'two'),("MATHEMATICIANS AGREE",'years')]
+    for i,(lab,w) in enumerate(items):
+        st=0.3 if i==0 else (wt(w) or 0.6+i*0.8)-0.2+(0.5 if i==2 else 0); k=ap(lt,st)
+        y=g.cy-180*g.u+i*190*g.u
+        g.box(g.cx-430*g.u,y,860*g.u,150*g.u,30*g.u,DK,0.95*k,GY,3,k)
+        g.box(g.cx-400*g.u,y+30*g.u,90*g.u,90*g.u,16*g.u,(1,1,1),0.08*k,GY,3,k)
+        g.text(lab,"Anton",58,g.cx-280*g.u,y+98*g.u,WH,k,'l')
+    k=ap(lt,max(1.2,d-1.4)); g.text("CLOCK: STILL RUNNING","Anton",72,g.cx,g.cy+470*g.u,RD,k)
+
+@vis('stamp2')
+def _(g,b,lt,d,wt):
+    g.text("RIEMANN HYPOTHESIS","Anton",80,g.cx,g.cy-250*g.u,WH,0.5)
+    k=cl(lt/0.25); sc=lerp(2.2,1.0,eo(k)); g.push(g.cx,g.cy,sc,-0.1); cr=g.cr
+    w=820*g.u; h=190*g.u; cr.set_line_width(12*g.u)
+    g.rr(-w/2,-h/2,w,h,20*g.u); cr.set_source_rgba(*RD,k); cr.stroke()
+    g.text(b['stamp'],"Anton",116,0,46*g.u,RD,k); g.pop()
+    g.text(b.get('sub',''),"Anton",86,g.cx,g.cy+290*g.u,YE,ap(lt,(wt('yet') or 2.5)-0.2))
+
+@vis('loop2')
+def _(g,b,lt,d,wt):
+    k=ap(lt,0); g.glow(g.cx,g.cy,450*g.u,YE,0.2*k)
+    g.text("$1,000,000","Anton",160,g.cx,g.cy,YE,k)
+    g.text("?","Anton",200,g.cx,g.cy+250*g.u,WH,ap(lt,0.2))
+
 # ---------------- captions
 def captions(g,words,lt,keys):
     if not words: return
@@ -626,7 +732,8 @@ def captions(g,words,lt,keys):
     if gi is None: return
     size=78 if g.short else 54; y=g.H*(0.79 if g.short else 0.9)
     toks=[words[i][2] for i in gi]; full=' '.join(toks)
-    x=g.cx-g.tw(full,"Anton" if g.short else "Inter Black",size)/2
+    gap_=14*g.u if g.short else 0
+    x=g.cx-(g.tw(full,"Anton" if g.short else "Inter Black",size)+gap_*(len(toks)-1))/2
     face="Anton" if g.short else "Inter Black"
     if not g.short:
         wbox=g.tw(full,face,size)+60*g.u; g.box(g.cx-wbox/2,y-size*g.u*0.95,wbox,size*g.u*1.35,16*g.u,(0,0,0),0.55)
@@ -641,7 +748,7 @@ def captions(g,words,lt,keys):
             ww=g.tw(w,face,size); g.push(x+ww/2,y-size*g.u*0.35,pop_); g.text(w,face,size,0,size*g.u*0.35,col,al,'c',outline=10 if g.short else 0); g.pop()
         else:
             g.text(w+' ',face,size,x,y,col,al,'l',outline=10 if g.short else 0)
-        x+=g.tw(w+' ',face,size)
+        x+=g.tw(w+' ',face,size)+gap_
 
 # ---------------- pipeline
 def load(spec,which):
@@ -703,7 +810,7 @@ def make_frame(beats,T,bg,W,H,short,t,surf=None):
             if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
         return None
     # beat push-in + flash-in
-    WIDE={'quote','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    WIDE={'rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
     base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
     sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
     cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
