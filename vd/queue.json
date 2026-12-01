@@ -2,7 +2,7 @@
  {
   "slug": "ep001-ai-encryption",
   "kind": "short",
-  "status": "ready",
+  "status": "done",
   "publish_at": "2026-12-01T23:30:00Z",
   "topic": "AI vs encryption (RSA factoring rumor, late Nov 2026)",
   "title": "Did AI Just Crack Your Bank's Lock? 🔓 #shorts",
@@ -35,7 +35,10 @@
    "cover": 8,
    "competition": 8,
    "loop": 9
-  }
+  },
+  "video_id": "gHTJuTXpW4E",
+  "uploaded_on": "2026-12-01",
+  "note": "publicStatsViewable came back true despite 'false' param"
  },
  {
   "slug": "ep001-ai-encryption",
