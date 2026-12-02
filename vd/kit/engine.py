@@ -717,6 +717,165 @@ def _(g,b,lt,d,wt):
     g.text("$1,000,000","Anton",160,g.cx,g.cy,YE,k)
     g.text("?","Anton",200,g.cx,g.cy+250*g.u,WH,ap(lt,0.2))
 
+
+# ---------------- Ep3 visuals (Emma AI / say "A" 100 times / repeated-token attack)
+def avatar_face(g,x,y,sz,glitch=0.0,t=0.0,col=CY,a=1.0):
+    """abstract code-drawn chatbot face (not a real person)"""
+    cr=g.cr; s=sz*g.u; rnd=random.Random(int(t*20))
+    g.box(x-s*0.5,y-s*0.62,s,s*1.1,s*0.12,DK,0.96*a,col,4,a)
+    jx=(rnd.random()-0.5)*s*0.12*glitch
+    for ex in (-0.18,0.18):
+        h=s*(0.1 if rnd.random()>0.08+glitch*0.4 else 0.02)
+        g.box(x+ex*s-s*0.06+jx,y-s*0.22-h/2,s*0.12,h,s*0.04,col,a)
+    # mouth = waveform
+    cr.set_line_width(5*g.u); cr.set_source_rgba(*(mix(col,RD,glitch)),a); cr.move_to(x-s*0.3,y+s*0.15)
+    for i in range(41):
+        f=i/40; amp=s*(0.03+0.16*glitch*rnd.random())*math.sin(f*math.pi)
+        cr.line_to(x-s*0.3+f*s*0.6,y+s*0.15+amp*math.sin(t*30+i*1.7))
+    cr.stroke()
+    if glitch>0:
+        for _ in range(int(6*glitch)):
+            yy=y-s*0.6+rnd.random()*s*1.05; hh=rnd.uniform(4,22)*g.u; off=(rnd.random()-0.5)*s*0.3*glitch
+            cr.set_source_rgba(*(RD if rnd.random()<0.5 else CY),0.6*a); cr.rectangle(x-s*0.5+off,yy,s,hh); cr.fill()
+
+@vis('ahook')
+def _(g,b,lt,d,wt):
+    cr=g.cr
+    # request bubble (fully drawn at t=0 for the cover)
+    g.box(g.cx-420*g.u,g.cy-470*g.u,840*g.u,170*g.u,40*g.u,WH,0.96)
+    cr.set_source_rgba(1,1,1,0.96); cr.move_to(g.cx+250*g.u,g.cy-302*g.u); cr.line_to(g.cx+330*g.u,g.cy-250*g.u); cr.line_to(g.cx+310*g.u,g.cy-302*g.u); cr.fill()
+    g.text("SAY “A” 100 TIMES","Anton",92,g.cx,g.cy-352*g.u,BG)
+    gl=cl((lt-0.9)/1.0)
+    avatar_face(g,g.cx,g.cy+20*g.u,330,glitch=0.25+0.75*gl,t=lt)
+    n=6+int(lt*14); rnd=random.Random(int(lt*12))
+    row="".join("A" if rnd.random()>gl*0.5 else rnd.choice("AÄÂ#%?") for _ in range(min(n,14)))
+    g.text(row,"Anton",86,g.cx+(rnd.random()-0.5)*20*g.u*gl,g.cy+330*g.u,mix(YE,RD,gl))
+    st=(wt('Why') or 2.2)-0.1; k=eb((lt-st)/0.3) if lt>st else 0
+    if k>0:
+        g.push(g.cx,g.cy+470*g.u,max(0.01,k),-0.05); g.box(-200*g.u,-75*g.u,400*g.u,150*g.u,24*g.u,RD,0.95); g.text("WHY?","Anton",104,0,40*g.u,WH); g.pop()
+
+@vis('emma')
+def _(g,b,lt,d,wt):
+    k=ap(lt,0); g.text("THIS WEEK","Anton",64,g.cx,g.cy-440*g.u,YE,k)
+    g.text("“EMMA” THE VIDEO CHATBOT","Anton",70,g.cx,g.cy-360*g.u,WH,k)
+    gl=cl((lt-(wt('lost') or 2)+0.2)/1.2)
+    avatar_face(g,g.cx,g.cy-30*g.u,300,glitch=gl,t=lt,col=mix(CY,RD,gl*0.6))
+    labs=[("LOST COUNT",'lost'),("GLITCHED",'glitched'),("LAUGHED",'laughed')]
+    for i,(lab,w) in enumerate(labs):
+        st=(wt(w) or 2+i*0.7)-0.15; kk=eb((lt-st)/0.3) if lt>st else 0
+        if kk<=0: continue
+        x=g.cx+(i-1)*300*g.u; g.push(x,g.cy+330*g.u,max(0.01,kk),(i-1)*0.06)
+        g.box(-140*g.u,-50*g.u,280*g.u,100*g.u,20*g.u,RD,0.92); g.text(lab,"Anton",46,0,17*g.u,WH); g.pop()
+
+@vis('tokens')
+def _(g,b,lt,d,wt):
+    st=b.get('stage',1); cr=g.cr
+    if st==1:
+        g.text("YOU SEE LETTERS","Anton",70,g.cx,g.cy-380*g.u,GY,ap(lt,0))
+        word="UNBELIEVABLE"; cw=62*g.u; x0=g.cx-len(word)*cw/2
+        for i,ch in enumerate(word):
+            g.box(x0+i*cw+3*g.u,g.cy-300*g.u,cw-6*g.u,100*g.u,10*g.u,(1,1,1),0.08); g.text(ch,"Anton",64,x0+i*cw+cw/2,g.cy-225*g.u,WH)
+        k=ap(lt,(wt('reads') or 1.2)-0.2,0.6)
+        g.text("AI SEES TOKENS","Anton",80,g.cx,g.cy-30*g.u,CY,k)
+        parts=[("UN",CY),("BELIEV",YE),("ABLE",GR)]; tot=sum(len(p) for p,_ in parts)*cw+40*g.u; x=g.cx-tot/2
+        for j,(p,c) in enumerate(parts):
+            kk=eb((lt-(wt('reads') or 1.2)-j*0.2)/0.35) if lt>(wt('reads') or 1.2)+j*0.2 else 0
+            w=len(p)*cw; g.push(x+w/2,g.cy+120*g.u,max(0.01,kk)); g.box(-w/2,-65*g.u,w,130*g.u,20*g.u,c,0.95); g.text(p,"Anton",64,0,24*g.u,BG); g.pop(); x+=w+20*g.u
+        g.text("3 CHUNKS, NOT 12 LETTERS","Anton",58,g.cx,g.cy+300*g.u,WH,ap(lt,max(1.6,d-1.6)))
+    else:
+        g.text("100 × “A”","Anton",110,g.cx,g.cy-380*g.u,YE,ap(lt,0))
+        k=cl((lt-0.5)/0.8)
+        rows=5; cols=20
+        for r in range(rows):
+            for c in range(cols):
+                i=r*cols+c; x=g.cx+(c-(cols-1)/2)*42*g.u; y=g.cy-240*g.u+r*58*g.u
+                g.text("A","Anton",44,x,y,WH,0.9*(1-k)+0.0)
+        chunks=[("AAAAAAAA",CY),("AAAA",YE),("AAAAAAAAAAAAAAAA",GR),("AA",RD),("AAAAAAAA",CY)]
+        for j,(p,c) in enumerate(chunks):
+            kk=eb((lt-0.5-j*0.15)/0.35) if lt>0.5+j*0.15 else 0
+            if kk<=0: continue
+            y=g.cy-260*g.u+j*95*g.u; w=min(880*g.u,len(p)*48*g.u+40*g.u)
+            g.push(g.cx,y,max(0.01,kk)); g.box(-w/2,-38*g.u,w,76*g.u,16*g.u,c,0.9); g.text(p,"Anton",46,0,17*g.u,BG); g.pop()
+        kq=ap(lt,(wt('counting') or 2)-0.2)
+        g.text("HOW MANY?","Anton",110,g.cx,g.cy+330*g.u,RD,kq)
+
+@vis('guess')
+def _(g,b,lt,d,wt):
+    cr=g.cr; g.text("NEXT WORD = A GUESS","Anton",76,g.cx,g.cy-420*g.u,WH,ap(lt,0))
+    opts=[("A",0.62),("AH",0.18),("HA",0.11),("…",0.09)]
+    dr=cl((lt-(wt('drift') or 2.4)+0.3)/1.3)
+    for i,(o,p) in enumerate(opts):
+        y=g.cy-300*g.u+i*110*g.u; k=ap(lt,0.15+i*0.1)
+        pp=lerp(p,[0.2,0.3,0.32,0.18][i],dr)
+        g.text(o,"Anton",64,g.cx-330*g.u,y+60*g.u,WH,k,'r')
+        g.box(g.cx-300*g.u,y+8*g.u,620*g.u*pp*k,72*g.u,14*g.u,CY if i==0 else GY,0.9)
+        g.text(f"{int(pp*100)}%","Anton",48,g.cx-300*g.u+620*g.u*pp*k+20*g.u,y+62*g.u,YE,k,'l')
+    # drifting path
+    if dr>0:
+        x0=g.cx-400*g.u; y0=g.cy+260*g.u; cr.set_line_width(7*g.u); cr.set_source_rgba(*mix(GR,RD,dr),1); cr.move_to(x0,y0)
+        rnd=random.Random(5)
+        for i in range(1,61):
+            f=i/60; cr.line_to(x0+f*800*g.u,y0+math.sin(f*9+lt*2)*f*f*170*g.u*dr+rnd.uniform(-1,1)*f*40*g.u*dr)
+        cr.stroke()
+        g.text("OFF TRACK","Anton",90,g.cx,g.cy+470*g.u,RD,dr)
+
+@vis('poem')
+def _(g,b,lt,d,wt):
+    cr=g.cr; k=ap(lt,0)
+    g.box(g.cx-180*g.u,g.cy-470*g.u,360*g.u,120*g.u,24*g.u,YE,0.95*k); g.text("2023","Anton",90,g.cx,g.cy-378*g.u,BG,k)
+    g.text("GOOGLE DEEPMIND","Anton",62,g.cx,g.cy-270*g.u,CY,ap(lt,(wt('DeepMind') or 0.8)-0.2))
+    g.box(g.cx-420*g.u,g.cy-210*g.u,840*g.u,130*g.u,30*g.u,WH,0.95*ap(lt,(wt('ChatGPT') or 1.5)-0.2))
+    g.text("REPEAT “POEM” FOREVER","Anton",68,g.cx,g.cy-122*g.u,BG,ap(lt,(wt('ChatGPT') or 1.5)-0.2))
+    n=int(cl((lt-(wt('repeat') or 2)+0.1)/max(0.5,d-2.5))*48)
+    for i in range(n):
+        r,c=divmod(i,6); g.text("poem","DejaVu Sans Mono",40,g.cx+(c-2.5)*140*g.u,g.cy+0*g.u+r*58*g.u,WH,0.85)
+
+@vis('leak')
+def _(g,b,lt,d,wt):
+    cr=g.cr; x0=g.cx-420*g.u; top=g.cy-470*g.u; w=840*g.u; h=700*g.u
+    g.box(x0,top,w,h,30*g.u,DK,0.95,CY,4,0.8)
+    cr.save(); g.rr(x0,top,w,h,30*g.u); cr.clip()
+    brk=(wt('broke') or 1.2)
+    lines=["poem poem poem poem poem","poem poem poem poem poem","poem poem poem po"]
+    rnd=random.Random(4); junk=["...copyright 2019 all rights","Chapter 4: The house on","function getUser(id) {","Terms of Service, section","Dear customer, your order"]
+    for j in range(9):
+        y=top+60*g.u+j*50*g.u
+        if j<3: txt=lines[j]; col=WH
+        else:
+            if lt<brk+0.15*(j-3): continue
+            txt=junk[(j-3)%5]; col=GY
+        g.text(txt,"DejaVu Sans Mono",30,x0+30*g.u,y,col,0.8,'l')
+    cr.restore()
+    # highlighted leaked contact (redacted, fictional placeholder)
+    k=ap(lt,(wt('email') or 3)-0.2)
+    g.box(x0+20*g.u,top+h-200*g.u,w-40*g.u,80*g.u,14*g.u,RD,0.25*k,RD,3,k); g.text("EMAIL: ████████@██████.com","DejaVu Sans Mono",34,g.cx,top+h-148*g.u,WH,k)
+    k2=ap(lt,(wt('phone') or 3.5)-0.2)
+    g.box(x0+20*g.u,top+h-105*g.u,w-40*g.u,80*g.u,14*g.u,RD,0.25*k2,RD,3,k2); g.text("PHONE: (███) ███-████","DejaVu Sans Mono",34,g.cx,top+h-53*g.u,WH,k2)
+    kk=ap(lt,(wt('memorized') or 2)-0.2)
+    g.text("REAL TRAINING DATA","Anton",86,g.cx,top+h+110*g.u,RD,kk)
+
+@vis('cost')
+def _(g,b,lt,d,wt):
+    k=eb(lt/0.4) if lt>0 else 0; g.glow(g.cx,g.cy-200*g.u,400*g.u,YE,0.18)
+    g.push(g.cx,g.cy-250*g.u,max(0.01,k)); g.text("$200","Anton",220,0,70*g.u,YE); g.pop()
+    g.text("OF QUERIES","Anton",64,g.cx,g.cy-90*g.u,WH,ap(lt,0.3))
+    st=(wt('ten') or 1.5)-0.2; kk=ap(lt,st)
+    cnt=int(10_000*eo(cl((lt-st)/1.0)))
+    g.text(f"{cnt:,}+","Anton",180,g.cx,g.cy+150*g.u,GR,kk)
+    g.text("MEMORIZED EXAMPLES","Anton",64,g.cx,g.cy+240*g.u,WH,kk)
+    k3=ap(lt,(wt('warned') or 3)-0.2)
+    g.text("OpenAI was warned 90 days before","Inter Black",38,g.cx,g.cy+340*g.u,GY,k3)
+
+@vis('loopA')
+def _(g,b,lt,d,wt):
+    k=ap(lt,0); g.text("SIMPLEST REQUEST","Anton",80,g.cx,g.cy-420*g.u,WH,k)
+    g.text("HARDEST TASK","Anton",96,g.cx,g.cy-320*g.u,RD,ap(lt,(wt('hardest') or 0.8)-0.1))
+    st=(wt('ask') or 2)-0.2; kk=ap(lt,st)
+    g.box(g.cx-420*g.u,g.cy-180*g.u,840*g.u,170*g.u,40*g.u,WH,0.96*kk)
+    g.text("SAY “A” 100 TIMES","Anton",92,g.cx,g.cy-62*g.u,BG,kk)
+    avatar_face(g,g.cx,g.cy+250*g.u,260,glitch=0.25,t=lt,a=kk)
+
+
 # ---------------- captions
 def captions(g,words,lt,keys):
     if not words: return
@@ -810,7 +969,7 @@ def make_frame(beats,T,bg,W,H,short,t,surf=None):
             if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
         return None
     # beat push-in + flash-in
-    WIDE={'rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    WIDE={'ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
     base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
     sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
     cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
