@@ -85,5 +85,43 @@
   },
   "video_id": "mvI7N-tUVmE",
   "uploaded_on": "2026-12-01"
+ },
+ {
+  "slug": "ep003-say-a-100",
+  "kind": "short",
+  "status": "ready",
+  "publish_at": "2026-12-03T23:30:00Z",
+  "topic": "Emma AI glitch when asked to say 'A' 100 times (viral week of 1 Dec 2026) + 2023 DeepMind repeated-word attack on ChatGPT",
+  "title": "Why AI Breaks When You Say “A” 100 Times 🤖 #shorts",
+  "description": "This week, clips of Emma, a real-time video chatbot from Seattle startup Nuance Labs, went viral: asked to say the letter A one hundred times, it lost count, glitched and let out an eerie laugh. Why? AI doesn't read letters, it reads chunks called tokens, and every word it says is a guess at what comes next. Repeat one guess long enough and it can drift. In 2023, Google DeepMind researchers asked ChatGPT to repeat \"poem\" forever; it diverged and spat out memorized training data, including a real email and phone number. About $200 of queries pulled out over 10,000 examples. OpenAI was told 90 days before the paper went public.\n\nSources: Complex (Dec 1, 2026), GeekBlog (Dec 1, 2026), Nasr et al., \"Scalable Extraction of Training Data from (Production) Language Models\" (Google DeepMind, 2023), Schneier on Security.\n\nFollow ViralDecoded: the internet's biggest stories, explained.\n\n#AI #EmmaAI #ChatGPT",
+  "tags": [
+   "Emma AI",
+   "AI glitch",
+   "say A 100 times",
+   "AI chatbot",
+   "Nuance Labs",
+   "tokens",
+   "how AI works",
+   "ChatGPT",
+   "DeepMind",
+   "repeat poem forever",
+   "AI explained",
+   "tech news",
+   "ViralDecoded"
+  ],
+  "local_file": "vd/up/ep003-say-a-100-short.mp4",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/f43b2d62c73c2637b8b29acfe8791ba6d1c5274c/vd/up/ep003-say-a-100-short.mp4",
+  "score": {
+   "hook": 8,
+   "topic": 9,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 9,
+   "title": 8,
+   "cover": 8,
+   "competition": 8,
+   "loop": 8
+  }
  }
 ]
