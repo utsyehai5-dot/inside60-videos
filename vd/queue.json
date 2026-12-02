@@ -89,7 +89,7 @@
  {
   "slug": "ep003-say-a-100",
   "kind": "short",
-  "status": "ready",
+  "status": "done",
   "publish_at": "2026-12-03T23:30:00Z",
   "topic": "Emma AI glitch when asked to say 'A' 100 times (viral week of 1 Dec 2026) + 2023 DeepMind repeated-word attack on ChatGPT",
   "title": "Why AI Breaks When You Say “A” 100 Times 🤖 #shorts",
@@ -122,6 +122,8 @@
    "cover": 8,
    "competition": 8,
    "loop": 8
-  }
+  },
+  "video_id": "XBOOWkrXSuc",
+  "uploaded_on": "2026-12-02"
  }
 ]

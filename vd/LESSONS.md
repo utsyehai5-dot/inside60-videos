@@ -17,9 +17,16 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Caption bug fixed: key-word pop ate the spaces ("amillion-dollarmath"); engine now adds 14px gap between caption words (Ep1 video still has the old spacing).
 - Hook frame: draw the hook visual fully at t=0 (no fade/scale from 0) so the Short's first frame works as the cover.
 
+## Production notes (Ep 3, 2 Dec 2026)
+- Wave found via `trend.py "AI"` today-by-views (KNN "AI collapses after saying A 100 times" 623K) then `"Emma AI"` weekly: 10+ videos 80K–620K in a week, but explainers were tiny (best 20K) -> "why it happens" gap.
+- Pattern: viral AI *reaction* waves (people poking a bot) get huge views; our angle = the mechanism (tokens, next-word guess) + a scary real precedent (2023 DeepMind "poem forever" data leak).
+- Engine: added generic code-drawn chatbot face `avatar_face()` (no real person's likeness) + visuals ahook/emma/tokens/guess/poem/leak/cost/loopA. Keep tall layouts in WIDE set.
+- Ep1 views at day 1: 33. Too early for lessons; first real read on 3 Dec.
+
 ## Results log
 | Date | Video | Views 48h | Avg view duration | CTR | Lesson |
 |---|---|---|---|---|---|
 | (pending) | Ep1 Short: AI vs your bank's lock (gHTJuTXpW4E, live 1 Dec 23:30 UTC) | | | | |
 | (pending) | Ep1 Long: cancelled at quality gate | | | | |
 | (pending) | Ep2 Short: AI "Solved" a $1M Math Problem (mvI7N-tUVmE, live 2 Dec 23:30 UTC) | | | | |
+| (pending) | Ep3 Short: Why AI Breaks When You Say "A" 100 Times (XBOOWkrXSuc, live 3 Dec 23:30 UTC) | | | | |
