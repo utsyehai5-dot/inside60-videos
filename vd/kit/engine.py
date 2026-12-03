@@ -980,6 +980,134 @@ def _(g,b,lt,d,wt):
     g.text("NOT THE FORTUNE","Anton",100,g.cx,g.cy+90*g.u,GR,ap(lt,(wt('fortune') or 2.5)-0.2))
     g.text("$157 BILLION","Anton",80,g.cx,g.cy+260*g.u,GY,ap(lt,(wt('fortune') or 2.5)))
 
+# ---------------- Ep5 visuals (banned Nvidia chips in China)
+def flagbox(g,x,y,w,h,label,col,a=1.0,sub=None):
+    g.box(x-w/2,y-h/2,w,h,28*g.u,DK,0.95*a,col,5,a)
+    g.text(label,"Anton",64,x,y+(0 if sub else 22)*g.u,col,a)
+    if sub: g.text(sub,"Anton",40,x,y+60*g.u,GY,a)
+
+def gpu_card(g,x,y,sz,col=GR,a=1.0,rot=0.0):
+    g.push(x,y,1.0,rot); s=sz*g.u
+    g.box(-s*0.6,-s*0.36,s*1.2,s*0.72,s*0.08,DK,0.95*a,col,4,a)
+    icon(g,'chip',0,0,sz*0.55,col,a)
+    for i in range(6): g.box(-s*0.48+i*s*0.17,s*0.36,s*0.1,s*0.1,0,YE,0.9*a)
+    g.pop()
+
+@vis('chook')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-120*g.u,520*g.u,RD,0.22)
+    g.text("BANNED CHIPS","Anton",130,g.cx,g.cy-420*g.u,WH,1.0)
+    for i in range(3):
+        gpu_card(g,g.cx+(i-1)*290*g.u,g.cy-170*g.u+math.sin(lt*2+i)*8*g.u,230,GR,1.0,(i-1)*0.08)
+    k2=lerp(0.92,1.0,eb(lt/0.4))
+    g.push(g.cx,g.cy+90*g.u,k2,-0.04); g.box(-360*g.u,-85*g.u,720*g.u,170*g.u,26*g.u,RD,0.95); g.text("FOUND IN CHINA","Anton",96,0,36*g.u,WH); g.pop()
+    k=1.0
+    g.box(g.cx-330*g.u,g.cy+230*g.u,660*g.u,110*g.u,20*g.u,WH,0.95*k)
+    g.text("S/N  GB300-NVL72","DejaVu Sans Mono",48,g.cx,g.cy+302*g.u,BG,k)
+
+@vis('hours')
+def _(g,b,lt,d,wt):
+    cr=g.cr; x=g.cx; y=g.cy-170*g.u; r=230*g.u
+    p=eo(cl(lt/2.2))*11/12
+    cr.set_source_rgba(1,1,1,0.08); cr.arc(x,y,r,0,7); cr.fill()
+    cr.set_source_rgba(*YE,0.9); cr.move_to(x,y); cr.arc(x,y,r,-math.pi/2,-math.pi/2+p*2*math.pi); cr.close_path(); cr.fill()
+    cr.set_source_rgba(*BG,1); cr.arc(x,y,r*0.62,0,7); cr.fill()
+    g.text(f"{int(round(p*12))}","Anton",150,x,y+55*g.u,WH)
+    g.text("HOURS","Anton",110,g.cx,g.cy+170*g.u,YE,ap(lt,(wt('eleven') or 1.5)-0.2))
+    g.text("CLOSED-DOOR · CONGRESS","Anton",62,g.cx,g.cy+290*g.u,WH,ap(lt,(wt('Congress') or 3)-0.3))
+    icon(g,'bank',g.cx,g.cy-520*g.u,150,CY,ap(lt,0))
+
+@vis('oath')
+def _(g,b,lt,d,wt):
+    g.text("UNDER OATH","Anton",120,g.cx,g.cy-420*g.u,WH,ap(lt,0))
+    k=ap(lt,0.2); g.box(g.cx-300*g.u,g.cy-310*g.u,600*g.u,420*g.u,30*g.u,DK,0.95*k,CY,5,k)
+    icon(g,'person',g.cx,g.cy-120*g.u,220,CY,k)
+    g.text("“SOME CHIPS","Anton",70,g.cx,g.cy+230*g.u,WH,ap(lt,(wt('agreed') or 2)-0.2))
+    kk=ap(lt,(wt('diverted') or 3)-0.15)
+    g.push(g.cx,g.cy+370*g.u,lerp(1.3,1.0,kk),-0.03); g.box(-360*g.u,-75*g.u,720*g.u,150*g.u,24*g.u,RD,0.95*kk); g.text("WERE DIVERTED”","Anton",84,0,30*g.u,WH,kk); g.pop()
+    g.text("— as lawmakers describe it","Inter",34,g.cx,g.cy+500*g.u,GY,kk)
+
+@vis('route')
+def _(g,b,lt,d,wt):
+    cr=g.cr
+    pts=[(g.cx,g.cy-380*g.u,"USA",CY),(g.cx,g.cy-30*g.u,"SINGAPORE",GR),(g.cx,g.cy+320*g.u,"CHINA",RD)]
+    for j,(x,y,lab,col) in enumerate(pts):
+        st=[0,(wt('Singapore') or 1.5)-0.2,(wt('That') or 3)-0.2][j]; k=ap(lt,st)
+        flagbox(g,x,y,560*g.u,170*g.u,lab,col,k)
+    for j in range(2):
+        st=[(wt('Singapore') or 1.5)-0.3,(wt('That') or 3)-0.3][j]; p=cl((lt-st)/0.7)
+        y0=pts[j][1]+85*g.u; y1=pts[j+1][1]-85*g.u
+        if p>0:
+            cr.set_source_rgba(*(GR if j==0 else RD),0.9); cr.set_line_width(10*g.u); cr.set_dash([22*g.u,14*g.u] if j==1 else [])
+            cr.move_to(g.cx,y0); cr.line_to(g.cx,lerp(y0,y1,p)); cr.stroke(); cr.set_dash([])
+            icon(g,'chip',g.cx+140*g.u,lerp(y0,y1,p),70,(GR if j==0 else RD))
+    k=ap(lt,(wt('legal') or 3)-0.2); g.text("LEGAL","Anton",56,g.cx-200*g.u,(pts[0][1]+pts[1][1])/2+20*g.u,GR,k)
+    k=ap(lt,(wt('legal') or 3)); g.text("?","Anton",110,g.cx-200*g.u,(pts[1][1]+pts[2][1])/2+40*g.u,RD,k)
+
+@vis('records')
+def _(g,b,lt,d,wt):
+    g.text("MEGASPEED · SINGAPORE","Anton",70,g.cx,g.cy-450*g.u,GR,ap(lt,0))
+    for i in range(6):
+        st=0.3+i*0.25; k=ap(lt,st); x=g.cx+(i%3-1)*230*g.u; y=g.cy-280*g.u+(i//3)*170*g.u
+        g.box(x-95*g.u,y-70*g.u,190*g.u,140*g.u,14*g.u,WH,0.92*k)
+        for l in range(4): g.box(x-70*g.u,y-45*g.u+l*26*g.u,(140 if l<3 else 80)*g.u,10*g.u,4*g.u,GY,0.8*k)
+        icon(g,'check',x+60*g.u,y+45*g.u,50,GR,k)
+    st=(wt('thirteen') or 3)-0.2; p=eo(cl((lt-st)/1.2))
+    g.text(f"${13.3*p:.1f} BILLION","Anton",140,g.cx,g.cy+150*g.u,YE,ap(lt,st))
+    g.text("IN NVIDIA HARDWARE DEALS","Anton",58,g.cx,g.cy+250*g.u,WH,ap(lt,st+0.3))
+    g.text("110 approvals, 2024–2025 · per Reuters","Inter",34,g.cx,g.cy+330*g.u,GY,ap(lt,st+0.5))
+
+@vis('loan')
+def _(g,b,lt,d,wt):
+    g.text("SHANGHAI","Anton",110,g.cx,g.cy-450*g.u,RD,ap(lt,0))
+    k=eb(cl((lt-0.2)/0.45)) if lt>0.2 else 0
+    g.push(g.cx-170*g.u,g.cy-120*g.u,max(0.01,k))
+    g.box(-130*g.u,-220*g.u,260*g.u,440*g.u,16*g.u,DK,0.95,GR,5,1)
+    for i in range(9): g.box(-105*g.u,-195*g.u+i*46*g.u,210*g.u,34*g.u,6*g.u,GR,0.35+0.4*((i+int(lt*6))%3==0))
+    g.pop(); g.text("BLACKWELL RACK","Anton",44,g.cx-170*g.u,g.cy+150*g.u,WH,ap(lt,0.4))
+    st=(wt('loan') or 3)-0.4; kk=ap(lt,st)
+    g.text("=","Anton",120,g.cx+30*g.u,g.cy-80*g.u,WH,kk)
+    money_stack(g,g.cx+250*g.u,g.cy+20*g.u,int(1+8*eo(cl((lt-st)/1.0))),GR,kk,180)
+    g.text("$14M LOAN","Anton",110,g.cx,g.cy+320*g.u,YE,ap(lt,(wt('fourteen') or 3)-0.2))
+    g.text("rack pledged as collateral · per Bloomberg","Inter",34,g.cx,g.cy+400*g.u,GY,ap(lt,(wt('fourteen') or 3)))
+
+@vis('serial')
+def _(g,b,lt,d,wt):
+    k=ap(lt,0); g.box(g.cx-420*g.u,g.cy-470*g.u,840*g.u,120*g.u,60*g.u,WH,0.95*k)
+    full="WARRANTY LOOKUP: GB300-NVL72"; n=int(len(full)*cl((lt-0.2)/1.3))
+    g.text(full[:n]+("|" if int(lt*3)%2 else ""),"DejaVu Sans Mono",36,g.cx-380*g.u,g.cy-397*g.u,BG,k,'l')
+    s1=(wt('Taiwan') or 3)-0.2; s2=(wt('Sitting') or 4)-0.2
+    flagbox(g,g.cx,g.cy-170*g.u,600*g.u,190*g.u,"BUILT: TAIWAN",GR,ap(lt,s1))
+    flagbox(g,g.cx,g.cy+120*g.u,600*g.u,190*g.u,"FOUND: SHANGHAI",RD,ap(lt,s2))
+    p=cl((lt-s2+0.1)/0.5)
+    if p>0:
+        cr=g.cr; cr.set_source_rgba(*YE,0.9); cr.set_line_width(9*g.u); cr.move_to(g.cx,g.cy-75*g.u); cr.line_to(g.cx,g.cy-75*g.u+p*100*g.u); cr.stroke()
+
+@vis('dummy')
+def _(g,b,lt,d,wt):
+    g.text("FAKE SERVERS","Anton",120,g.cx,g.cy-450*g.u,RD,ap(lt,0))
+    n=int(3+21*eo(cl((lt-0.2)/1.8)))
+    for i in range(n):
+        x=g.cx+(i%6-2.5)*150*g.u; y=g.cy-300*g.u+(i//6)*120*g.u
+        g.box(x-62*g.u,y-45*g.u,124*g.u,90*g.u,10*g.u,DK,0.95,GY,3,1)
+        g.box(x-45*g.u,y-25*g.u,90*g.u,12*g.u,4*g.u,GY,0.6); g.box(x-45*g.u,y,60*g.u,12*g.u,4*g.u,GY,0.6)
+    st=(wt('fool') or 3)-0.3; k=ap(lt,st)
+    icon(g,'person',g.cx,g.cy+290*g.u,150,YE,k)
+    g.text("“LOOKS FINE”","Anton",70,g.cx,g.cy+420*g.u,YE,k)
+    g.text("Supermicro case, charged March 2026 (alleged)","Inter",32,g.cx,g.cy+490*g.u,GY,ap(lt,st+0.3))
+
+@vis('loopC')
+def _(g,b,lt,d,wt):
+    st1=(wt('blacklisted') or 3)-0.2
+    k=ap(lt,0); g.text("NO CHARGES VS NVIDIA","Anton",64,g.cx,g.cy-460*g.u,GY,k)
+    g.text("MEGASPEED DENIES WRONGDOING","Anton",52,g.cx,g.cy-385*g.u,GY,k)
+    kk=ap(lt,st1)
+    g.push(g.cx,g.cy-200*g.u,lerp(1.4,1.0,kk),-0.05); g.box(-380*g.u,-90*g.u,760*g.u,180*g.u,24*g.u,RD,0.95*kk); g.text("BLACKLISTED","Anton",120,0,42*g.u,WH,kk); g.pop()
+    g.text("U.S. Entity List · Nov 23","Inter",36,g.cx,g.cy-60*g.u,GY,kk)
+    st2=(wt('keep') or 5)-0.2; k2=ap(lt,st2)
+    for i in range(3): gpu_card(g,g.cx+(i-1)*290*g.u,g.cy+170*g.u,200,GR,k2,(i-1)*0.08)
+    g.text("STILL SHOWING UP","Anton",90,g.cx,g.cy+390*g.u,RD,k2)
+
 # ---------------- captions
 def captions(g,words,lt,keys):
     if not words: return
@@ -1073,7 +1201,7 @@ def make_frame(beats,T,bg,W,H,short,t,surf=None):
             if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
         return None
     # beat push-in + flash-in
-    WIDE={'bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    WIDE={'chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
     base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
     sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
     cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
