@@ -876,6 +876,112 @@ def _(g,b,lt,d,wt):
     avatar_face(g,g.cx,g.cy+250*g.u,260,glitch=0.25,t=lt,a=kk)
 
 
+# ---------------- Ep4 visuals (Warren Buffett's fortune)
+def money_stack(g,x,y,n,col=GR,a=1.0,w=200):
+    for i in range(n):
+        g.box(x-w/2*g.u,y-i*26*g.u,w*g.u,22*g.u,6*g.u,col,0.95*a,mix(col,BG,0.5),2,a)
+
+@vis('bhook')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-200*g.u,480*g.u,GR,0.22)
+    g.text("$157 BILLION","Anton",150,g.cx,g.cy-270*g.u,GR,1.0)
+    for i in range(5): money_stack(g,g.cx+(i-2)*180*g.u,g.cy-60*g.u,6+i%3*2,GR,1.0,150)
+    st=(wt('kids') or 2.5)-0.2; k=ap(lt,st)
+    for i in range(3):
+        x=g.cx+(i-1)*220*g.u; icon(g,'person',x,g.cy+190*g.u,150,WH,k)
+    k2=eb((lt-(wt('none') or 3.3)+0.1)/0.3) if lt>(wt('none') or 3.3)-0.1 else 0
+    if k2>0:
+        g.push(g.cx,g.cy+400*g.u,max(0.01,k2),-0.05); g.box(-330*g.u,-80*g.u,660*g.u,160*g.u,24*g.u,RD,0.95); g.text("KIDS GET ~0%","Anton",92,0,34*g.u,WH); g.pop()
+
+@vis('bdate')
+def _(g,b,lt,d,wt):
+    k=eb(lt/0.4) if lt>0 else 0
+    g.push(g.cx,g.cy-180*g.u,max(0.01,k)); g.box(-230*g.u,-200*g.u,460*g.u,400*g.u,40*g.u,WH,0.96)
+    g.box(-230*g.u,-200*g.u,460*g.u,120*g.u,40*g.u,RD,1); g.box(-230*g.u,-130*g.u,460*g.u,50*g.u,0,RD,1)
+    g.text("DEC","Anton",76,0,-112*g.u,WH); g.text("1","Anton",210,0,150*g.u,BG); g.pop()
+    g.text("THE ORACLE OF OMAHA","Anton",80,g.cx,g.cy+150*g.u,YE,ap(lt,(wt('Oracle') or 1)-0.2))
+    g.text("1930 – 2026 · AGE 96","Anton",70,g.cx,g.cy+260*g.u,WH,ap(lt,(wt('ninety') or 2)-0.2))
+
+@vis('house')
+def _(g,b,lt,d,wt):
+    cr=g.cr; k=eb(lt/0.45) if lt>0 else 0; x=g.cx; y=g.cy-120*g.u
+    g.push(x,y,max(0.01,k)); s=g.u
+    cr.set_source_rgba(*CY,1); cr.move_to(-260*s,-20*s); cr.line_to(0,-230*s); cr.line_to(260*s,-20*s); cr.close_path(); cr.fill()
+    g.box(-210*s,-30*s,420*s,260*s,8*s,DK,1,CY,5,1)
+    g.box(-50*s,90*s,100*s,140*s,6*s,YE,0.9)
+    for xx in (-160,90): g.box(xx*s,10*s,70*s,60*s,6*s,CY,0.5)
+    g.pop()
+    g.text("BOUGHT 1957","Anton",70,g.cx,g.cy+210*g.u,WH,ap(lt,(wt('1957') or 1.5)-0.2))
+    g.text("$31,500","Anton",170,g.cx,g.cy+380*g.u,YE,ap(lt,(wt('thirty') or 2.5)-0.2))
+
+@vis('pie')
+def _(g,b,lt,d,wt):
+    cr=g.cr; x=g.cx; y=g.cy-130*g.u; r=270*g.u; p=0.995*eo(cl(lt/1.4))
+    cr.set_source_rgba(1,1,1,0.08); cr.arc(x,y,r,0,7); cr.fill()
+    cr.set_source_rgba(*GR,0.95); cr.move_to(x,y); cr.arc(x,y,r,-math.pi/2,-math.pi/2+p*2*math.pi); cr.close_path(); cr.fill()
+    cr.set_source_rgba(*BG,1); cr.arc(x,y,r*0.55,0,7); cr.fill()
+    g.text(f"{p*100:.1f}%","Anton",110,x,y+40*g.u,WH)
+    g.text("TO CHARITY","Anton",100,g.cx,g.cy+300*g.u,GR,ap(lt,(wt('charity') or 2)-0.2))
+
+@vis('kids3')
+def _(g,b,lt,d,wt):
+    names=["SUSIE","HOWARD","PETER"]
+    g.text("HIS 3 KIDS","Anton",96,g.cx,g.cy-400*g.u,WH,ap(lt,0))
+    for i,n in enumerate(names):
+        x=g.cx+(i-1)*300*g.u; k=eb((lt-0.2-i*0.2)/0.35) if lt>0.2+i*0.2 else 0
+        g.push(x,g.cy-150*g.u,max(0.01,k)); g.box(-130*g.u,-150*g.u,260*g.u,300*g.u,30*g.u,DK,0.95,CY,4,1); icon(g,'person',0,-30*g.u,150,CY); g.text(n,"Anton",52,0,110*g.u,WH); g.pop()
+    st=(wt('give') or 2)-0.2; k=ap(lt,st)
+    for i in range(3):
+        f=cl((lt-st-i*0.15)/1.2); x=g.cx+(i-1)*300*g.u; yy=g.cy+60*g.u+f*260*g.u
+        if f>0: money_stack(g,x,yy,3,GR,1-f*0.6,110)
+    g.text("GIVE IT AWAY","Anton",110,g.cx,g.cy+420*g.u,GR,k)
+
+@vis('vote')
+def _(g,b,lt,d,wt):
+    g.text("EVERY GIFT NEEDS","Anton",76,g.cx,g.cy-420*g.u,WH,ap(lt,0))
+    no=lt>(wt('One') or 2.6)-0.1
+    for i in range(3):
+        x=g.cx+(i-1)*300*g.u; k=eb((lt-0.3-i*0.25)/0.3) if lt>0.3+i*0.25 else 0
+        isno=no and i==2
+        g.push(x,g.cy-150*g.u,max(0.01,k)); g.box(-120*g.u,-120*g.u,240*g.u,240*g.u,30*g.u,RD if isno else GR,0.2,RD if isno else GR,5,1)
+        icon(g,'x' if isno else 'check',0,0,170,RD if isno else GR); g.pop()
+    g.text("3 OF 3 YES","Anton",120,g.cx,g.cy+120*g.u,GR,ap(lt,(wt('all') or 1)-0.2))
+    if no:
+        k=ap(lt,(wt('One') or 2.6)-0.1); g.text("ONE NO = $0 MOVES","Anton",90,g.cx,g.cy+290*g.u,RD,k)
+
+@vis('deadline')
+def _(g,b,lt,d,wt):
+    g.text("DEADLINE","Anton",90,g.cx,g.cy-420*g.u,RD,ap(lt,0))
+    yr=int(lerp(2026,2034,eo(cl((lt-0.3)/1.6))))
+    g.box(g.cx-330*g.u,g.cy-330*g.u,660*g.u,300*g.u,40*g.u,DK,0.95,YE,6,1)
+    g.text(str(yr),"Anton",220,g.cx,g.cy-95*g.u,YE)
+    w=760*g.u; x0=g.cx-w/2; y=g.cy+60*g.u; p=cl((lt-0.3)/1.6)
+    g.box(x0,y,w,60*g.u,30*g.u,(1,1,1),0.08); g.box(x0,y,max(60*g.u,w*p),60*g.u,30*g.u,RD,0.9)
+    g.text("2026","Anton",50,x0,y+120*g.u,GY,1,'l'); g.text("2034","Anton",50,x0+w,y+120*g.u,GY,1,'r')
+    g.text("~8 YEARS TO GIVE $157B","Anton",70,g.cx,g.cy+330*g.u,WH,ap(lt,1.2))
+
+@vis('dynasty')
+def _(g,b,lt,d,wt):
+    k=ap(lt,0); g.text("NO DYNASTY","Anton",120,g.cx,g.cy-380*g.u,YE,k)
+    k1=ap(lt,(wt('live') or 1.8)-0.2)
+    g.box(g.cx-420*g.u,g.cy-230*g.u,380*g.u,330*g.u,30*g.u,DK,0.95*k1,GR,5,k1)
+    for i in range(3): icon(g,'person',g.cx-320*g.u+i*90*g.u,g.cy-110*g.u,90,GR,k1)
+    g.text("3 LIVE BRAINS","Anton",50,g.cx-230*g.u,g.cy+40*g.u,WH,k1)
+    g.text(">","Anton",140,g.cx,g.cy-10*g.u,YE,k1)
+    k2=ap(lt,(wt('dead') or 2.5)-0.2)
+    g.box(g.cx+40*g.u,g.cy-230*g.u,380*g.u,330*g.u,30*g.u,DK,0.95*k2,GY,5,k2)
+    icon(g,'sign',g.cx+230*g.u,g.cy-100*g.u,170,GY,k2)
+    g.text("A DEAD HAND","Anton",50,g.cx+230*g.u,g.cy+40*g.u,WH,k2)
+    g.text("— Buffett, 2024 letter (paraphrased)","Inter",32,g.cx,g.cy+190*g.u,GY,k2)
+
+@vis('loopB')
+def _(g,b,lt,d,wt):
+    k=ap(lt,0); g.glow(g.cx,g.cy-100*g.u,450*g.u,GR,0.2*k)
+    g.text("HE LEFT THEM","Anton",90,g.cx,g.cy-300*g.u,WH,k)
+    g.text("A JOB","Anton",200,g.cx,g.cy-80*g.u,YE,ap(lt,(wt('job') or 1.5)-0.2))
+    g.text("NOT THE FORTUNE","Anton",100,g.cx,g.cy+90*g.u,GR,ap(lt,(wt('fortune') or 2.5)-0.2))
+    g.text("$157 BILLION","Anton",80,g.cx,g.cy+260*g.u,GY,ap(lt,(wt('fortune') or 2.5)))
+
 # ---------------- captions
 def captions(g,words,lt,keys):
     if not words: return
@@ -969,7 +1075,7 @@ def make_frame(beats,T,bg,W,H,short,t,surf=None):
             if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
         return None
     # beat push-in + flash-in
-    WIDE={'ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    WIDE={'bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
     base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
     sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
     cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
