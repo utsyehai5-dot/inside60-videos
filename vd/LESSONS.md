@@ -28,6 +28,11 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Owner's rule: researcher mode, ship within hours of a wave instead of next day 23:30.
 - Hook card claims must be literally true: "kids get ~0%" changed to "NOT FOR HIS KIDS" (0.5% via will is unknown).
 
+## Production notes (Ep 5, 3 Dec 2026, researcher run 08:40 UTC)
+- Wave: Jensen Huang/Nvidia China-chips hearings: 10+ videos 100K-670K today (Daily Show, MS NOW, CNN, Fox Business); best Short only ~27K -> explainer gap ("how do banned chips get there").
+- Kept it non-partisan: skipped the Trump/ballroom and affair/spy angles; every claim attributed (Reuters, Bloomberg, lawmakers), plus "not charged / denies wrongdoing".
+- Day 3 views: Ep1 36, Ep2 47 (flat). Money/business waves are the bet now.
+
 ## Results log
 | Date | Video | Views 48h | Avg view duration | CTR | Lesson |
 |---|---|---|---|---|---|
@@ -35,4 +40,5 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 | (pending) | Ep1 Long: cancelled at quality gate | | | | |
 | (pending) | Ep2 Short: AI "Solved" a $1M Math Problem (mvI7N-tUVmE, live 2 Dec 23:30 UTC) | | | | |
 | (pending) | Ep3 Short: Why AI Breaks When You Say "A" 100 Times (XBOOWkrXSuc, live 3 Dec 23:30 UTC) | | | | |
+| (pending) | Ep5 Short: How Banned Nvidia Chips Keep Showing Up in China (oD2ufLu-tGo, live 3 Dec 10:00 UTC) | | | | |
 | (pending) | Ep4 Short: Buffett Died With $157 Billion (06C-kjUg238, live 3 Dec 14:00 UTC) | | | | |

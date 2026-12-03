@@ -149,5 +149,28 @@
   "video_id": "06C-kjUg238",
   "uploaded_on": "2026-12-03",
   "note": "fast-react: published same day the wave peaked (owner's researcher rule)"
+ },
+ {
+  "slug": "ep005-nvidia-chips",
+  "kind": "short",
+  "status": "done",
+  "publish_at": "2026-12-03T10:00:00Z",
+  "topic": "Jensen Huang 11-hour Congress interview (1-2 Dec 2026), Nvidia chips diverted to China via Megaspeed; public Senate hearing 3 Dec",
+  "title": "How Banned Nvidia Chips Keep Showing Up in China 🕵️ #shorts",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/1567d62cb42dd221dbaa49bc12678271423519b5/vd/up/ep005-nvidia-chips-short.mp4",
+  "score": {
+   "hook": 8,
+   "topic": 9,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 8,
+   "title": 8,
+   "cover": 8,
+   "competition": 8,
+   "loop": 8
+  },
+  "video_id": "oD2ufLu-tGo",
+  "uploaded_on": "2026-12-03"
  }
 ]
