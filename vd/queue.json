@@ -125,5 +125,29 @@
   },
   "video_id": "XBOOWkrXSuc",
   "uploaded_on": "2026-12-02"
+ },
+ {
+  "slug": "ep004-buffett-fortune",
+  "kind": "short",
+  "status": "done",
+  "publish_at": "2026-12-03T14:00:00Z",
+  "topic": "Warren Buffett died Dec 1, 2026: where his ~$157B goes (trust run by 3 kids, unanimous, by 2034)",
+  "title": "Buffett Died With $157 Billion. His Kids Won't Keep It 💰 #shorts",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/621d1c2d3c9bca1db2b2b96bae14dbb8046dd21f/vd/up/ep004-buffett-fortune-short.mp4",
+  "score": {
+   "hook": 9,
+   "topic": 9,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 9,
+   "title": 8,
+   "cover": 9,
+   "competition": 8,
+   "loop": 8
+  },
+  "video_id": "06C-kjUg238",
+  "uploaded_on": "2026-12-03",
+  "note": "fast-react: published same day the wave peaked (owner's researcher rule)"
  }
 ]

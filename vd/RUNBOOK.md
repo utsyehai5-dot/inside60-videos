@@ -30,6 +30,18 @@ Any score < 8 → fix and re-check. Still < 8 after 2 fixes → cancel (status "
 - Upload time: publish_at = 23:30 UTC (6:30 pm US Eastern) on the publish day.
 - Success test on day 30: any Short ≥ 50K views or channel ≥ 500 subscribers → keep and scale. Otherwise stop.
 
+## Researcher mode (owner's rule, 3 Dec 2026) — overrides "1 Short/day" and the fixed 23:30 slot
+The task runs every 4 hours. Each run = a researcher: catch a wave the moment it breaks and ship fast.
+- Wave test (all must hold): topic is < 48 h old; at least 2 videos/Shorts on it already have 100K+ views
+  (trend.py CAMSAggC/CAMSAggD); halal + fits a niche (money/billionaires/business first, then AI/tech/science);
+  we have an angle the top Shorts don't. No wave → no video this run (report nothing, stay quiet).
+- Ship: make the Short, quality gate as usual, upload with publish_at = next full hour that is ≥ 30 min away
+  (no waiting for 23:30). Max 2 uploads per UTC day; keep ≥ 2 h between publishes.
+- Zapier budget: count uploads this month in queue.json (2 tasks each). Stop uploading at 44 uploads/month.
+- Niche priority from 3 Dec: "money stories" (billionaires, companies, paydays, prices) — Ep4 Buffett was the pivot.
+- Day-7 check (8 Dec): if no Short has 5K views, switch the lead niche again.
+- Only notify the owner when something shipped, a Short crossed 10K views, or something failed.
+
 ## Daily run
 1. `bash claude-toolkit/setup.sh`; `pip install -q --break-system-packages edge-tts pycairo numpy`.
    Read /throttle.json: if now (UTC) < blocked_until → no Zapier uploads this run (still make the video, keep it "ready").

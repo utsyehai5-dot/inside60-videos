@@ -23,6 +23,11 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Engine: added generic code-drawn chatbot face `avatar_face()` (no real person's likeness) + visuals ahook/emma/tokens/guess/poem/leak/cost/loopA. Keep tall layouts in WIDE set.
 - Ep1 views at day 1: 33. Too early for lessons; first real read on 3 Dec.
 
+## Production notes (Ep 4, 3 Dec 2026)
+- Pivot to money niche: Buffett's death (1 Dec) had Shorts at 300K–1M views within 48 h, far above any AI explainer wave.
+- Owner's rule: researcher mode, ship within hours of a wave instead of next day 23:30.
+- Hook card claims must be literally true: "kids get ~0%" changed to "NOT FOR HIS KIDS" (0.5% via will is unknown).
+
 ## Results log
 | Date | Video | Views 48h | Avg view duration | CTR | Lesson |
 |---|---|---|---|---|---|
@@ -30,3 +35,4 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 | (pending) | Ep1 Long: cancelled at quality gate | | | | |
 | (pending) | Ep2 Short: AI "Solved" a $1M Math Problem (mvI7N-tUVmE, live 2 Dec 23:30 UTC) | | | | |
 | (pending) | Ep3 Short: Why AI Breaks When You Say "A" 100 Times (XBOOWkrXSuc, live 3 Dec 23:30 UTC) | | | | |
+| (pending) | Ep4 Short: Buffett Died With $157 Billion (06C-kjUg238, live 3 Dec 14:00 UTC) | | | | |
