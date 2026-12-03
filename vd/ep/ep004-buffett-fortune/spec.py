@@ -1,6 +1,6 @@
 # ViralDecoded Ep4 — Where Warren Buffett's $157B goes (died Dec 1, 2026). Facts checked 3 Dec 2026.
 SHORT = [
- dict(t="Warren Buffett died with about one hundred fifty seven billion dollars. His kids get almost *none* of it.", v="bhook"),
+ dict(t="Warren Buffett died with about one hundred fifty seven billion dollars. And his kids *won't keep it*.", v="bhook"),
  dict(t="On December 1st, the Oracle of Omaha passed away at *ninety six*.", v="bdate"),
  dict(t="He lived in the house he bought in 1957 for *thirty one thousand* dollars.", v="house"),
  dict(t="Now, over *ninety nine percent* of his fortune goes to charity.", v="pie"),

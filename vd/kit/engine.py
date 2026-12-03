@@ -884,14 +884,12 @@ def money_stack(g,x,y,n,col=GR,a=1.0,w=200):
 @vis('bhook')
 def _(g,b,lt,d,wt):
     g.glow(g.cx,g.cy-200*g.u,480*g.u,GR,0.22)
-    g.text("$157 BILLION","Anton",150,g.cx,g.cy-270*g.u,GR,1.0)
-    for i in range(5): money_stack(g,g.cx+(i-2)*180*g.u,g.cy-60*g.u,6+i%3*2,GR,1.0,150)
-    st=(wt('kids') or 2.5)-0.2; k=ap(lt,st)
+    g.text("$157 BILLION","Anton",150,g.cx,g.cy-380*g.u,GR,1.0)
+    for i in range(5): money_stack(g,g.cx+(i-2)*180*g.u,g.cy-20*g.u,6+i%3*2,GR,1.0,150)
     for i in range(3):
-        x=g.cx+(i-1)*220*g.u; icon(g,'person',x,g.cy+190*g.u,150,WH,k)
-    k2=eb((lt-(wt('none') or 3.3)+0.1)/0.3) if lt>(wt('none') or 3.3)-0.1 else 0
-    if k2>0:
-        g.push(g.cx,g.cy+400*g.u,max(0.01,k2),-0.05); g.box(-330*g.u,-80*g.u,660*g.u,160*g.u,24*g.u,RD,0.95); g.text("KIDS GET ~0%","Anton",92,0,34*g.u,WH); g.pop()
+        x=g.cx+(i-1)*220*g.u; icon(g,'person',x,g.cy+170*g.u,150,WH,1.0)
+    k2=lerp(0.9,1.0,eb(lt/0.4))
+    g.push(g.cx,g.cy+390*g.u,k2,-0.05); g.box(-380*g.u,-80*g.u,760*g.u,160*g.u,24*g.u,RD,0.95); g.text("NOT FOR HIS KIDS","Anton",92,0,34*g.u,WH); g.pop()
 
 @vis('bdate')
 def _(g,b,lt,d,wt):
@@ -920,7 +918,7 @@ def _(g,b,lt,d,wt):
     cr.set_source_rgba(1,1,1,0.08); cr.arc(x,y,r,0,7); cr.fill()
     cr.set_source_rgba(*GR,0.95); cr.move_to(x,y); cr.arc(x,y,r,-math.pi/2,-math.pi/2+p*2*math.pi); cr.close_path(); cr.fill()
     cr.set_source_rgba(*BG,1); cr.arc(x,y,r*0.55,0,7); cr.fill()
-    g.text(f"{p*100:.1f}%","Anton",110,x,y+40*g.u,WH)
+    g.text(f"{p*100:.1f}%","Anton",76,x,y+28*g.u,WH)
     g.text("TO CHARITY","Anton",100,g.cx,g.cy+300*g.u,GR,ap(lt,(wt('charity') or 2)-0.2))
 
 @vis('kids3')
