@@ -45,6 +45,9 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Hook frame fix: first frame must already show the payoff visual (phone alert + headline), not an empty phone.
 - Day 4.2 views: Ep1 40, Ep2 93, Ep3 16, Ep4 25, Ep5 23, Ep6 16.
 
+## Views check (4 Dec 20:30 UTC, researcher run; daily cap already hit, nothing made)
+- Ep6 Bitcoin 247 (best so far, money+crash angle), Ep2 95, Ep1 40, Ep3 38, Ep4 25, Ep5 23, Ep7 21.
+
 ## Results log
 | Date | Video | Views 48h | Avg view duration | CTR | Lesson |
 |---|---|---|---|---|---|
