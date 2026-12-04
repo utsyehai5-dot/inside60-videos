@@ -1280,6 +1280,196 @@ def _(g,b,lt,d,wt):
     k3=ap(lt,(wt("That's") or wt('why') or 3.6)-0.2)
     g.text("1 WARNING","Anton",110,g.cx,g.cy+500*g.u,YE,k3)
 
+# ---------------- Ep7 visuals (LA quakes -> ShakeAlert)
+def quake_phone(g,x,y,sz,a=1.0,buzz=0.0,t=0.0,alert=0.0):
+    s=sz*g.u; cr=g.cr; sh=math.sin(t*70)*10*g.u*buzz
+    g.push(x+sh,y,1.0,0.04*math.sin(t*55)*buzz)
+    g.box(-s*0.5,-s,s,s*2,s*0.14,DK,0.97*a,WH,5,a)
+    g.box(-s*0.42,-s*0.88,s*0.84,s*1.7,s*0.08,BG,a)
+    if alert>0:
+        g.box(-s*0.4,-s*0.6,s*0.8,s*0.75,s*0.08,RD,0.95*a*alert)
+        g.text("EARTHQUAKE","Anton",sz*0.17,0,-s*0.3,WH,a*alert)
+        g.text("DROP · COVER","Anton",sz*0.13,0,-s*0.08,WH,a*alert)
+        g.text("HOLD ON","Anton",sz*0.13,0,s*0.07,WH,a*alert)
+    g.pop()
+    if buzz>0:
+        cr.set_source_rgba(*YE,0.8*a*buzz); cr.set_line_width(6*g.u)
+        for k in (1,2):
+            for sg in (-1,1):
+                cr.arc(x+sh,y,s*(0.65+0.2*k),math.pi*(0.5-sg*0.5)-0.35,math.pi*(0.5-sg*0.5)+0.35) if sg<0 else cr.arc(x+sh,y,s*(0.65+0.2*k),-0.35,0.35)
+                cr.stroke()
+
+def seismo(g,x0,y,w,amp,p,col,lw=6,seed=3,start=0.0,big=0.0,t=0.0):
+    cr=g.cr; cr.set_source_rgba(*col,1); cr.set_line_width(lw*g.u); cr.set_line_join(1)
+    n=220; cr.move_to(x0,y)
+    for i in range(int(n*p)+1):
+        f=i/n; e=0.08
+        if f>start: e=0.08+amp*min(1,(f-start)*8)*math.exp(-(f-start)*2.5)*(1+big)
+        yy=y+math.sin(i*1.9+seed)*e*60*g.u*(0.6+0.4*math.sin(i*0.37))
+        cr.line_to(x0+f*w,yy)
+    cr.stroke()
+
+@vis('qhook')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-150*g.u,560*g.u,RD,0.18)
+    seismo(g,g.cx-440*g.u,g.cy-530*g.u,880*g.u,1.3,eo(cl(0.4+lt/1.2)),RD,6,start=0.25)
+    g.text("YOUR PHONE FEELS IT","Anton",100,g.cx,g.cy-380*g.u,WH,1.0)
+    quake_phone(g,g.cx,g.cy-60*g.u,220,1.0,1.0-cl((lt-2.2)/0.4),lt,1.0)
+    g.text("BEFORE YOU DO","Anton",96,g.cx,g.cy+250*g.u,YE,ap(lt,(wt('before') or 2)-0.2))
+    st=(wt('expires') or wt('December') or 4)-0.2; k=ap(lt,st,0.3)
+    if k>0:
+        g.push(g.cx,g.cy+410*g.u,lerp(1.5,1.0,k),-0.05); g.box(-420*g.u,-85*g.u,840*g.u,170*g.u,24*g.u,RD,0.95*k)
+        g.text("FUNDING ENDS DEC 11","Anton",92,0,34*g.u,WH,k); g.pop()
+
+@vis('qla')
+def _(g,b,lt,d,wt):
+    cr=g.cr; k0=ap(lt,0)
+    g.text("LOS ANGELES","Anton",110,g.cx,g.cy-470*g.u,WH,k0)
+    # coastline map (schematic)
+    cr.set_source_rgba(*DK,0.95*k0); cr.move_to(g.cx-450*g.u,g.cy-380*g.u); cr.line_to(g.cx+450*g.u,g.cy-380*g.u); cr.line_to(g.cx+450*g.u,g.cy+80*g.u)
+    pts=[(0.45,0.08),(0.2,0.02),(0.02,-0.05),(-0.12,0.05),(-0.2,0.22),(-0.28,0.3),(-0.45,0.28)]
+    for px,py in pts: cr.line_to(g.cx+px*1000*g.u,g.cy+py*1000*g.u-80*g.u)
+    cr.line_to(g.cx-450*g.u,g.cy-380*g.u); cr.close_path(); cr.fill_preserve(); cr.set_source_rgba(*CY,0.7*k0); cr.set_line_width(4*g.u); cr.stroke()
+    g.text("OCEAN","Anton",44,g.cx-300*g.u,g.cy+60*g.u,GY,0.6*k0)
+    g.text("LA","Anton",60,g.cx+120*g.u,g.cy-240*g.u,GY,0.8*k0)
+    ex,ey=g.cx-210*g.u,g.cy-60*g.u
+    st5=(wt('5.0') or wt('5') or 3)-0.3; st4=(wt('4.0') or wt('4') or 1)-0.3
+    for (st,mag,col,r0) in ((st4,"4.0",YE,90),(st5,"5.0",RD,140)):
+        k=ap(lt,st)
+        if k>0:
+            for j in range(3):
+                ph=((lt-st)*0.9+j/3)%1
+                cr.set_source_rgba(*col,(1-ph)*0.8*k); cr.set_line_width(6*g.u); cr.arc(ex,ey,r0*g.u*(0.3+ph*1.6),0,7); cr.stroke()
+    ks=ap(lt,st4)
+    g.box(g.cx-430*g.u,g.cy+170*g.u,400*g.u,170*g.u,22*g.u,YE,0.95*ks); g.text("M4.0","Anton",92,g.cx-230*g.u,g.cy+262*g.u,BG,ks); g.text("THURSDAY","Anton",34,g.cx-230*g.u,g.cy+318*g.u,BG,ks)
+    k5=ap(lt,st5)
+    g.box(g.cx+30*g.u,g.cy+170*g.u,400*g.u,170*g.u,22*g.u,RD,0.95*k5); g.text("M5.0","Anton",92,g.cx+230*g.u,g.cy+262*g.u,WH,k5); g.text("NOV 28","Anton",34,g.cx+230*g.u,g.cy+318*g.u,WH,k5)
+    sa=(wt('aftershocks') or wt('100') or 5)-0.4; ka=ap(lt,sa)
+    n=int(100*eo(cl((lt-sa)/1.0)))
+    g.text(f"{n}+ AFTERSHOCKS","Anton",96,g.cx,g.cy+480*g.u,WH,ka)
+
+@vis('qwaves')
+def _(g,b,lt,d,wt):
+    g.text("EVERY QUAKE = 2 WAVES","Anton",86,g.cx,g.cy-480*g.u,WH,ap(lt,0))
+    sp=(wt('P-wave') or wt('P') or 1.5)-0.3; kp=ap(lt,sp)
+    g.box(g.cx-440*g.u,g.cy-380*g.u,880*g.u,330*g.u,26*g.u,DK,0.9*kp,CY,3,kp)
+    g.text("P-WAVE","Anton",80,g.cx-400*g.u,g.cy-290*g.u,CY,kp,'l'); g.text("FAST · WEAK","Anton",56,g.cx+400*g.u,g.cy-290*g.u,GR,kp,'r')
+    if kp>0: seismo(g,g.cx-400*g.u,g.cy-150*g.u,800*g.u,0.35,eo(cl((lt-sp)/0.6)),CY,5,seed=1,start=0.05)
+    ss=(wt('S-wave') or wt('slower') or 3)-0.3; ks=ap(lt,ss)
+    g.box(g.cx-440*g.u,g.cy+10*g.u,880*g.u,400*g.u,26*g.u,DK,0.9*ks,RD,3,ks)
+    g.text("S-WAVE","Anton",80,g.cx-400*g.u,g.cy+100*g.u,RD,ks,'l'); g.text("SLOW · STRONG","Anton",56,g.cx+400*g.u,g.cy+100*g.u,RD,ks,'r')
+    if ks>0: seismo(g,g.cx-400*g.u,g.cy+270*g.u,800*g.u,1.4,eo(cl((lt-ss)/1.4)),RD,7,seed=5,start=0.15)
+    kd=ap(lt,(wt('damage') or 4.5)-0.2)
+    g.text("DOES THE DAMAGE","Anton",80,g.cx,g.cy+520*g.u,YE,kd)
+
+@vis('qsensors')
+def _(g,b,lt,d,wt):
+    cr=g.cr; k0=ap(lt,0)
+    g.text("1,500+ SENSORS","Anton",120,g.cx,g.cy-470*g.u,CY,k0)
+    g.text("CALIFORNIA · OREGON · WASHINGTON","Anton",44,g.cx,g.cy-390*g.u,GY,k0)
+    random.seed(4); dots=[]
+    for i in range(120):
+        f=i/120; x=g.cx+(-240+f*330+random.uniform(-90,90)+ (1-f)*80)*g.u; y=g.cy+(-320+f*720)*g.u
+        dots.append((x,y))
+    n=int(len(dots)*eo(cl(lt/1.4)))
+    for (x,y) in dots[:n]:
+        cr.set_source_rgba(*CY,0.9); cr.arc(x,y,7*g.u,0,7); cr.fill()
+    st=(wt('catch') or 2.5)-0.2; kc=cl((lt-st)/1.2)
+    if kc>0:
+        ex,ey=g.cx-20*g.u,g.cy+250*g.u
+        cr.set_source_rgba(*RD,1); cr.arc(ex,ey,16*g.u,0,7); cr.fill()
+        r=kc*420*g.u; cr.set_source_rgba(*CY,0.8*(1-kc*0.6)); cr.set_line_width(6*g.u); cr.arc(ex,ey,r,0,7); cr.stroke()
+        for (x,y) in dots[:n]:
+            if math.hypot(x-ex,y-ey)<r: cr.set_source_rgba(*YE,1); cr.arc(x,y,10*g.u,0,7); cr.fill()
+    kw=ap(lt,(wt('warning') or 4)-0.2)
+    if kw>0:
+        g.push(g.cx,g.cy+500*g.u,lerp(1.4,1,kw)); g.box(-330*g.u,-70*g.u,660*g.u,140*g.u,22*g.u,YE,0.95*kw); g.text("ALERT SENT","Anton",96,0,36*g.u,BG,kw); g.pop()
+
+@vis('qrace')
+def _(g,b,lt,d,wt):
+    cr=g.cr; g.text("THE RACE","Anton",130,g.cx,g.cy-470*g.u,WH,ap(lt,0))
+    x0=g.cx-420*g.u; x1=g.cx+420*g.u
+    # alert lane
+    ka=ap(lt,(wt('alert') or 0.5)-0.2); pa=eo(cl((lt-0.4)/0.7))
+    g.text("ALERT","Anton",64,x0,g.cy-300*g.u,YE,ka,'l'); g.text("≈ SPEED OF LIGHT","Anton",44,x0+800*g.u,g.cy-300*g.u,YE,ka,'r')
+    cr.set_source_rgba(*GY,0.4); cr.set_line_width(4*g.u); cr.move_to(x0,g.cy-220*g.u); cr.line_to(x1,g.cy-220*g.u); cr.move_to(x0,g.cy+60*g.u); cr.line_to(x1,g.cy+60*g.u); cr.stroke()
+    if ka>0:
+        icon(g,'bolt',lerp(x0,x1,pa),g.cy-220*g.u,110,YE,ka)
+    ks=ap(lt,(wt('shaking') or 2.5)-0.2); ps=0.45*eo(cl((lt-(wt('shaking') or 2.5))/2.5))
+    g.text("SHAKING","Anton",64,x0,g.cy-20*g.u,RD,ks,'l'); g.text("SPEED OF ROCK","Anton",44,x0+800*g.u,g.cy-20*g.u,RD,ks,'r')
+    if ks>0: seismo(g,x0,g.cy+60*g.u,(x1-x0)*max(0.02,ps)/1.0,0.9,1.0,RD,6,seed=2,start=0.0)
+    quake_phone(g,g.cx,g.cy+500*g.u,100,1.0,ka*(1 if pa>=1 else 0),lt,1 if pa>=1 else 0)
+    kw=ap(lt,(wt('wins') or wt('Light') or 4)-0.2)
+    g.text("ALERT WINS","Anton",130,g.cx,g.cy+260*g.u,GR,kw)
+
+@vis('qseconds')
+def _(g,b,lt,d,wt):
+    st=(wt('seconds') or 1.2)-0.3; k=ap(lt,st,0.3)
+    quake_phone(g,g.cx,g.cy-420*g.u,110,1.0,1.0,lt,1.0)
+    g.glow(g.cx,g.cy-190*g.u,320*g.u,YE,0.25*k)
+    g.push(g.cx,g.cy-150*g.u,lerp(1.4,1,k)); g.text("SECONDS","Anton",190,0,0,YE,k); g.pop()
+    g.text("BEFORE IT HITS","Anton",64,g.cx,g.cy-60*g.u,WH,k)
+    items=[('person',"DROP & COVER",'drop'),('plane',"SLOW TRAINS",'trains'),('vault',"SHUT VALVES",'valves')]
+    for i,(ic,lab,w) in enumerate(items):
+        s_=(wt(w) or (2.5+i*0.6))-0.3; kk=ap(lt,s_)
+        y=g.cy+60*g.u+i*150*g.u
+        g.box(g.cx-400*g.u,y,800*g.u,125*g.u,22*g.u,DK,0.95*kk,GR,3,kk)
+        if ic=='plane':
+            cr=g.cr; x=g.cx-310*g.u; yy=y+62*g.u
+            g.box(x-60*g.u,yy-35*g.u,120*g.u,70*g.u,14*g.u,GR,kk)
+        else: icon(g,ic,g.cx-310*g.u,y+62*g.u,90,GR,kk)
+        g.text(lab,"Anton",70,g.cx-200*g.u,y+88*g.u,WH,kk,'l')
+
+@vis('qmiss')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0)
+    g.box(g.cx-380*g.u,g.cy-540*g.u,760*g.u,160*g.u,26*g.u,CY,0.95*k0); g.text("SHAKEALERT","Anton",110,g.cx,g.cy-420*g.u,BG,k0)
+    km=ap(lt,(wt('50') or wt('million') or 1.5)-0.2)
+    g.text("50 MILLION","Anton",130,g.cx,g.cy-230*g.u,WH,km); g.text("PEOPLE COVERED","Anton",54,g.cx,g.cy-160*g.u,GY,km)
+    st=(wt('missed') or 3.5)-0.3; kk=ap(lt,st)
+    for i in range(53):
+        r,c=divmod(i,11); x=g.cx+(c-5)*72*g.u; y=g.cy+(-40+r*72)*g.u
+        ki=cl((lt-st-i*0.02)/0.2)
+        miss=i in (3,9,14,20,25,29,33,38,41,45,48,51)
+        col=RD if miss else GR
+        if ki>0:
+            if miss: icon(g,'x',x,y,58,RD,ki)
+            else: g.cr.set_source_rgba(*GR,ki); g.cr.arc(x,y,22*g.u,0,7); g.cr.fill()
+    k2=ap(lt,st+0.9)
+    g.text("MISSED 12 OF 53","Anton",100,g.cx,g.cy+400*g.u,RD,k2)
+    g.text("BIG QUAKES · 2019–2023","Anton",48,g.cx,g.cy+470*g.u,GY,k2)
+
+@vis('qmoney')
+def _(g,b,lt,d,wt):
+    g.text("NOW THE MONEY","Anton",110,g.cx,g.cy-480*g.u,YE,ap(lt,0))
+    st=(wt('cut') or 1.5)-0.3; k=ap(lt,st)
+    g.text("PROPOSED CUT","Anton",56,g.cx,g.cy-380*g.u,GY,k)
+    v=25.2*eo(cl((lt-st)/1.0))
+    g.text(f"-${v:.1f}M","Anton",180,g.cx,g.cy-220*g.u,RD,k)
+    for i in range(6):
+        f=cl((lt-st-i*0.08)/1.4); x=g.cx+(i-2.5)*130*g.u; y=g.cy-120*g.u+f*f*160*g.u
+        if k>0: money_stack(g,x,y,3,GR,k*(1-0.8*f),100)
+    sn=(wt('House') or 3.5)-0.2; kn=ap(lt,sn)
+    g.box(g.cx-420*g.u,g.cy+90*g.u,840*g.u,120*g.u,22*g.u,DK,0.95*kn,GR,3,kn)
+    g.text("HOUSE PANEL: NO CUT","Anton",70,g.cx,g.cy+175*g.u,GR,kn)
+    se=(wt('expires') or wt('11th') or 5)-0.3; ke=ap(lt,se,0.3)
+    if ke>0:
+        g.push(g.cx,g.cy+380*g.u,lerp(1.5,1,ke),0.04); g.box(-300*g.u,-120*g.u,600*g.u,240*g.u,28*g.u,WH,0.97*ke)
+        g.box(-300*g.u,-120*g.u,600*g.u,70*g.u,28*g.u,RD,ke); g.box(-300*g.u,-80*g.u,600*g.u,30*g.u,0,RD,ke)
+        g.text("FUNDING ENDS","Anton",44,0,-70*g.u,WH,ke); g.text("DEC 11","Anton",120,0,90*g.u,BG,ke); g.pop()
+
+@vis('qloop')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0)
+    seismo(g,g.cx-440*g.u,g.cy-470*g.u,880*g.u,0.9,eo(cl(lt/1.0)),RD,6,start=0.3)
+    g.text("LA WILL SHAKE AGAIN","Anton",92,g.cx,g.cy-330*g.u,WH,k0)
+    st=(wt('phone') or 2)-0.2; kp=ap(lt,st)
+    quake_phone(g,g.cx,g.cy+20*g.u,200,kp,kp*0.6,lt,0)
+    g.text("?","Anton",260,g.cx,g.cy+110*g.u,YE,kp)
+    kf=ap(lt,(wt('first') or 3)-0.2)
+    g.text("WILL IT WARN YOU FIRST?","Anton",80,g.cx,g.cy+330*g.u,YE,kf)
+
+
 # ---------------- captions
 def captions(g,words,lt,keys):
     if not words: return
@@ -1373,7 +1563,7 @@ def make_frame(beats,T,bg,W,H,short,t,surf=None):
             if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
         return None
     # beat push-in + flash-in
-    WIDE={'xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    WIDE={'qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
     base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
     sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
     cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
