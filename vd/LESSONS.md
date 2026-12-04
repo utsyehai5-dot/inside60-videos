@@ -39,6 +39,12 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Day 4 views: Ep1 39, Ep2 80, Ep3 2, Ep4 25, Ep5 21. Still no traction; money waves remain the bet.
 - Zapier returned publicStatsViewable=true despite "false" param — check later if likes are hidden.
 
+## Production notes (Ep 7, 4 Dec 2026, researcher run 04:30 UTC)
+- No money wave this run (checked news/billionaire/money/stock market/crypto/AI/Elon). Biggest fresh halal wave: LA earthquakes (new M4.0 on 3 Dec; 100K-1M+ videos today, Shorts only raw news clips).
+- Angle: how your phone warns you first (P vs S waves, ShakeAlert) + money hook (proposed $25.2M cut, stopgap ends Dec 11). Science niche test.
+- Hook frame fix: first frame must already show the payoff visual (phone alert + headline), not an empty phone.
+- Day 4.2 views: Ep1 40, Ep2 93, Ep3 16, Ep4 25, Ep5 23, Ep6 16.
+
 ## Results log
 | Date | Video | Views 48h | Avg view duration | CTR | Lesson |
 |---|---|---|---|---|---|
@@ -48,4 +54,5 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 | (pending) | Ep3 Short: Why AI Breaks When You Say "A" 100 Times (XBOOWkrXSuc, live 3 Dec 23:30 UTC) | | | | |
 | (pending) | Ep5 Short: How Banned Nvidia Chips Keep Showing Up in China (oD2ufLu-tGo, live 3 Dec 10:00 UTC) | | | | |
 | (pending) | Ep6 Short: Bitcoin Crashed Over a Warning With ZERO Details (Rmx6URruXOQ, live 4 Dec 02:00 UTC) | | | | |
+| (pending) | Ep7 Short: Your Phone Can Feel an Earthquake Before You Do (3I5T29H4Vxw, live 4 Dec 06:00 UTC) | | | | |
 | (pending) | Ep4 Short: Buffett Died With $157 Billion (06C-kjUg238, live 3 Dec 14:00 UTC) | | | | |

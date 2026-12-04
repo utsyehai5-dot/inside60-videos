@@ -195,5 +195,29 @@
   },
   "video_id": "Rmx6URruXOQ",
   "uploaded_on": "2026-12-04"
+ },
+ {
+  "slug": "ep007-quake-alert",
+  "kind": "short",
+  "status": "done",
+  "publish_at": "2026-12-04T06:00:00Z",
+  "topic": "LA quake swarm (M4.0 off Manhattan Beach 3 Dec 2026, after M5.0 28 Nov + 100+ aftershocks): how ShakeAlert warns phones (P vs S waves), 12/53 misses, proposed $25.2M cut, stopgap funding to Dec 11",
+  "title": "Your Phone Can Feel an Earthquake Before You Do 🌎 #shorts",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/e7dcc4bb54518b6390e4a6e8ed9e4549393e34c9/vd/up/ep007-quake-alert-short.mp4",
+  "score": {
+   "hook": 8,
+   "topic": 8,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 8,
+   "title": 8,
+   "cover": 8,
+   "competition": 8,
+   "loop": 8
+  },
+  "video_id": "3I5T29H4Vxw",
+  "uploaded_on": "2026-12-04",
+  "note": "researcher run 04:30 UTC; wave = Dec 3 LA quakes (Fox 721K, Stefan Burns 197K, LiveNOW 125K today), Shorts are only raw news clips -> explainer gap. 59 s."
  }
 ]
