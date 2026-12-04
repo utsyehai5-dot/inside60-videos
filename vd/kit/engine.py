@@ -1108,6 +1108,178 @@ def _(g,b,lt,d,wt):
     for i in range(3): gpu_card(g,g.cx+(i-1)*290*g.u,g.cy+170*g.u,200,GR,k2,(i-1)*0.08)
     g.text("STILL SHOWING UP","Anton",90,g.cx,g.cy+390*g.u,RD,k2)
 
+# ---------------- Ep6 visuals (encryption warning -> bitcoin crash)
+def btc_coin(g,x,y,sz,col=YE,a=1.0,crack=0.0):
+    cr=g.cr; s=sz*g.u
+    g.glow(x,y,s*0.9,col,0.18*a)
+    cr.set_source_rgba(*col,a); cr.arc(x,y,s*0.5,0,7); cr.fill()
+    cr.set_source_rgba(*mix(col,BG,0.35),a); cr.set_line_width(s*0.05); cr.arc(x,y,s*0.42,0,7); cr.stroke()
+    g.text("B","Anton",sz*0.55,x,y+sz*0.19*g.u,mix(col,BG,0.55),a)
+    for dx in (-0.06,0.06):
+        cr.set_source_rgba(*mix(col,BG,0.55),a); cr.rectangle(x+(dx-0.02)*s,y-0.34*s,0.04*s,0.68*s); cr.fill()
+    if crack>0:
+        pts=[(-0.05,-0.5),(0.06,-0.3),(-0.08,-0.1),(0.09,0.08),(-0.04,0.3),(0.05,0.5)]
+        n=int(1+crack*(len(pts)-1)); cr.set_source_rgba(*BG,a); cr.set_line_width(s*0.05); cr.move_to(x+pts[0][0]*s,y+pts[0][1]*s)
+        for px,py in pts[1:n+1]: cr.line_to(x+px*s,y+py*s)
+        cr.stroke()
+
+def downchart(g,x0,y0,w,h,p,col=RD,lw=9,pts=None):
+    cr=g.cr; pts=pts or [(0,0.12),(0.12,0.2),(0.22,0.15),(0.34,0.3),(0.45,0.26),(0.56,0.48),(0.66,0.42),(0.78,0.7),(0.88,0.66),(1,0.95)]
+    cr.set_line_width(lw*g.u); cr.set_line_join(1); cr.set_source_rgba(*col,1); cr.move_to(x0,y0+pts[0][1]*h); last=pts[0]
+    for i in range(1,len(pts)):
+        a_,b_=pts[i-1],pts[i]
+        if b_[0]<=p: cr.line_to(x0+b_[0]*w,y0+b_[1]*h); last=b_
+        else:
+            f=(p-a_[0])/max(1e-6,b_[0]-a_[0])
+            if f>0: last=(p,lerp(a_[1],b_[1],f)); cr.line_to(x0+last[0]*w,y0+last[1]*h)
+            break
+    cr.stroke(); return (x0+last[0]*w,y0+last[1]*h)
+
+@vis('xhook')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-150*g.u,520*g.u,RD,0.2)
+    g.text("1 WARNING","Anton",150,g.cx,g.cy-430*g.u,WH,1.0)
+    st=(wt('crashed') or 1.6)-0.25; kc=cl((lt-st)/0.5)
+    sh=(math.sin(lt*60)*8*g.u*(1-cl((lt-st-0.5)/0.4))) if kc>0 else 0
+    btc_coin(g,g.cx-170*g.u+sh,g.cy-140*g.u,300,YE,1.0,kc)
+    x0=g.cx+10*g.u; y0=g.cy-300*g.u
+    downchart(g,x0,y0,300*g.u,320*g.u,lerp(0.55,1.0,eo(cl(lt/max(0.3,st+0.5)))))
+    g.text("-14%","Anton",120,g.cx+170*g.u,g.cy+120*g.u,RD,1.0)
+    g.text("BITCOIN","Anton",60,g.cx-170*g.u,g.cy+95*g.u,YE,1.0)
+    sz=(wt('zero') or 3.5)-0.2; k=ap(lt,sz,0.3)
+    if k>0:
+        g.push(g.cx,g.cy+330*g.u,lerp(1.5,1.0,k),-0.06); g.box(-400*g.u,-85*g.u,800*g.u,170*g.u,24*g.u,RD,0.95*k); g.text("ZERO DETAILS","Anton",110,0,40*g.u,WH,k); g.pop()
+
+@vis('xnsa')
+def _(g,b,lt,d,wt):
+    k=eb(lt/0.45) if lt>0 else 0; s=g.u
+    g.push(g.cx,g.cy-170*g.u,max(0.01,k),-0.03)
+    g.box(-330*s,-300*s,660*s,560*s,26*s,WH,0.96)
+    g.box(-330*s,-300*s,660*s,110*s,26*s,DK,1); g.box(-330*s,-220*s,660*s,30*s,0,DK,1)
+    g.text("NSA ADVISORY","Anton",64,0,-225*s,YE)
+    g.text("DEC 2, 2026","Anton",44,0,-120*s,BG)
+    for i in range(5): g.box(-260*s,-80*s+i*60*s,(520-(i%2)*140)*s,22*s,8*s,GY,0.7)
+    g.pop()
+    st=(wt('immediately') or 2)-0.2; kk=ap(lt,st,0.25)
+    if kk>0:
+        g.push(g.cx,g.cy-60*g.u,lerp(1.6,1.0,kk),0.08); g.box(-360*g.u,-70*g.u,720*g.u,140*g.u,20*g.u,RD,0.92*kk,RD,6,kk); g.text("IMMEDIATELY","Anton",100,0,36*g.u,WH,kk); g.pop()
+    k2=ap(lt,(wt('upgrade') or 3)-0.2)
+    padlock(g,g.cx-170*g.u,g.cy+300*g.u,170,0.6*(1-k2),0,GY,1.0)
+    g.text("→","Anton",110,g.cx,g.cy+330*g.u,WH,k2)
+    padlock(g,g.cx+170*g.u,g.cy+300*g.u,170,0,0,GR,k2)
+    g.text("OLD LOCKS → NEW LOCKS","Anton",56,g.cx,g.cy+480*g.u,GY,k2)
+
+@vis('xlogos')
+def _(g,b,lt,d,wt):
+    names=["APPLE","GOOGLE","MICROSOFT","AMAZON","OPENAI","ANTHROPIC","CLOUDFLARE","ORACLE"]
+    g.text("8 COMPANIES SIGNED","Anton",86,g.cx,g.cy-470*g.u,WH,ap(lt,0))
+    for i,n in enumerate(names):
+        r,c=divmod(i,2); x=g.cx+(c-0.5)*440*g.u; y=g.cy-330*g.u+r*125*g.u
+        k=eb((lt-0.15-i*0.18)/0.3) if lt>0.15+i*0.18 else 0
+        g.push(x,y,max(0.01,k)); g.box(-200*g.u,-50*g.u,400*g.u,100*g.u,20*g.u,DK,0.95,CY,3,1); g.text(n,"Anton",54,0,20*g.u,WH); g.pop()
+    st=(wt('found') or 4)-0.2; k=ap(lt,st)
+    g.glow(g.cx,g.cy+310*g.u,260*g.u,YE,0.25*k)
+    g.text("AI LABS FOUND","Anton",84,g.cx,g.cy+250*g.u,YE,k)
+    g.text("SOMETHING ?","Anton",130,g.cx,g.cy+400*g.u,YE,ap(lt,st+0.3))
+
+@vis('xcurve')
+def _(g,b,lt,d,wt):
+    cr=g.cr; k0=ap(lt,0)
+    g.box(g.cx-400*g.u,g.cy-500*g.u,800*g.u,120*g.u,24*g.u,DK,0.95*k0,GY,3,k0)
+    g.text("WHAT DID THEY FIND?","Anton",70,g.cx,g.cy-415*g.u,GY,k0)
+    g.text("???","Anton",90,g.cx+330*g.u,g.cy-415*g.u,RD,0)
+    st=(wt('elliptic') or 3)-0.3; p=cl((lt-st)/1.2)
+    cx,cy=g.cx,g.cy-110*g.u; sx=150*g.u; sy=110*g.u
+    cr.set_source_rgba(*GY,0.5); cr.set_line_width(3*g.u); cr.move_to(cx-420*g.u,cy); cr.line_to(cx+420*g.u,cy); cr.move_to(cx-150*g.u,cy-260*g.u); cr.line_to(cx-150*g.u,cy+260*g.u); cr.stroke()
+    if p>0:
+        # y^2 = x^3 - 2x + 2  -> draw upper and lower branch
+        xs=[-1.77+i*(4.2/160) for i in range(161)]
+        for sgn in (1,-1):
+            cr.set_source_rgba(*CY,1); cr.set_line_width(9*g.u); first=True
+            for x in xs[:int(len(xs)*p)+1]:
+                v=x**3-2*x+2
+                if v<0: continue
+                y=math.sqrt(v)*sgn
+                px=cx-150*g.u+x*sx; py=cy-y*sy
+                if py<cy-280*g.u or py>cy+280*g.u: continue
+                (cr.move_to if first else cr.line_to)(px,py); first=False
+            cr.stroke()
+    g.text("ELLIPTIC CURVE","Anton",96,g.cx,g.cy+260*g.u,CY,ap(lt,st))
+    k2=ap(lt,(wt('wallets') or 5)-0.2)
+    btc_coin(g,g.cx-250*g.u,g.cy+420*g.u,130,YE,k2)
+    g.text("BITCOIN USES IT","Anton",70,g.cx+80*g.u,g.cy+445*g.u,WH,k2)
+
+@vis('xchart')
+def _(g,b,lt,d,wt):
+    cr=g.cr; x0=g.cx-420*g.u; y0=g.cy-300*g.u; w=840*g.u; h=520*g.u
+    g.box(x0-40*g.u,y0-150*g.u,w+80*g.u,h+260*g.u,30*g.u,DK,0.9,GY,2,0.6)
+    g.text("BITCOIN · DEC 2 → DEC 3","Anton",50,x0,y0-80*g.u,GY,1,'l')
+    p=eo(cl(lt/1.8))
+    pts=[(0,0.02),(0.1,0.08),(0.2,0.05),(0.3,0.25),(0.4,0.2),(0.5,0.42),(0.6,0.38),(0.7,0.66),(0.8,0.6),(0.9,0.85),(1,0.98)]
+    ex,ey=downchart(g,x0,y0,w,h,p,RD,10,pts)
+    g.glow(ex,ey,60*g.u,RD,0.5); cr.set_source_rgba(*RD,1); cr.arc(ex,ey,14*g.u,0,7); cr.fill()
+    price=int(lerp(59500,51000,p)/100)*100
+    g.text(f"${price:,}","Anton",140,g.cx+380*g.u,y0+60*g.u,WH,1,'r')
+    st=(wt('fourteen') or 1.5)-0.2; k=ap(lt,st,0.3)
+    if k>0: g.push(g.cx,g.cy+330*g.u,lerp(1.4,1.0,k)); g.box(-260*g.u,-85*g.u,520*g.u,170*g.u,24*g.u,RD,0.95*k); g.text("-14%","Anton",130,0,48*g.u,WH,k); g.pop()
+    g.text("LOWEST SINCE 2024","Anton",76,g.cx,g.cy+500*g.u,YE,ap(lt,(wt('lowest') or 3)-0.2))
+
+@vis('xwipe')
+def _(g,b,lt,d,wt):
+    k=ap(lt,0); g.text("BETS WIPED OUT","Anton",86,g.cx,g.cy-470*g.u,WH,k)
+    v=eo(cl(lt/1.3))
+    g.text(f"${v*1.0:.1f}B+","Anton",190,g.cx,g.cy-270*g.u,RD,k)
+    g.text("IN HOURS","Anton",64,g.cx,g.cy-170*g.u,GY,ap(lt,0.6))
+    st=(wt('190') or wt('Crypto') or 3)-0.3; k2=ap(lt,st)
+    for i in range(7):
+        f=cl((lt-st-i*0.08)/1.4); x=g.cx+(i-3)*130*g.u; y=g.cy+40*g.u+f*f*300*g.u
+        if k2>0: money_stack(g,x,y,4,GR,k2*(1-0.75*f),110)
+    g.text("CRYPTO: -$190B","Anton",110,g.cx,g.cy+440*g.u,RD,k2)
+
+@vis('xwin')
+def _(g,b,lt,d,wt):
+    g.text("SOMEONE WON","Anton",120,g.cx,g.cy-460*g.u,GR,ap(lt,0))
+    items=[("CLOUDFLARE","STOCK",10,(wt('Cloudflare') or 1)-0.2),("ZCASH","QUANTUM-PROOF PLAN",20,(wt('Zcash') or 3.5)-0.2)]
+    for i,(n,sub,pc,st) in enumerate(items):
+        x=g.cx+(i-0.5)*440*g.u; base=g.cy+250*g.u; k=ap(lt,st); hh=eo(cl((lt-st)/0.9))*pc*24*g.u
+        g.box(x-130*g.u,base-hh,260*g.u,hh,20*g.u,GR,0.9*k)
+        g.text(f"+{int(round(pc*eo(cl((lt-st)/0.9))))}%","Anton",100,x,base-hh-30*g.u,GR,k)
+        g.text(n,"Anton",66,x,base+90*g.u,WH,k); g.text(sub,"Anton",36,x,base+145*g.u,GY,k)
+    cr=g.cr; cr.set_source_rgba(*GY,0.6); cr.set_line_width(3*g.u); cr.move_to(g.cx-420*g.u,g.cy+250*g.u); cr.line_to(g.cx+420*g.u,g.cy+250*g.u); cr.stroke()
+
+@vis('xcatch')
+def _(g,b,lt,d,wt):
+    g.text("THE CATCH","Anton",120,g.cx,g.cy-450*g.u,YE,ap(lt,0))
+    k=ap(lt,(wt('shown') or 1.2)-0.2)
+    g.box(g.cx-400*g.u,g.cy-360*g.u,800*g.u,230*g.u,28*g.u,DK,0.95*k,GR,4,k)
+    icon(g,'check',g.cx-290*g.u,g.cy-245*g.u,140,GR,k)
+    g.text("NO REAL ATTACK","Anton",76,g.cx+60*g.u,g.cy-260*g.u,WH,k); g.text("SHOWN PUBLICLY","Anton",56,g.cx+60*g.u,g.cy-190*g.u,GY,k)
+    st=(wt('immediate') or 3)-0.3; k2=ap(lt,st)
+    g.text("“NO IMMEDIATE","Anton",104,g.cx,g.cy+20*g.u,WH,k2)
+    g.text("AND WIDESPREAD THREAT”","Anton",72,g.cx,g.cy+120*g.u,WH,k2)
+    g.text("— NSA, CISA & White House cyber office","Inter",34,g.cx,g.cy+200*g.u,GY,k2)
+    padlock(g,g.cx,g.cy+390*g.u,190,0,0,GR,k2)
+
+@vis('xloop')
+def _(g,b,lt,d,wt):
+    cr=g.cr; k=ap(lt,0)
+    nodes=[(math.cos(i*2*math.pi/9)*330,math.sin(i*2*math.pi/9)*240) for i in range(9)]
+    cx,cy=g.cx,g.cy-170*g.u
+    cr.set_source_rgba(*CY,0.35*k); cr.set_line_width(3*g.u)
+    for i,(x,y) in enumerate(nodes):
+        for j in (i+2,i+4):
+            x2,y2=nodes[j%9]; cr.move_to(cx+x*g.u,cy+y*g.u); cr.line_to(cx+x2*g.u,cy+y2*g.u)
+    cr.stroke()
+    for (x,y) in nodes:
+        cr.set_source_rgba(*CY,k); cr.arc(cx+x*g.u,cy+y*g.u,22*g.u,0,7); cr.fill()
+    st=(wt('boss') or 2)-0.25; k2=ap(lt,st,0.3)
+    icon(g,'person',cx,cy,170,GY,k2)
+    if k2>0: icon(g,'x',cx,cy,230,RD,k2)
+    g.text("NO BOSS","Anton",150,g.cx,g.cy+230*g.u,RD,k2)
+    g.text("TO FORCE AN UPGRADE","Anton",72,g.cx,g.cy+340*g.u,WH,ap(lt,(wt('force') or 2.6)-0.2))
+    k3=ap(lt,(wt("That's") or wt('why') or 3.6)-0.2)
+    g.text("1 WARNING","Anton",110,g.cx,g.cy+500*g.u,YE,k3)
+
 # ---------------- captions
 def captions(g,words,lt,keys):
     if not words: return
@@ -1201,7 +1373,7 @@ def make_frame(beats,T,bg,W,H,short,t,surf=None):
             if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
         return None
     # beat push-in + flash-in
-    WIDE={'chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    WIDE={'xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
     base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
     sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
     cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
