@@ -33,6 +33,12 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Kept it non-partisan: skipped the Trump/ballroom and affair/spy angles; every claim attributed (Reuters, Bloomberg, lawmakers), plus "not charged / denies wrongdoing".
 - Day 3 views: Ep1 36, Ep2 47 (flat). Money/business waves are the bet now.
 
+## Production notes (Ep 6, 4 Dec 2026, researcher run 00:30 UTC)
+- Wave: NSA + 8 tech companies encryption warning (2 Dec) -> bitcoin -14% to ~$51K (3 Dec). Long videos 100K-260K (Fox, Timcast, CNBC, Benjamin Cowen), but no Short above ~15K -> Shorts gap.
+- Money angle over tech angle (Ep1 covered AI vs encryption and got 39 views): "a warning with zero details wiped $190B" + who won (Cloudflare +10%, Zcash +20%).
+- Day 4 views: Ep1 39, Ep2 80, Ep3 2, Ep4 25, Ep5 21. Still no traction; money waves remain the bet.
+- Zapier returned publicStatsViewable=true despite "false" param — check later if likes are hidden.
+
 ## Results log
 | Date | Video | Views 48h | Avg view duration | CTR | Lesson |
 |---|---|---|---|---|---|
@@ -41,4 +47,5 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 | (pending) | Ep2 Short: AI "Solved" a $1M Math Problem (mvI7N-tUVmE, live 2 Dec 23:30 UTC) | | | | |
 | (pending) | Ep3 Short: Why AI Breaks When You Say "A" 100 Times (XBOOWkrXSuc, live 3 Dec 23:30 UTC) | | | | |
 | (pending) | Ep5 Short: How Banned Nvidia Chips Keep Showing Up in China (oD2ufLu-tGo, live 3 Dec 10:00 UTC) | | | | |
+| (pending) | Ep6 Short: Bitcoin Crashed Over a Warning With ZERO Details (Rmx6URruXOQ, live 4 Dec 02:00 UTC) | | | | |
 | (pending) | Ep4 Short: Buffett Died With $157 Billion (06C-kjUg238, live 3 Dec 14:00 UTC) | | | | |
