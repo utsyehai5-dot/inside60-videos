@@ -1603,6 +1603,150 @@ def _(g,b,lt,d,wt):
     k3=ap(lt,(wt('Count') or 3.5)-0.2)
     g.text("COUNT AGAIN","Anton",110,g.cx,g.cy+400*g.u,WH,k3)
 
+
+# ---------------- Ep9: jobs report paradox (5 Dec 2026)
+def house(g,x,y,sz,col,a=1.0):
+    cr=g.cr; s=sz*g.u; cr.set_source_rgba(*col,a); cr.new_path()
+    cr.move_to(x-s*0.55,y-s*0.05); cr.line_to(x,y-s*0.55); cr.line_to(x+s*0.55,y-s*0.05); cr.close_path(); cr.fill()
+    cr.rectangle(x-s*0.4,y-s*0.08,s*0.8,s*0.55); cr.fill()
+    cr.set_source_rgba(*BG,a); cr.rectangle(x-s*0.1,y+s*0.15,s*0.2,s*0.32); cr.fill()
+def tower(g,x,y,sz,col,a=1.0):
+    cr=g.cr; s=sz*g.u; cr.set_source_rgba(*col,a); cr.new_path()
+    cr.rectangle(x-s*0.35,y-s*0.55,s*0.7,s*1.02); cr.fill()
+    cr.set_source_rgba(*BG,a)
+    for r in range(4):
+        for c in range(3): cr.rectangle(x-s*0.25+c*s*0.19,y-s*0.45+r*s*0.22,s*0.11,s*0.12); cr.fill()
+def tri(g,x,y,sz,col,up,a=1.0):
+    cr=g.cr; s=sz*g.u; cr.set_source_rgba(*col,a); cr.new_path()
+    d=-1 if up else 1
+    cr.move_to(x-s*0.5,y-d*s*0.3); cr.line_to(x+s*0.5,y-d*s*0.3); cr.line_to(x,y+d*s*0.45); cr.close_path(); cr.fill()
+def stamp(g,txt,x,y,w,col,k,rot=-0.05,size=110,tc=WH):
+    if k<=0: return
+    g.push(x,y,lerp(1.5,1,k),rot); g.box(-w/2*g.u,-85*g.u,w*g.u,170*g.u,24*g.u,col,0.95*k); g.text(txt,"Anton",size,0,size*0.37*g.u,tc,k); g.pop()
+
+@vis('jhook')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-300*g.u,520*g.u,RD,0.2)
+    g.box(g.cx-420*g.u,g.cy-560*g.u,840*g.u,330*g.u,30*g.u,DK,0.95,RD,6,1)
+    g.text("US JOBS · NOVEMBER","Anton",60,g.cx,g.cy-490*g.u,GY,1)
+    pl=1.0+0.06*max(0,1-(lt%1.0)/0.25)
+    g.push(g.cx,g.cy-330*g.u,pl); g.text("-6,000","Anton",170,0,55*g.u,RD,1); g.pop()
+    g.box(g.cx-420*g.u,g.cy-170*g.u,840*g.u,330*g.u,30*g.u,DK,0.95,GR,6,1)
+    g.text("UNEMPLOYMENT","Anton",70,g.cx,g.cy-70*g.u,GY,1)
+    g.text("4.1%","Anton",130,g.cx-200*g.u,g.cy+80*g.u,WH,1)
+    tri(g,g.cx,g.cy+30*g.u,90,GR,False,1)
+    g.text("4.0%","Anton",130,g.cx+200*g.u,g.cy+80*g.u,GR,1)
+    q=1+0.1*math.sin(lt*6)
+    g.push(g.cx,g.cy+330*g.u,q); g.text("?","Anton",240,0,80*g.u,YE,1); g.pop()
+
+@vis('jmiss')
+def _(g,b,lt,d,wt):
+    g.text("NOVEMBER JOBS","Anton",100,g.cx,g.cy-480*g.u,WH,ap(lt,0))
+    base=g.cy+80*g.u; cr=g.cr
+    cr.set_source_rgba(*GY,0.7); cr.set_line_width(4*g.u); cr.move_to(g.cx-420*g.u,base); cr.line_to(g.cx+420*g.u,base); cr.stroke()
+    s1=(wt('90,000') or wt('90') or 2.5)-0.3; k1=ap(lt,s1); h1=eo(cl((lt-s1)/0.9))*380*g.u
+    x1=g.cx-200*g.u; g.box(x1-130*g.u,base-h1,260*g.u,max(1,h1),20*g.u,GY,0.9*k1)
+    g.text("+90K","Anton",90,x1,base-h1-30*g.u,WH,k1); g.text("EXPECTED","Anton",60,x1,base+260*g.u,GY,k1)
+    s2=(wt('shocked') or 0.8)-0.2; k2=ap(lt,s2); h2=eo(cl((lt-s2)/0.6))*40*g.u
+    x2=g.cx+200*g.u; g.box(x2-130*g.u,base,260*g.u,max(1,h2),12*g.u,RD,0.95*k2)
+    g.text("-6K","Anton",90,x2,base+150*g.u,RD,k2); g.text("ACTUAL","Anton",60,x2,base+260*g.u,RD,k2)
+    stamp(g,"BIG MISS",g.cx,g.cy+450*g.u,560,RD,ap(lt,(wt('90,000') or 3)+0.8,0.3))
+
+@vis('jrate')
+def _(g,b,lt,d,wt):
+    g.text("JOBLESS RATE","Anton",100,g.cx,g.cy-480*g.u,WH,ap(lt,0))
+    st=(wt('4.1') or 1.5)-0.3; k=ap(lt,st)
+    p=eo(cl((lt-st-0.5)/0.8)); v=4.1-0.1*p
+    g.text(f"{v:.1f}%","Anton",260,g.cx,g.cy-80*g.u,mix(WH,GR,p),k)
+    tri(g,g.cx,g.cy+90*g.u,120,GR,False,k*p)
+    k2=ap(lt,(wt('trick') or 4)-0.25,0.3)
+    stamp(g,"HERE'S THE TRICK",g.cx,g.cy+380*g.u,780,YE,k2,0.04,100,BG)
+
+@vis('jtwo')
+def _(g,b,lt,d,wt):
+    g.text("2 SURVEYS","Anton",120,g.cx,g.cy-480*g.u,YE,ap(lt,0))
+    s1=(wt('businesses') or 2)-0.3; k1=ap(lt,s1); s2=(wt('households') or 3.5)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-460*g.u,g.cy-300*g.u,430*g.u,620*g.u,30*g.u,DK,0.95*k1,CY,5,k1)
+    tower(g,g.cx-245*g.u,g.cy-40*g.u,300*eb(cl((lt-s1)/0.4)) if lt>s1 else 1,CY,k1)
+    g.text("BUSINESSES","Anton",62,g.cx-245*g.u,g.cy+230*g.u,WH,k1)
+    g.box(g.cx+30*g.u,g.cy-300*g.u,430*g.u,620*g.u,30*g.u,DK,0.95*k2,GR,5,k2)
+    house(g,g.cx+245*g.u,g.cy-40*g.u,300*eb(cl((lt-s2)/0.4)) if lt>s2 else 1,GR,k2)
+    g.text("HOUSEHOLDS","Anton",62,g.cx+245*g.u,g.cy+230*g.u,WH,k2)
+    g.text("JOBS COUNT","Anton",52,g.cx-245*g.u,g.cy+290*g.u,GY,k1); g.text("JOBLESS RATE","Anton",52,g.cx+245*g.u,g.cy+290*g.u,GY,k2)
+
+@vis('jvanish')
+def _(g,b,lt,d,wt):
+    g.text("WHO COUNTS?","Anton",110,g.cx,g.cy-480*g.u,WH,ap(lt,0))
+    g.box(g.cx-440*g.u,g.cy-330*g.u,880*g.u,440*g.u,30*g.u,DK,0.9,YE,5,ap(lt,0.1))
+    g.text("UNEMPLOYED = LOOKING","Anton",62,g.cx,g.cy-250*g.u,YE,ap(lt,(wt('looking') or 2)-0.3))
+    sv=(wt('vanish') or 4.5)-0.4; f=eo(cl((lt-sv)/0.8))
+    for i in range(5):
+        x=g.cx+(i-2)*160*g.u; y=g.cy-40*g.u
+        if i==4: y+=f*220*g.u; a=1-f; col=mix(WH,RD,f)
+        else: a=1; col=WH
+        icon(g,'person',x,y,130,col,a)
+    k=ap(lt,sv+0.4,0.3)
+    stamp(g,"STOP LOOKING = NOT COUNTED",g.cx,g.cy+480*g.u,940,RD,k,-0.03,68)
+
+@vis('jsplit')
+def _(g,b,lt,d,wt):
+    g.text("NOVEMBER · HOUSEHOLDS","Anton",72,g.cx,g.cy-490*g.u,GY,ap(lt,0))
+    s1=(wt('200,000') or wt('200') or 1.5)-0.3; k1=ap(lt,s1)
+    k0=ap(lt,0.1)
+    g.box(g.cx-440*g.u,g.cy-410*g.u,880*g.u,300*g.u,30*g.u,DK,0.95*k0,GR,5,k0)
+    g.box(g.cx-440*g.u,g.cy-40*g.u,880*g.u,300*g.u,30*g.u,DK,0.95*k0,YE,5,k0)
+    g.text("?","Anton",140,g.cx,g.cy-210*g.u,GY,k0*(1-k1)); g.text("?","Anton",140,g.cx,g.cy+160*g.u,GY,k0*(1-ap(lt,(wt('22,000') or 4)-0.3)))
+    g.text(f"-{200*eo(cl((lt-s1)/0.8)):.0f},000","Anton",140,g.cx,g.cy-210*g.u,GR,k1)
+    g.text("FEWER UNEMPLOYED","Anton",54,g.cx,g.cy-140*g.u,WH,k1)
+    s2=(wt('22,000') or wt('22') or 4)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-440*g.u,g.cy-40*g.u,880*g.u,300*g.u,30*g.u,DK,0.95*k2,YE,5,k2)
+    g.text(f"+{22*eo(cl((lt-s2)/0.6)):.0f},000","Anton",140,g.cx,g.cy+160*g.u,YE,k2)
+    g.text("MORE WITH JOBS","Anton",54,g.cx,g.cy+230*g.u,WH,k2)
+    stamp(g,"ONLY?!",g.cx,g.cy+430*g.u,420,RD,ap(lt,s2+0.9,0.3),0.05)
+
+@vis('jshrink')
+def _(g,b,lt,d,wt):
+    g.text("LABOR FORCE","Anton",110,g.cx,g.cy-480*g.u,WH,ap(lt,0))
+    st=(wt('178,000') or wt('178') or 1.8)-0.3; p=eo(cl((lt-st)/1.0))
+    cols=8; rows=5
+    for i in range(cols*rows):
+        r,c=divmod(i,cols); x=g.cx+(c-3.5)*110*g.u; y=g.cy-270*g.u+r*120*g.u
+        gone=(i>=cols*rows-6)
+        a=1-p if gone else 1
+        icon(g,'person',x,y+(p*60*g.u if gone else 0),85,RD if gone and p>0.1 else WH,a)
+    g.text(f"-{178*p:.0f},000","Anton",150,g.cx,g.cy+400*g.u,RD,ap(lt,st))
+    g.text("PEOPLE OUT","Anton",60,g.cx,g.cy+470*g.u,GY,ap(lt,st+0.3))
+
+@vis('jrevise')
+def _(g,b,lt,d,wt):
+    g.text("AND THERE'S MORE","Anton",100,g.cx,g.cy-480*g.u,YE,ap(lt,0))
+    items=[("SEPTEMBER","+60K","+3K",(wt('earlier') or wt('Two') or 0.8)-0.2),("OCTOBER","+165K","+144K",(wt('revised') or 2)-0.2)]
+    for i,(m,a_,b_,st) in enumerate(items):
+        y=g.cy-270*g.u+i*270*g.u; k=ap(lt,st)
+        g.box(g.cx-440*g.u,y-100*g.u,880*g.u,210*g.u,26*g.u,DK,0.95*k,GY,3,k)
+        g.text(m,"Anton",56,g.cx-300*g.u,y+20*g.u,GY,k)
+        g.text(a_,"Anton",84,g.cx+20*g.u,y+30*g.u,WH,k)
+        kk=ap(lt,st+0.5,0.3)
+        if kk>0:
+            cr=g.cr; cr.set_source_rgba(*RD,kk); cr.set_line_width(10*g.u); w=g.tw(a_,"Anton",84)
+            cr.move_to(g.cx+20*g.u-w/2,y); cr.line_to(g.cx+20*g.u-w/2+w*kk,y); cr.stroke()
+        g.text(b_,"Anton",84,g.cx+270*g.u,y+30*g.u,RD,kk)
+    s3=(wt('78,000') or wt('78') or 3.5)-0.3
+    stamp(g,"-78K REVISED AWAY",g.cx,g.cy+330*g.u,820,RD,ap(lt,s3,0.3),-0.04,100)
+
+@vis('jloop')
+def _(g,b,lt,d,wt):
+    g.text("NEXT TIME IT DROPS","Anton",96,g.cx,g.cy-480*g.u,WH,ap(lt,0))
+    tri(g,g.cx,g.cy-330*g.u,110,GR,False,ap(lt,0.2))
+    s1=(wt('find') or 2.5)-0.3; k1=ap(lt,s1)
+    g.box(g.cx-440*g.u,g.cy-180*g.u,880*g.u,220*g.u,30*g.u,DK,0.95*k1,GR,5,k1)
+    icon(g,'check',g.cx-330*g.u,g.cy-70*g.u,120,GR,k1); g.text("FOUND WORK?","Anton",96,g.cx+60*g.u,g.cy-35*g.u,WH,k1)
+    s2=(wt('looking') or 4)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-440*g.u,g.cy+90*g.u,880*g.u,220*g.u,30*g.u,DK,0.95*k2,RD,5,k2)
+    icon(g,'x',g.cx-330*g.u,g.cy+200*g.u,120,RD,k2); g.text("STOPPED LOOKING?","Anton",86,g.cx+60*g.u,g.cy+232*g.u,WH,k2)
+    q=1+0.1*math.sin(lt*6)
+    g.push(g.cx,g.cy+470*g.u,q); g.text("?","Anton",160,0,55*g.u,YE,ap(lt,s2+0.3)); g.pop()
+
 # ---------------- captions
 def captions(g,words,lt,keys):
     if not words: return
@@ -1696,7 +1840,7 @@ def make_frame(beats,T,bg,W,H,short,t,surf=None):
             if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
         return None
     # beat push-in + flash-in
-    WIDE={'ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    WIDE={'jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
     base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
     sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
     cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
