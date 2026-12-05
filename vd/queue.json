@@ -259,5 +259,42 @@
   },
   "video_id": "a6gTDHo_h20",
   "uploaded_on": "2026-12-05"
+ },
+ {
+  "slug": "ep009-jobs-paradox",
+  "kind": "short",
+  "status": "ready",
+  "publish_at": "2026-12-05T06:00:00Z",
+  "topic": "US November 2026 jobs report (BLS, 4 Dec): payrolls -6,000 vs ~90K forecast, unemployment 4.1%->4.0% because labor force shrank 178K (household: unemployed -200K, employed +22K); Sep+Oct revised down 78K",
+  "title": "America Lost Jobs. So Why Did Unemployment Drop? 🤔 #shorts",
+  "description": "The US economy lost 6,000 jobs in November 2026, while forecasts expected about 90,000 new ones. Yet the unemployment rate fell from 4.1% to 4.0%. How? The Bureau of Labor Statistics runs two surveys: one of businesses (the jobs count) and one of households (the unemployment rate). You only count as unemployed if you are actively looking for work. In the household survey, the number of unemployed people fell by about 200,000, but the number employed rose by only about 22,000, because the labor force shrank by about 178,000. September and October job gains were also revised down by a combined 78,000. One month of data is noisy, but next time unemployment drops, ask: did people find work, or stop looking?\n\nSources: U.S. Bureau of Labor Statistics (Employment Situation, November 2026), HousingWire, Bloomberg, CNN.\n\nFollow ViralDecoded: the internet's biggest stories, explained.\n\n#JobsReport #Economy #Unemployment",
+  "tags": [
+   "jobs report",
+   "November jobs report",
+   "unemployment rate",
+   "US economy",
+   "lost 6000 jobs",
+   "labor force",
+   "BLS",
+   "economy explained",
+   "money",
+   "business news",
+   "recession",
+   "ViralDecoded"
+  ],
+  "local_file": "vd/up/ep009-jobs-paradox.mp4",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/4056be24b1c1975f9c8348758631ff308282f835/vd/up/ep009-jobs-paradox.mp4",
+  "score": {
+   "hook": 8,
+   "topic": 8,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 9,
+   "title": 8,
+   "cover": 8,
+   "competition": 8,
+   "loop": 8
+  }
  }
 ]
