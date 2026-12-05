@@ -219,5 +219,45 @@
   "video_id": "3I5T29H4Vxw",
   "uploaded_on": "2026-12-04",
   "note": "researcher run 04:30 UTC; wave = Dec 3 LA quakes (Fox 721K, Stefan Burns 197K, LiveNOW 125K today), Shorts are only raw news clips -> explainer gap. 59 s."
+ },
+ {
+  "slug": "ep008-openai-burn",
+  "kind": "short",
+  "status": "done",
+  "publish_at": "2026-12-05T02:00:00Z",
+  "topic": "OpenAI cash burn ($45B 2026, ~80% over plan, The Information 1 Dec) + WSJ revenue miss (~$50B run rate flat, ~20% below Q4 target, 3-4 Dec 2026), AI stock selloff 4 Dec",
+  "title": "OpenAI Is Burning $1,400 Every Second 💸 #shorts",
+  "description": "OpenAI is projected to burn about $45 billion in cash this year, roughly $123 million a day, or about $1,400 every second. That's around 80% more than its own plan, according to The Information. Then the Wall Street Journal reported OpenAI's revenue stalled at about $50 billion a year (annualized), roughly the same as two months earlier and nearly 20% below its internal fourth-quarter target. On Friday, December 4, AI stocks fell: Nvidia slid about 7% in morning trading and SoftBank dropped as much as 10% in Tokyo. OpenAI has projected about $750 billion in computing spending through 2030 and is eyeing a possible IPO. OpenAI declined to comment on the revenue report.\n\nSources: The Wall Street Journal, The Information, Bloomberg, Yahoo Finance.\n\nFollow ViralDecoded: the internet's biggest stories, explained.\n\n#OpenAI #ChatGPT #AIBubble",
+  "tags": [
+   "OpenAI",
+   "ChatGPT",
+   "OpenAI cash burn",
+   "OpenAI revenue",
+   "AI bubble",
+   "Nvidia stock",
+   "SoftBank",
+   "OpenAI IPO",
+   "AI stocks",
+   "tech news",
+   "business news",
+   "money",
+   "ViralDecoded"
+  ],
+  "local_file": "vd/up/ep008-openai-burn-short.mp4",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/1a8f599ac56f17e0fba04d3aafd06001cfb9b1d0/vd/up/ep008-openai-burn-short.mp4",
+  "score": {
+   "hook": 8,
+   "topic": 9,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 8,
+   "title": 8,
+   "cover": 8,
+   "competition": 8,
+   "loop": 8
+  },
+  "video_id": "a6gTDHo_h20",
+  "uploaded_on": "2026-12-05"
  }
 ]

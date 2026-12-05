@@ -48,6 +48,12 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 ## Views check (4 Dec 20:30 UTC, researcher run; daily cap already hit, nothing made)
 - Ep6 Bitcoin 247 (best so far, money+crash angle), Ep2 95, Ep1 40, Ep3 38, Ep4 25, Ep5 23, Ep7 21.
 
+## Production notes (Ep 8, 5 Dec 2026, researcher run 00:30 UTC)
+- Wave: OpenAI revenue miss (WSJ, ~$50B run rate flat, ~20% under Q4 target) + $45B 2026 cash burn (The Information) -> AI stock selloff 4 Dec. Videos 200K-800K (AI bubble / OpenAI money pit), no Short above ~150 views -> Shorts gap.
+- Angle: one number you can feel: $45B/yr = ~$1,427 every second (hook card + ticking clock), loop "count it again".
+- Engine: attach_punct now keeps multi-word TTS tokens ("Wall Street", "1,400 dollars") in captions.
+- Views 5 Dec 00:30 UTC: Ep6 Bitcoin 249, Ep2 95, Ep3 45, Ep1 40, Ep7 28, Ep4 26, Ep5 23. Subs 2. Money+crash angle still the only one with pull.
+
 ## Results log
 | Date | Video | Views 48h | Avg view duration | CTR | Lesson |
 |---|---|---|---|---|---|
@@ -59,3 +65,4 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 | (pending) | Ep6 Short: Bitcoin Crashed Over a Warning With ZERO Details (Rmx6URruXOQ, live 4 Dec 02:00 UTC) | | | | |
 | (pending) | Ep7 Short: Your Phone Can Feel an Earthquake Before You Do (3I5T29H4Vxw, live 4 Dec 06:00 UTC) | | | | |
 | (pending) | Ep4 Short: Buffett Died With $157 Billion (06C-kjUg238, live 3 Dec 14:00 UTC) | | | | |
+| (pending) | Ep8 Short: OpenAI Is Burning $1,400 Every Second (a6gTDHo_h20, live 5 Dec 02:00 UTC) | | | | |
