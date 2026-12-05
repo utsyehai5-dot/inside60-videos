@@ -79,3 +79,6 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 | (pending) | Ep4 Short: Buffett Died With $157 Billion (06C-kjUg238, live 3 Dec 14:00 UTC) | | | | |
 | (pending) | Ep8 Short: OpenAI Is Burning $1,400 Every Second (a6gTDHo_h20, live 5 Dec 02:00 UTC) | | | | |
 | (pending) | Ep9 Short: America Lost Jobs. So Why Did Unemployment Drop? (ELKaC813Uac, live 5 Dec 06:00 UTC) | | | | |
+
+## Views check (5 Dec 20:30 UTC, researcher run; daily cap already hit (Ep8+Ep9), nothing made)
+- Ep6 Bitcoin 250, Ep2 95, Ep3 58, Ep7 43, Ep1 40, Ep8 28, Ep4 26, Ep5 23, Ep9 10. All flat; nothing near 10K.
