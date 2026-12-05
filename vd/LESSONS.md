@@ -60,6 +60,9 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Fix: beats that open with a lead-in phrase need placeholder boxes ("?") from 0.1 s, never an empty screen.
 - Views 5 Dec 04:30 UTC: Ep6 Bitcoin 250, Ep2 95, Ep3 50, Ep1 40, Ep7 38, Ep4 26, Ep5 23, Ep8 8.
 
+## Views check (5 Dec 12:30 UTC, researcher run; daily cap already hit (Ep8+Ep9), nothing made)
+- Ep6 Bitcoin 250, Ep2 95, Ep3 58, Ep7 41, Ep1 40, Ep4 26, Ep8 26, Ep5 23, Ep9 5.
+
 ## Results log
 | Date | Video | Views 48h | Avg view duration | CTR | Lesson |
 |---|---|---|---|---|---|
