@@ -54,6 +54,12 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Engine: attach_punct now keeps multi-word TTS tokens ("Wall Street", "1,400 dollars") in captions.
 - Views 5 Dec 00:30 UTC: Ep6 Bitcoin 249, Ep2 95, Ep3 45, Ep1 40, Ep7 28, Ep4 26, Ep5 23. Subs 2. Money+crash angle still the only one with pull.
 
+## Production notes (Ep 9, 5 Dec 2026, researcher run 04:30 UTC)
+- Nvidia "bailout/nationalized" (1.2M) was > 48 h old (28 Nov) -> skipped. Wave: Nov jobs report (4 Dec): -6K payrolls vs ~90K forecast; videos 130K-265K, top Short ~11K raw clip.
+- Angle: the paradox "lost jobs but unemployment fell" (labor force -178K; unemployed -200K, employed +22K, BLS Table A-1) -- explainer nobody did as a Short.
+- Fix: beats that open with a lead-in phrase need placeholder boxes ("?") from 0.1 s, never an empty screen.
+- Views 5 Dec 04:30 UTC: Ep6 Bitcoin 250, Ep2 95, Ep3 50, Ep1 40, Ep7 38, Ep4 26, Ep5 23, Ep8 8.
+
 ## Results log
 | Date | Video | Views 48h | Avg view duration | CTR | Lesson |
 |---|---|---|---|---|---|
@@ -66,3 +72,4 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 | (pending) | Ep7 Short: Your Phone Can Feel an Earthquake Before You Do (3I5T29H4Vxw, live 4 Dec 06:00 UTC) | | | | |
 | (pending) | Ep4 Short: Buffett Died With $157 Billion (06C-kjUg238, live 3 Dec 14:00 UTC) | | | | |
 | (pending) | Ep8 Short: OpenAI Is Burning $1,400 Every Second (a6gTDHo_h20, live 5 Dec 02:00 UTC) | | | | |
+| (pending) | Ep9 Short: America Lost Jobs. So Why Did Unemployment Drop? (ELKaC813Uac, live 5 Dec 06:00 UTC) | | | | |

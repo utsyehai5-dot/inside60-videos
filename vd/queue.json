@@ -263,7 +263,7 @@
  {
   "slug": "ep009-jobs-paradox",
   "kind": "short",
-  "status": "ready",
+  "status": "done",
   "publish_at": "2026-12-05T06:00:00Z",
   "topic": "US November 2026 jobs report (BLS, 4 Dec): payrolls -6,000 vs ~90K forecast, unemployment 4.1%->4.0% because labor force shrank 178K (household: unemployed -200K, employed +22K); Sep+Oct revised down 78K",
   "title": "America Lost Jobs. So Why Did Unemployment Drop? 🤔 #shorts",
@@ -295,6 +295,8 @@
    "cover": 8,
    "competition": 8,
    "loop": 8
-  }
+  },
+  "video_id": "ELKaC813Uac",
+  "uploaded_on": "2026-12-05"
  }
 ]
