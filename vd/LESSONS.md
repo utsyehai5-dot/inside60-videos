@@ -96,3 +96,6 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 
 ## Views check (5 Dec 20:30 UTC, researcher run; daily cap already hit (Ep8+Ep9), nothing made)
 - Ep6 Bitcoin 250, Ep2 95, Ep3 58, Ep7 43, Ep1 40, Ep8 28, Ep4 26, Ep5 23, Ep9 10. All flat; nothing near 10K.
+
+## Views check (6 Dec 08:30 UTC, researcher run; daily cap already hit (Ep10+Ep11), nothing made)
+- Ep6 Bitcoin 250, Ep2 95, Ep3 58, Ep11 Nvidia 57 (2.5 h live, fastest start since Ep6), Ep7 46, Ep1 40, Ep10 34, Ep8 28, Ep4 26, Ep5 23, Ep9 10. Nothing near 10K.
