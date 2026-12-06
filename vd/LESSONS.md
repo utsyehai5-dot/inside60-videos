@@ -72,6 +72,12 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Left the poster unnamed ("one post"), quoted the denial only as published.
 - Views 6 Dec 00:35 UTC: Ep6 Bitcoin 250, Ep2 95, Ep3 58, Ep7 44, Ep1 40, Ep8 28, Ep4 26, Ep5 23, Ep9 10.
 
+## Production notes (Ep 11, 6 Dec 2026, researcher run 04:30 UTC)
+- Wave: Nvidia late 10-Q (NT 10-Q Fri 4 Dec) -> stock -7.8%, ~$270B. 100K+: Mario Lochner 189K, MBC 248K; 10-Q explainer Shorts all < 20K -> gap. Angle: "missed homework deadline" + countdown to Wed 9 Dec.
+- Dec 4 2026 is a Friday (Dec 5/6 = weekend): check weekday before writing "Friday".
+- Zapier upload response showed publicStatsViewable true even with "false" sent; check in Studio if it matters to the owner.
+- Views 6 Dec 04:30 UTC: Ep6 Bitcoin 250, Ep2 95, Ep3 58, Ep7 45, Ep1 40, Ep10 31, Ep8 28, Ep4 26, Ep5 23, Ep9 10.
+
 ## Results log
 | Date | Video | Views 48h | Avg view duration | CTR | Lesson |
 |---|---|---|---|---|---|
@@ -86,6 +92,7 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 | (pending) | Ep8 Short: OpenAI Is Burning $1,400 Every Second (a6gTDHo_h20, live 5 Dec 02:00 UTC) | | | | |
 | (pending) | Ep9 Short: America Lost Jobs. So Why Did Unemployment Drop? (ELKaC813Uac, live 5 Dec 06:00 UTC) | | | | |
 | (pending) | Ep10 Short: A Rumor Said Quantum Is Useless. Bitcoin Crashed (siQPQmPRX5A, live 6 Dec 02:00 UTC) | | | | |
+| (pending) | Ep11 Short: Nvidia Missed a Deadline. It Cost $270 Billion (uALYDs52pQE, live 6 Dec 06:00 UTC) | | | | |
 
 ## Views check (5 Dec 20:30 UTC, researcher run; daily cap already hit (Ep8+Ep9), nothing made)
 - Ep6 Bitcoin 250, Ep2 95, Ep3 58, Ep7 43, Ep1 40, Ep8 28, Ep4 26, Ep5 23, Ep9 10. All flat; nothing near 10K.

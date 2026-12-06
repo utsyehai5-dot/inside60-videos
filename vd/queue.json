@@ -340,5 +340,30 @@
   "video_id": "siQPQmPRX5A",
   "uploaded_on": "2026-12-06",
   "note": "researcher run 00:35 UTC; sequel to Ep6 (best performer)"
+ },
+ {
+  "slug": "ep011-nvidia-late",
+  "kind": "short",
+  "status": "done",
+  "publish_at": "2026-12-06T06:00:00Z",
+  "topic": "Nvidia missed its 10-Q deadline (NT 10-Q filed Fri 4 Dec 2026: board probe of Jensen Huang/Megaspeed ties, possible export violations, material weaknesses, past ICFR conclusions no longer reliable); stock -7.8% to $138.81 (~$270B); extended deadline Wed 9 Dec; Nasdaq notice + up to 180 days",
+  "title": "Nvidia Missed a Deadline. It Cost $270 Billion 📉 #shorts",
+  "local_file": "vd/up/ep011-nvidia-late-short.mp4",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/eac5a8ff35a0827259275e6d1b044243b0023b2b/vd/up/ep011-nvidia-late-short.mp4",
+  "score": {
+   "hook": 8,
+   "topic": 9,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 8,
+   "title": 8,
+   "cover": 8,
+   "competition": 8,
+   "loop": 8
+  },
+  "video_id": "uALYDs52pQE",
+  "uploaded_on": "2026-12-06",
+  "note": "researcher run 04:30 UTC; 2nd upload of 6 Dec; Zapier response showed publicStatsViewable true despite 'false'"
  }
 ]
