@@ -298,5 +298,44 @@
   },
   "video_id": "ELKaC813Uac",
   "uploaded_on": "2026-12-05"
+ },
+ {
+  "slug": "ep010-pbqp-rumor",
+  "kind": "short",
+  "status": "ready",
+  "publish_at": "2026-12-06T02:00:00Z",
+  "topic": "P = BQP rumor: viral X post (Fri 4 Dec 2026) claimed OpenAI proved classical = quantum and told US intelligence; OpenAI researcher denied within hours; bitcoin below $42K (lowest since early 2024), $4.3B liquidations/24h; IonQ, Rigetti, D-Wave -10%+",
+  "title": "A Rumor Said Quantum Is Useless. Bitcoin Crashed 📉 #shorts",
+  "description": "On Friday, December 4, a viral post on X claimed OpenAI had proof that P = BQP: that ordinary computers can efficiently solve anything a quantum computer can, which would put the math guarding bitcoin wallets at risk without any quantum machine. It said OpenAI had told U.S. intelligence. The sources were unnamed and no paper was published. Bitcoin still fell below $42,000 Friday night, its lowest since early 2024, and over $4 billion in crypto bets were liquidated in 24 hours. The twist: quantum stocks IonQ, Rigetti and D-Wave fell more than 10% too. Within hours, an OpenAI researcher replied: \"we do not have this result.\"\n\nSources: Yahoo Finance, Chip Dispatch, Bitcoin.com News (CoinGlass data), CoinCentral.\n\nFollow ViralDecoded: the internet's biggest stories, explained.\n\n#Bitcoin #QuantumComputing #Crypto",
+  "tags": [
+   "bitcoin crash",
+   "P = BQP",
+   "quantum computing",
+   "OpenAI",
+   "bitcoin",
+   "crypto crash",
+   "IonQ",
+   "Rigetti",
+   "D-Wave",
+   "quantum stocks",
+   "encryption",
+   "bitcoin 42000",
+   "tech news",
+   "ViralDecoded"
+  ],
+  "local_file": "vd/up/ep010-pbqp-rumor-short.mp4",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/84f187b1471c9fab2fc2f2a52a7aee3e188ba1a0/vd/up/ep010-pbqp-rumor-short.mp4",
+  "score": {
+   "hook": 8,
+   "topic": 9,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 9,
+   "title": 8,
+   "cover": 8,
+   "competition": 8,
+   "loop": 8
+  }
  }
 ]
