@@ -1747,6 +1747,147 @@ def _(g,b,lt,d,wt):
     q=1+0.1*math.sin(lt*6)
     g.push(g.cx,g.cy+470*g.u,q); g.text("?","Anton",160,0,55*g.u,YE,ap(lt,s2+0.3)); g.pop()
 
+
+# ---------------- Ep10 visuals (P = BQP rumor -> bitcoin + quantum stocks)
+def laptop(g,x,y,sz,col=CY,a=1.0):
+    s=sz*g.u
+    g.box(x-s*0.42,y-s*0.42,s*0.84,s*0.56,s*0.05,DK,0.95*a,col,4,a)
+    g.box(x-s*0.36,y-s*0.36,s*0.72,s*0.44,s*0.03,mix(col,BG,0.75),a)
+    g.box(x-s*0.55,y+s*0.16,s*1.1,s*0.1,s*0.04,col,a)
+
+def qchip(g,x,y,sz,col=(0.65,0.45,1.0),a=1.0,t=0.0):
+    cr=g.cr; s=sz*g.u; g.glow(x,y,s*0.8,col,0.18*a)
+    cr.set_source_rgba(*col,a); cr.set_line_width(s*0.04)
+    for k in range(3):
+        cr.save(); cr.translate(x,y); cr.rotate(k*math.pi/3+t*0.6); cr.scale(1,0.38); cr.arc(0,0,s*0.45,0,7); cr.restore(); cr.stroke()
+    cr.arc(x,y,s*0.1,0,7); cr.fill()
+
+def xpost(g,x,y,w,h,lines,a=1.0,col=WH):
+    s=g.u; g.box(x-w/2*s,y-h/2*s,w*s,h*s,26*s,DK,0.96*a,GY,3,0.8*a)
+    g.cr.set_source_rgba(*GY,a); g.cr.arc(x-w/2*s+70*s,y-h/2*s+70*s,34*s,0,7); g.cr.fill()
+    g.box(x-w/2*s+125*s,y-h/2*s+48*s,220*s,18*s,8*s,GY,0.8*a); g.box(x-w/2*s+125*s,y-h/2*s+78*s,150*s,14*s,7*s,GY,0.5*a)
+    g.text("X","Anton",54,x+w/2*s-60*s,y-h/2*s+90*s,WH,a)
+    for i,(t_,c_,sz_) in enumerate(lines): g.text(t_,"Anton",sz_,x,y-h/2*s+190*s+i*sz_*1.15*s,c_,a)
+
+@vis('phook')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy+170*g.u,480*g.u,RD,0.18)
+    xpost(g,g.cx,g.cy-330*g.u,880,330,[("“YOUR LAPTOP CAN DO",WH,70),("WHAT QUANTUM CAN”",YE,70)])
+    st=(wt('crashed') or 3.5)-0.25; kc=cl((lt-st)/0.5)
+    sh=(math.sin(lt*60)*8*g.u*(1-cl((lt-st-0.5)/0.4))) if kc>0 else 0
+    btc_coin(g,g.cx-200*g.u+sh,g.cy+150*g.u,280,YE,1.0,kc)
+    x0=g.cx-10*g.u; y0=g.cy+10*g.u
+    downchart(g,x0,y0,330*g.u,300*g.u,lerp(0.5,1.0,eo(cl(lt/max(0.3,st+0.5)))))
+    g.text("$41K","Anton",130,g.cx+170*g.u,g.cy+380*g.u,RD,1.0)
+    g.text("BITCOIN","Anton",60,g.cx-200*g.u,g.cy+360*g.u,YE,1.0)
+    stamp(g,"BITCOIN CRASHED",g.cx,g.cy+520*g.u,760,RD,ap(lt,st,0.3),-0.05,96)
+
+@vis('pmean')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("P = BQP","Anton",170,g.cx,g.cy-320*g.u,YE,k0)
+    g.text("THE CLAIM","Anton",56,g.cx,g.cy-560*g.u,GY,k0)
+    s1=(wt('normal') or 2)-0.2; s2=(wt('quantum') or 4.5)-0.2
+    j=eo(cl((lt-s2-0.8)/0.8)); off=lerp(250,190,j)
+    k1=ap(lt,s1); k2=ap(lt,s2)
+    g.cr.set_source_rgba(*CY,0.9*k1); g.cr.set_line_width(6*g.u); g.cr.arc(g.cx-off*g.u,g.cy+60*g.u,220*g.u,0,7); g.cr.stroke()
+    laptop(g,g.cx-off*g.u,g.cy+60*g.u,220,CY,k1); g.text("P","Anton",90,g.cx-off*g.u,g.cy-60*g.u,CY,k1)
+    g.text("NORMAL","Anton",60,g.cx-250*g.u,g.cy+360*g.u,CY,k1); g.text("COMPUTER","Anton",44,g.cx-250*g.u,g.cy+415*g.u,GY,k1)
+    pc=(0.65,0.45,1.0)
+    g.cr.set_source_rgba(*pc,0.9*k2); g.cr.set_line_width(6*g.u); g.cr.arc(g.cx+off*g.u,g.cy+60*g.u,220*g.u,0,7); g.cr.stroke()
+    qchip(g,g.cx+off*g.u,g.cy+80*g.u,230,pc,k2,lt); g.text("BQP","Anton",80,g.cx+off*g.u,g.cy-60*g.u,pc,k2)
+    g.text("QUANTUM","Anton",60,g.cx+250*g.u,g.cy+360*g.u,pc,k2); g.text("COMPUTER","Anton",44,g.cx+250*g.u,g.cy+415*g.u,GY,k2)
+    g.text("=","Anton",130,g.cx,g.cy+110*g.u,WH,j)
+
+@vis('pwhy')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("IF THEY'RE EQUAL...","Anton",96,g.cx,g.cy-480*g.u,WH,k0)
+    laptop(g,g.cx-240*g.u,g.cy-200*g.u,280,CY,k0)
+    s1=(wt('crack') or 2)-0.2; k1=ap(lt,s1)
+    g.text("→","Anton",130,g.cx,g.cy-170*g.u,WH,k1)
+    padlock(g,g.cx+240*g.u,g.cy-210*g.u,220,0.7*cl((lt-s1-0.4)/0.6),cl((lt-s1)/0.8),YE,max(0.01,k0))
+    s2=(wt('math') or 2.5)-0.2; k2=ap(lt,s2)
+    btc_coin(g,g.cx-160*g.u,g.cy+130*g.u,150,YE,k2)
+    g.text("WALLETS","Anton",90,g.cx+90*g.u,g.cy+162*g.u,YE,k2)
+    s3=(wt('No') or 4.5)-0.2; k3=ap(lt,s3)
+    qchip(g,g.cx,g.cy+390*g.u,160,GY,k3,lt)
+    if k3>0: icon(g,'x',g.cx,g.cy+390*g.u,200,RD,k3)
+    g.text("NO QUANTUM NEEDED","Anton",70,g.cx,g.cy+560*g.u,RD,k3)
+
+@vis('pproof')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0)
+    xpost(g,g.cx,g.cy-330*g.u,880,330,[("“OPENAI HAS PROOF.",WH,62),("TOLD U.S. INTELLIGENCE”",WH,62)],k0)
+    rows=[("SOURCES","UNNAMED",(wt('Unnamed') or 3.5)-0.25),("PAPER","NONE",(wt('None') or 5)-0.25)]
+    for i,(l,v,st) in enumerate(rows):
+        y=g.cy+60*g.u+i*230*g.u; k=ap(lt,0.2+i*0.25); kk=ap(lt,st,0.3)
+        g.box(g.cx-440*g.u,y-90*g.u,880*g.u,180*g.u,26*g.u,DK,0.95*k,RD if kk>0.5 else GY,4,k)
+        g.text(l,"Anton",60,g.cx-400*g.u,y+22*g.u,GY,k,'l')
+        g.text(v if kk>0 else "?","Anton",80,g.cx+170*g.u,y+30*g.u,RD if kk>0 else YE,max(k,kk))
+        if kk>0: icon(g,'x',g.cx+390*g.u,y,90,RD,kk)
+
+@vis('pcrash')
+def _(g,b,lt,d,wt):
+    cr=g.cr; x0=g.cx-420*g.u; y0=g.cy-300*g.u; w=840*g.u; h=520*g.u
+    g.box(x0-40*g.u,y0-150*g.u,w+80*g.u,h+260*g.u,30*g.u,DK,0.9,GY,2,0.6)
+    g.text("BITCOIN · FRI DEC 4","Anton",50,x0,y0-80*g.u,GY,1,'l')
+    p=eo(cl(lt/1.8))
+    pts=[(0,0.04),(0.1,0.1),(0.2,0.06),(0.3,0.22),(0.4,0.18),(0.5,0.4),(0.6,0.35),(0.7,0.62),(0.8,0.58),(0.9,0.86),(1,0.97)]
+    ex,ey=downchart(g,x0,y0,w,h,p,RD,10,pts)
+    g.glow(ex,ey,60*g.u,RD,0.5); cr.set_source_rgba(*RD,1); cr.arc(ex,ey,14*g.u,0,7); cr.fill()
+    price=int(lerp(52700,41900,p)/100)*100
+    g.text(f"${price:,}","Anton",140,g.cx+380*g.u,y0+60*g.u,WH,1,'r')
+    st=(wt('42,000') or wt('42') or 1.5)-0.2
+    stamp(g,"BELOW $42K",g.cx,g.cy+330*g.u,600,RD,ap(lt,st,0.3),-0.04,120)
+    g.text("LOWEST SINCE EARLY 2024","Anton",70,g.cx,g.cy+500*g.u,YE,ap(lt,(wt('lowest') or 3)-0.2))
+
+@vis('pliq')
+def _(g,b,lt,d,wt):
+    k=ap(lt,0); g.text("CRYPTO BETS WIPED OUT","Anton",80,g.cx,g.cy-470*g.u,WH,k)
+    v=eo(cl(lt/1.4))
+    g.text(f"${v*4.3:.1f}B","Anton",210,g.cx,g.cy-250*g.u,RD,k)
+    g.text("IN 24 HOURS","Anton",64,g.cx,g.cy-150*g.u,GY,ap(lt,0.5))
+    st=(wt('wiped') or 2.5)-0.3; k2=ap(lt,0.2)
+    for i in range(7):
+        f=cl((lt-st-i*0.08)/1.4); x=g.cx+(i-3)*130*g.u; y=g.cy+80*g.u+f*f*320*g.u
+        money_stack(g,x,y,4,GR,k2*(1-0.75*f),110)
+
+@vis('pquant')
+def _(g,b,lt,d,wt):
+    g.text("THE TWIST","Anton",120,g.cx,g.cy-480*g.u,YE,ap(lt,0))
+    names=["IONQ","RIGETTI","D-WAVE"]; st=(wt('Quantum') or 1)-0.2; pc=(0.65,0.45,1.0)
+    base=g.cy-330*g.u
+    for i,n in enumerate(names):
+        x=g.cx+(i-1)*290*g.u; k=ap(lt,st+i*0.15); dd=eo(cl((lt-st-0.3-i*0.15)/0.9))
+        g.box(x-100*g.u,base,200*g.u,(60+dd*150)*g.u,18*g.u,RD,0.9*k)
+        g.text(n,"Anton",52,x,base-25*g.u,WH,k)
+    g.text("-10%+","Anton",130,g.cx,g.cy+130*g.u,RD,ap(lt,(wt('ten') or 3)-0.2))
+    s2=(wt('who') or 5)-0.25; k2=ap(lt,s2)
+    laptop(g,g.cx-200*g.u,g.cy+320*g.u,180,CY,k2); g.text(">","Anton",120,g.cx,g.cy+350*g.u,WH,k2); qchip(g,g.cx+200*g.u,g.cy+310*g.u,180,pc,k2,lt)
+    g.text("WHO NEEDS QUANTUM?","Anton",80,g.cx,g.cy+520*g.u,YE,k2)
+
+@vis('pdeny')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("OPENAI RESEARCHER","Anton",80,g.cx,g.cy-470*g.u,GY,k0)
+    s1=(wt('replied') or 1.5)-0.2; k1=eb((lt-s1)/0.4) if lt>s1 else 0
+    if k1>0:
+        g.push(g.cx,g.cy-170*g.u,max(0.01,k1)); g.box(-440*g.u,-180*g.u,880*g.u,360*g.u,40*g.u,WH,0.97)
+        g.cr.set_source_rgba(*WH,0.97); g.cr.move_to(-260*g.u,170*g.u); g.cr.line_to(-330*g.u,250*g.u); g.cr.line_to(-180*g.u,175*g.u); g.cr.fill()
+        g.text("“WE DO NOT HAVE","Anton",84,0,-30*g.u,BG); g.text("THIS RESULT”","Anton",84,0,75*g.u,BG); g.pop()
+    s2=(wt('not') or 3)-0.1
+    stamp(g,"DENIED",g.cx,g.cy+300*g.u,520,RD,ap(lt,s2,0.3),-0.06,130)
+    g.text("WITHIN HOURS","Anton",64,g.cx,g.cy+470*g.u,YE,ap(lt,s2+0.5))
+
+@vis('ploop')
+def _(g,b,lt,d,wt):
+    items=[("NO PROOF",(wt('proof') or 0.6)-0.3),("NO PAPER",(wt('paper') or 1.4)-0.3)]
+    for i,(t_,st) in enumerate(items):
+        k=ap(lt,st); y=g.cy-430*g.u+i*150*g.u
+        icon(g,'x',g.cx-300*g.u,y-35*g.u,100,RD,k); g.text(t_,"Anton",110,g.cx+60*g.u,y,WH,k)
+    s3=(wt('Billions') or 2.2)-0.3; g.text("BILLIONS GONE","Anton",120,g.cx,g.cy-70*g.u,RD,ap(lt,s3))
+    s4=(wt('took') or 3.2)-0.3; k4=ap(lt,s4)
+    g.text("ALL IT TOOK:","Anton",70,g.cx,g.cy+110*g.u,GY,k4)
+    stamp(g,"1 POST",g.cx,g.cy+290*g.u,460,YE,ap(lt,s4+0.4,0.3),-0.05,140,BG)
+
 # ---------------- captions
 def captions(g,words,lt,keys):
     if not words: return
@@ -1840,7 +1981,7 @@ def make_frame(beats,T,bg,W,H,short,t,surf=None):
             if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
         return None
     # beat push-in + flash-in
-    WIDE={'jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    WIDE={'phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
     base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
     sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
     cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
