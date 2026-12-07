@@ -403,5 +403,42 @@
   "video_id": "izMcziYoHSQ",
   "uploaded_on": "2026-12-07",
   "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/e0b630ea4ab8efc9ea935085431fedc828db7a6f/vd/up/ep012-23hour.mp4"
+ },
+ {
+  "slug": "ep013-saylor-red",
+  "kind": "short",
+  "status": "done",
+  "publish_at": "2026-12-07T06:00:00Z",
+  "topic": "Saylor/Strategy >$20B underwater after BTC < $50K (Fri 4 Dec 2026, weekend low ~$41K); 852,500 BTC at $75,424 avg ($64.3B); ~$1.4B/yr dividends+interest; $3.71B USD reserve; buys funded by share sales; MSTR -~20% last week; 'One dot at a time' (Sun 6 Dec)",
+  "title": "Saylor Is $20B Underwater. And He Wants More Bitcoin 💸 #shorts",
+  "tags": [
+   "michael saylor",
+   "strategy",
+   "microstrategy",
+   "bitcoin",
+   "bitcoin crash",
+   "bitcoin below 50000",
+   "MSTR",
+   "money",
+   "billionaire",
+   "shorts"
+  ],
+  "local_file": "vd/up/ep013-saylor-red.mp4",
+  "score": {
+   "hook": 8,
+   "topic": 9,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 8,
+   "title": 8,
+   "cover": 8,
+   "competition": 8,
+   "loop": 8
+  },
+  "note": "researcher run 04:30 UTC 7 Dec; wave: Saylor underwater (RiskReversal 310K, Crypto Tips 229K, Dime Logic 137K today; StudyIQ BTC<50K 642K, Graham Stephan 497K); no English Short on Saylor angle",
+  "video_id": "NHj6SxErNbw",
+  "uploaded_on": "2026-12-07",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/4fc7be762aac7a8bf43af7fcdff10cf75ea6c7e7/vd/up/ep013-saylor-red.mp4"
  }
 ]

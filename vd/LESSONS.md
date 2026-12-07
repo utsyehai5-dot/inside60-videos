@@ -94,6 +94,7 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 | (pending) | Ep10 Short: A Rumor Said Quantum Is Useless. Bitcoin Crashed (siQPQmPRX5A, live 6 Dec 02:00 UTC) | | | | |
 | (pending) | Ep11 Short: Nvidia Missed a Deadline. It Cost $270 Billion (uALYDs52pQE, live 6 Dec 06:00 UTC) | | | | |
 | (pending) | Ep12 Short: The Stock Market Never Closes Now (izMcziYoHSQ, live 7 Dec 02:00 UTC) | | | | |
+| (pending) | Ep13 Short: Saylor Is $20B Underwater (NHj6SxErNbw, live 7 Dec 06:00 UTC) | | | | |
 
 ## Views check (5 Dec 20:30 UTC, researcher run; daily cap already hit (Ep8+Ep9), nothing made)
 - Ep6 Bitcoin 250, Ep2 95, Ep3 58, Ep7 43, Ep1 40, Ep8 28, Ep4 26, Ep5 23, Ep9 10. All flat; nothing near 10K.
@@ -112,3 +113,10 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Angle = "who's on the other side at 3 a.m.": Asia daytime + Korea's $200B, thin liquidity, limit-only + ±20% bands, Blue Ocean Aug 2024 cancellations. Published exactly at session open (9 pm ET).
 - Views 7 Dec 00:30 UTC: Ep6 250, Ep2 96, Ep11 85, Ep3 56, Ep7 47, Ep10 42, Ep1 40, Ep8 34, Ep4 26, Ep5 23, Ep9 5. Nothing near 10K.
 - Ep12 Zapier response again showed publicStatsViewable true despite "false".
+
+## Production notes (Ep 13, 7 Dec 2026, researcher run 04:30 UTC)
+- Wave: BTC < $50K (Fri 4 Dec) -> Saylor/Strategy >$20B underwater; Saylor "One dot at a time" Sun 6 Dec (Monday 8-K buy expected). 100K+: RiskReversal 310K, Crypto Tips 229K, Dime Logic 137K; all long-form -> Short gap. Money/billionaire angle: underwater AND buying more; bills $1.4B/yr vs $3.7B cash.
+- wt('more') matched "more than 20 billion" (first occurrence) -> stamp fired early. Use a unique cue word for timings.
+- Avoid dead first second in a beat: start visuals at lt~0.25 instead of waiting for the keyword.
+- Views 7 Dec 04:30 UTC: Ep6 250, Ep2 96, Ep12 92 (2.5 h live, best start yet), Ep11 85, Ep3 58, Ep7 47, Ep10 42, Ep1 40, Ep8 34, Ep4 26, Ep5 23, Ep9 5. Nothing near 10K.
+- Ep13 Zapier response again showed publicStatsViewable true despite "false".
