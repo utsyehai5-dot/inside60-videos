@@ -93,6 +93,7 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 | (pending) | Ep9 Short: America Lost Jobs. So Why Did Unemployment Drop? (ELKaC813Uac, live 5 Dec 06:00 UTC) | | | | |
 | (pending) | Ep10 Short: A Rumor Said Quantum Is Useless. Bitcoin Crashed (siQPQmPRX5A, live 6 Dec 02:00 UTC) | | | | |
 | (pending) | Ep11 Short: Nvidia Missed a Deadline. It Cost $270 Billion (uALYDs52pQE, live 6 Dec 06:00 UTC) | | | | |
+| (pending) | Ep12 Short: The Stock Market Never Closes Now (izMcziYoHSQ, live 7 Dec 02:00 UTC) | | | | |
 
 ## Views check (5 Dec 20:30 UTC, researcher run; daily cap already hit (Ep8+Ep9), nothing made)
 - Ep6 Bitcoin 250, Ep2 95, Ep3 58, Ep7 43, Ep1 40, Ep8 28, Ep4 26, Ep5 23, Ep9 10. All flat; nothing near 10K.
@@ -105,3 +106,9 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 
 ## Views check (6 Dec 20:30 UTC, researcher run; daily cap already hit (Ep10+Ep11), nothing made)
 - Ep6 Bitcoin 250, Ep2 96, Ep11 Nvidia 85, Ep3 57, Ep7 47, Ep10 42, Ep1 40, Ep8 34, Ep4 26, Ep5 23, Ep9 10. Nothing near 10K.
+
+## Production notes (Ep 12, 7 Dec 2026, researcher run 00:30 UTC)
+- Wave: US stocks go 23/5 (Nasdaq + NYSE Arca overnight session opens Sun 6 Dec 9 pm ET). Weekly: Mukul 599K, ANN 235K, Seoul Econ TV 224K/191K, Bloomberg 177K; MBC 330K today. Almost all Asian/long-form; no English Short -> gap.
+- Angle = "who's on the other side at 3 a.m.": Asia daytime + Korea's $200B, thin liquidity, limit-only + ±20% bands, Blue Ocean Aug 2024 cancellations. Published exactly at session open (9 pm ET).
+- Views 7 Dec 00:30 UTC: Ep6 250, Ep2 96, Ep11 85, Ep3 56, Ep7 47, Ep10 42, Ep1 40, Ep8 34, Ep4 26, Ep5 23, Ep9 5. Nothing near 10K.
+- Ep12 Zapier response again showed publicStatsViewable true despite "false".
