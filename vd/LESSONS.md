@@ -120,3 +120,6 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Avoid dead first second in a beat: start visuals at lt~0.25 instead of waiting for the keyword.
 - Views 7 Dec 04:30 UTC: Ep6 250, Ep2 96, Ep12 92 (2.5 h live, best start yet), Ep11 85, Ep3 58, Ep7 47, Ep10 42, Ep1 40, Ep8 34, Ep4 26, Ep5 23, Ep9 5. Nothing near 10K.
 - Ep13 Zapier response again showed publicStatsViewable true despite "false".
+
+## Views check (7 Dec 08:30 UTC, researcher run; daily cap already hit (Ep12+Ep13), nothing made)
+- Ep13 Saylor 403 (2.5 h live, best start ever — billionaire-underwater money angle works), Ep6 250, Ep12 134, Ep2 96, Ep11 85, Ep3 58, Ep7 47, Ep10 44, Ep1 40, Ep8 35, Ep4 26, Ep5 23, Ep9 5. Nothing near 10K.
