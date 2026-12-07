@@ -123,3 +123,4 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 
 ## Views check (7 Dec 08:30 UTC, researcher run; daily cap already hit (Ep12+Ep13), nothing made)
 - Ep13 Saylor 403 (2.5 h live, best start ever — billionaire-underwater money angle works), Ep6 250, Ep12 134, Ep2 96, Ep11 85, Ep3 58, Ep7 47, Ep10 44, Ep1 40, Ep8 35, Ep4 26, Ep5 23, Ep9 5. Nothing near 10K.
+- Views 7 Dec 12:30 UTC: Ep13 Saylor 994 (6.5 h live, best ever — billionaire money angle again), Ep6 250, Ep12 134, Ep2 96, Ep11 85, Ep3 58, Ep7 47, Ep10 44, Ep1 40, Ep8 35, Ep4 26, Ep5 23, Ep9 5. Daily cap hit (2 uploads 7 Dec), nothing made.
