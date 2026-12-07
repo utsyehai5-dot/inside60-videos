@@ -2177,6 +2177,131 @@ def _(g,b,lt,d,wt):
     if k1>0:
         g.push(g.cx,g.cy+340*g.u,max(0.01,k1)); g.box(-200*g.u,-70*g.u,400*g.u,140*g.u,70*g.u,GR,0.95); g.text("BUY","Anton",90,0,32*g.u,BG); g.pop()
 
+
+# ---------------- Ep13: Saylor / Strategy underwater (7 Dec 2026)
+def water(g,level,t,a=0.55,col=(0.16,0.45,0.95)):
+    cr=g.cr; W,H=g.W,g.H; y=H-level; cr.new_path(); cr.move_to(0,H)
+    for i in range(0,61):
+        x=W*i/60; cr.line_to(x,y+math.sin(i*0.5+t*3)*12*g.u)
+    cr.line_to(W,H); cr.close_path(); cr.set_source_rgba(*col,a); cr.fill()
+
+@vis('yhook')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-200*g.u,520*g.u,RD,0.22)
+    g.text("SAYLOR'S BITCOIN","Anton",96,g.cx,g.cy-480*g.u,WH,1.0)
+    btc_coin(g,g.cx,g.cy-230*g.u,300,YE,1.0)
+    water(g,lerp(g.H*0.28,g.H*0.44,eo(cl(lt/2.0))),lt,0.45)
+    pl=1.0+0.06*max(0,1-(lt%1.0)/0.25)
+    g.push(g.cx,g.cy+90*g.u,pl); g.text("-$20B+","Anton",210,0,70*g.u,RD,1.0,outline=8); g.pop()
+    g.text("UNDERWATER","Anton",92,g.cx,g.cy+250*g.u,WH,1.0,outline=6)
+    st=(wt('buying') or 4.5)+0.1; k=ap(lt,st,0.3)
+    stamp(g,"BUYING MORE?!",g.cx,g.cy+430*g.u,720,GR,k,-0.05,100,BG)
+
+@vis('yfall')
+def _(g,b,lt,d,wt):
+    cr=g.cr; x0=g.cx-420*g.u; y0=g.cy-330*g.u; w=840*g.u; h=480*g.u
+    g.box(x0-40*g.u,y0-150*g.u,w+80*g.u,h+250*g.u,30*g.u,DK,0.9,GY,2,0.6)
+    g.text("BITCOIN · FRI → WEEKEND","Anton",50,x0,y0-80*g.u,GY,1,'l')
+    p=eo(cl(lt/3.0))
+    y50=y0+0.45*h; cr.set_source_rgba(*YE,0.8); cr.set_line_width(4*g.u); cr.set_dash([18*g.u,12*g.u]); cr.move_to(x0,y50); cr.line_to(x0+w,y50); cr.stroke(); cr.set_dash([])
+    g.text("$50K","Anton",46,x0+w-10*g.u,y50-14*g.u,YE,1,'r')
+    pts=[(0,0.05),(0.12,0.12),(0.22,0.1),(0.34,0.3),(0.45,0.4),(0.55,0.52),(0.66,0.6),(0.78,0.82),(0.88,0.95),(1,0.8)]
+    ex,ey=downchart(g,x0,y0,w,h,p,RD,10,pts)
+    g.glow(ex,ey,60*g.u,RD,0.5); cr.set_source_rgba(*RD,1); cr.arc(ex,ey,14*g.u,0,7); cr.fill()
+    s1=(wt('below') or 1)-0.2; k1=ap(lt,s1,0.3)
+    stamp(g,"BELOW $50K",g.cx,g.cy+350*g.u,560,RD,k1,-0.04,110)
+    g.text("FIRST TIME SINCE 2024","Anton",62,g.cx,g.cy+480*g.u,WH,ap(lt,(wt('2024') or 2.5)-0.2))
+    s2=(wt('41,000') or wt('41000') or wt('dipped') or 5)-0.2; k2=ap(lt,s2)
+    g.text("LOW ~$41K","Anton",60,x0+0.86*w,y0+0.95*h+75*g.u,YE,k2)
+
+@vis('ystack')
+def _(g,b,lt,d,wt):
+    cr=g.cr; g.text("STRATEGY OWNS","Anton",96,g.cx,g.cy-480*g.u,WH,ap(lt,0))
+    st=0.25; p=eo(cl((lt-st)/2.2))
+    cols=10; rows=6; n=int(p*cols*rows)
+    for i in range(n):
+        r,c=divmod(i,cols); x=g.cx+(c-4.5)*86*g.u; y=g.cy-330*g.u+r*86*g.u
+        btc_coin(g,x,y,70,YE,1.0)
+    g.text(f"{int(852500*p):,}","Anton",160,g.cx,g.cy+290*g.u,YE,ap(lt,st))
+    g.text("BITCOIN","Anton",70,g.cx,g.cy+370*g.u,WH,ap(lt,st))
+    s2=(wt('75,400') or wt('75400') or wt('paid') or 3.5)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-400*g.u,g.cy+420*g.u,800*g.u,150*g.u,24*g.u,DK,0.95*k2,CY,4,k2)
+    g.text("PAID ~$75,400 EACH","Anton",76,g.cx,g.cy+522*g.u,CY,k2)
+
+@vis('ybreak')
+def _(g,b,lt,d,wt):
+    cr=g.cr; k0=ap(lt,0)
+    g.text("$64 BILLION IN","Anton",110,g.cx,g.cy-470*g.u,GR,k0)
+    base=g.cy+250*g.u
+    cr.set_source_rgba(*GY,0.7); cr.set_line_width(4*g.u); cr.move_to(g.cx-420*g.u,base); cr.line_to(g.cx+420*g.u,base); cr.stroke()
+    p=eo(cl((lt-0.4)/1.0))
+    for i,(lab,val,h,col) in enumerate((("PAID","$75.4K",560,CY),("NOW","<$50K",340,RD))):
+        x=g.cx+(i-0.5)*400*g.u; hh=h*p*g.u
+        g.box(x-130*g.u,base-hh,260*g.u,max(1,hh),20*g.u,col,0.9)
+        g.text(val,"Anton",80,x,base-hh-25*g.u,WH,p)
+        g.text(lab,"Anton",66,x,base+85*g.u,col,k0)
+    s2=(wt('60') or wt('sixty') or wt('climb') or 3)-0.3; k2=ap(lt,s2,0.3)
+    stamp(g,"+60% TO BREAK EVEN",g.cx,g.cy+440*g.u,860,YE,k2,0.03,86,BG)
+
+@vis('ybills')
+def _(g,b,lt,d,wt):
+    g.text("THE BILLS","Anton",120,g.cx,g.cy-480*g.u,WH,ap(lt,0))
+    g.text("DIVIDENDS + INTEREST","Anton",62,g.cx,g.cy-380*g.u,GY,ap(lt,(wt('Dividends') or 1.2)-0.2))
+    st=(wt('1.4') or 2)-0.3; k=ap(lt,st)
+    flame(g,g.cx,g.cy-150*g.u,lerp(120,200,k),lt,ap(lt,0.1))
+    g.text(f"${1.4*eo(cl((lt-st)/0.8)):.1f}B / YEAR","Anton",130,g.cx,g.cy+110*g.u,RD,k)
+    s2=(wt('4') or wt('four') or wt('nearly') or 4.5)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-400*g.u,g.cy+200*g.u,800*g.u,200*g.u,28*g.u,DK,0.95*k2,YE,5,k2)
+    g.text(f"${3.8*eo(cl((lt-s2)/0.8)):.1f}M","Anton",120,g.cx-130*g.u,g.cy+345*g.u,YE,k2)
+    g.text("A DAY","Anton",80,g.cx+230*g.u,g.cy+335*g.u,WH,k2)
+
+@vis('ycash')
+def _(g,b,lt,d,wt):
+    g.text("CASH PILE","Anton",120,g.cx,g.cy-480*g.u,WH,ap(lt,0))
+    st=(wt('3.7') or 1.2)-0.3; k=ap(lt,st)
+    icon(g,'vault',g.cx,g.cy-210*g.u,260,GR,k)
+    g.text("$3.7 BILLION","Anton",120,g.cx,g.cy+40*g.u,GR,k)
+    s2=(wt('three') or wt('years') or 3)-0.3; k2=ap(lt,s2)
+    x0=g.cx-400*g.u; y=g.cy+150*g.u; w=800*g.u
+    g.box(x0,y,w,70*g.u,35*g.u,DK,0.95*k2,GY,3,k2)
+    f=1-0.75*eo(cl((lt-s2)/1.6))
+    g.box(x0+6*g.u,y+6*g.u,(w-12*g.u)*f,58*g.u,29*g.u,mix(RD,GR,f),0.95*k2)
+    g.text("< 3 YEARS OF BILLS","Anton",96,g.cx,g.cy+360*g.u,RD,k2)
+
+@vis('yshares')
+def _(g,b,lt,d,wt):
+    g.text("HOW IT BUYS MORE","Anton",100,g.cx,g.cy-480*g.u,WH,ap(lt,0))
+    st=min(0.4,(wt('shares') or 2)-0.4); k=ap(lt,st)
+    for i in range(3):
+        kk=ap(lt,st+i*0.15); doc(g,g.cx-280*g.u+i*60*g.u,g.cy-230*g.u+i*20*g.u,260,CY,kk,"SHARES",(i-1)*0.08,4)
+    g.text("→","Anton",130,g.cx+60*g.u,g.cy-180*g.u,WH,k)
+    btc_coin(g,g.cx+280*g.u,g.cy-210*g.u,200,YE,k)
+    g.text("NEW STOCK → BITCOIN","Anton",64,g.cx,g.cy+20*g.u,GY,k)
+    s2=(wt('20') or wt('twenty') or wt('fell') or 4.5)-0.3; k2=ap(lt,s2)
+    downchart(g,g.cx-300*g.u,g.cy+90*g.u,600*g.u,180*g.u,eo(cl((lt-s2)/0.8)),RD,9) if k2>0 else None
+    stamp(g,"STOCK -20% IN A WEEK",g.cx,g.cy+420*g.u,880,RD,ap(lt,s2+0.3,0.3),-0.03,84)
+
+@vis('ynever')
+def _(g,b,lt,d,wt):
+    k=eb(lt/0.4) if lt>0 else 0
+    g.push(g.cx,g.cy-300*g.u,max(0.01,k)); xpost(g,0,0,860,330,[("NEVER SELL",YE,90),("YOUR BITCOIN",YE,90)]); g.pop()
+    g.text("HIS MOTTO","Anton",54,g.cx,g.cy-75*g.u,GY,k)
+    st=(wt('posted') or wt('Sunday') or 3)-0.2; k2=eb((lt-st)/0.4) if lt>st else 0
+    if k2>0:
+        g.push(g.cx,g.cy+210*g.u,max(0.01,k2),0.02); xpost(g,0,0,860,330,[("ONE DOT",GR,100),("AT A TIME",GR,100)]); g.pop()
+        g.text("SUNDAY · DEC 6","Anton",54,g.cx,g.cy+420*g.u,GY,k2)
+
+@vis('yloop')
+def _(g,b,lt,d,wt):
+    cr=g.cr; g.text("EVERY DOT =","Anton",110,g.cx,g.cy-470*g.u,WH,ap(lt,0))
+    for i in range(12):
+        kk=ap(lt,0.1+i*0.12,0.25); x=g.cx-440*g.u+i*80*g.u; y=g.cy-200*g.u-(i%4)*30*g.u+i*6*g.u
+        cr.set_source_rgba(*GR,kk); cr.arc(x,y,22*g.u,0,7); cr.fill()
+    g.text("ANOTHER BUY","Anton",130,g.cx,g.cy+20*g.u,GR,ap(lt,(wt('another') or 0.8)-0.2))
+    st=(wt('right') or 2)-0.3; k=ap(lt,st)
+    water(g,lerp(0,g.H*0.30,eo(cl((lt-st)/1.2))),lt,0.5)
+    g.text("-$20B+","Anton",150,g.cx,g.cy+300*g.u,RD,k,outline=8)
+
 # ---------------- captions
 def captions(g,words,lt,keys):
     if not words: return
@@ -2270,7 +2395,7 @@ def make_frame(beats,T,bg,W,H,short,t,surf=None):
             if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
         return None
     # beat push-in + flash-in
-    WIDE={'thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    WIDE={'yhook','yfall','ystack','ybreak','ybills','ycash','yshares','ynever','yloop','thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
     base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
     sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
     cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
