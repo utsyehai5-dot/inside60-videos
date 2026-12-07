@@ -365,5 +365,40 @@
   "video_id": "uALYDs52pQE",
   "uploaded_on": "2026-12-06",
   "note": "researcher run 04:30 UTC; 2nd upload of 6 Dec; Zapier response showed publicStatsViewable true despite 'false'"
+ },
+ {
+  "slug": "ep012-23hour",
+  "kind": "short",
+  "status": "ready",
+  "publish_at": "2026-12-07T02:00:00Z",
+  "topic": "US stocks go 23/5: Nasdaq + NYSE Arca overnight session from Sun 6 Dec 2026 9 pm ET; break 8-9 pm ET; limit orders only; ±20% price bands; Asia (Korea $200.2B US stock holdings, KSD Oct 2026); Blue Ocean canceled 1:45-3:06 am trades on 5 Aug 2024",
+  "title": "The Stock Market Never Closes Now. Here's the Catch 🌙 #shorts",
+  "description": "Since Sunday night, Nasdaq and NYSE Arca trade U.S. stocks 23 hours a day, five days a week. The only break: 8 to 9 p.m. Eastern. Why? When New York sleeps it's late morning in Tokyo and Seoul, and Korean investors alone hold about $200 billion of U.S. stocks. The catch: overnight markets are thinner, so spreads widen and small orders move prices. That's why only limit orders are allowed and orders more than 20% off a reference price get rejected. In August 2024, the biggest overnight venue canceled every trade made between 1:45 and 3:06 a.m.\n\nNot financial advice.\n\n#stockmarket #nasdaq #investing #money #shorts\n\nSources: Morgan Lewis (NYSE Arca and Nasdaq 23-hour sessions), Nasdaq, investingLive, Korea Securities Depository via Digital Today, Bloomberg, Markets Media (Blue Ocean ATS).",
+  "tags": [
+   "23 hour trading",
+   "stock market",
+   "nasdaq",
+   "overnight trading",
+   "NYSE Arca",
+   "24 hour stock market",
+   "investing",
+   "money",
+   "stocks",
+   "shorts"
+  ],
+  "local_file": "vd/up/ep012-23hour.mp4",
+  "score": {
+   "hook": 8,
+   "topic": 9,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 8,
+   "title": 8,
+   "cover": 8,
+   "competition": 8,
+   "loop": 8
+  },
+  "note": "researcher run 00:30 UTC 7 Dec; wave: 23-hour trading (MBC 330K today, ANN 235K, 서울경제 224K/191K, Bloomberg 177K, Mukul 599K this week); no English Short on it"
  }
 ]

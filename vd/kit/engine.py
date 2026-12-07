@@ -2024,6 +2024,159 @@ def _(g,b,lt,d,wt):
     doc(g,g.cx,g.cy+470*g.u,220,GY,k2,"10-Q",0.06)
     stamp(g,"LATE",g.cx,g.cy+470*g.u,220,RD,ap(lt,s2+0.5,0.3),-0.18,80)
 
+# ---------------- Ep12: 23-hour trading
+def moon(g,x,y,r,a=1.0):
+    cr=g.cr; g.glow(x,y,r*2.2,YE,0.25*a); cr.set_source_rgba(*YE,a); cr.arc(x,y,r,0,7); cr.fill()
+    cr.set_source_rgba(*BG2,a); cr.arc(x+r*0.45,y-r*0.25,r*0.85,0,7); cr.fill(); cr.new_path()
+def sun(g,x,y,r,t=0.0,a=1.0):
+    cr=g.cr; g.glow(x,y,r*2.4,YE,0.3*a); cr.set_source_rgba(*YE,a); cr.arc(x,y,r,0,7); cr.fill()
+    cr.set_line_width(r*0.14); cr.set_line_cap(1)
+    for i in range(10):
+        an=i/10*6.283+t*0.5; cr.move_to(x+math.cos(an)*r*1.3,y+math.sin(an)*r*1.3); cr.line_to(x+math.cos(an)*r*1.65,y+math.sin(an)*r*1.65)
+    cr.stroke(); cr.set_line_cap(0)
+def ring24(g,cx,cy,r,fill,col=GR,gapcol=RD,a=1.0,lw=48,hi=0.0):
+    cr=g.cr; n=24
+    for i in range(n):
+        a0=-math.pi/2+i/n*2*math.pi+0.025; a1=-math.pi/2+(i+1)/n*2*math.pi-0.025
+        on=i<fill*23
+        c=gapcol if i==23 else (col if on else DK)
+        al=a*(1.0 if (i==23 or on) else 0.6)
+        w=lw*(1+0.35*hi) if i==23 else lw
+        cr.set_source_rgba(*c,al); cr.set_line_width(w*g.u); cr.arc(cx,cy,r,a0,a1); cr.stroke()
+    cr.new_path()
+def handclock(g,cx,cy,r,hh,mm,col=WH,a=1.0):
+    cr=g.cr; g.box(cx-r,cy-r,2*r,2*r,r,DK,0.95*a,col,6,a)
+    for i in range(12):
+        an=i/12*6.283; cr.move_to(cx+math.cos(an)*r*0.8,cy+math.sin(an)*r*0.8); cr.line_to(cx+math.cos(an)*r*0.9,cy+math.sin(an)*r*0.9)
+    cr.set_source_rgba(*col,a); cr.set_line_width(5*g.u); cr.stroke()
+    ah=(hh%12+mm/60)/12*6.283-1.5708; am=mm/60*6.283-1.5708; cr.set_line_cap(1)
+    cr.set_line_width(14*g.u); cr.move_to(cx,cy); cr.line_to(cx+math.cos(ah)*r*0.5,cy+math.sin(ah)*r*0.5); cr.stroke()
+    cr.set_line_width(9*g.u); cr.move_to(cx,cy); cr.line_to(cx+math.cos(am)*r*0.75,cy+math.sin(am)*r*0.75); cr.stroke(); cr.set_line_cap(0)
+    cr.set_source_rgba(*YE,a); cr.arc(cx,cy,10*g.u,0,7); cr.fill()
+def candles(g,x0,y0,w,h,n,t,a=1.0,seed=5):
+    rnd=random.Random(seed); cr=g.cr; v=0.5
+    for i in range(n):
+        o=v; v=cl(v+rnd.uniform(-0.18,0.2)+0.02,0.1,0.9); c=v
+        up=c>=o; col=GR if up else RD; x=x0+i*w/n+w/n*0.2; bw=w/n*0.6
+        hi=max(o,c)+rnd.uniform(0.02,0.08); lo=min(o,c)-rnd.uniform(0.02,0.08)
+        cr.set_source_rgba(*col,a); cr.set_line_width(3*g.u); cr.move_to(x+bw/2,y0+h*(1-hi)); cr.line_to(x+bw/2,y0+h*(1-lo)); cr.stroke()
+        cr.rectangle(x,y0+h*(1-max(o,c)),bw,max(3*g.u,h*abs(c-o))); cr.fill()
+
+@vis('thook')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-250*g.u,560*g.u,(0.45,0.3,1.0),0.22)
+    moon(g,g.cx+300*g.u,g.cy-560*g.u,95*g.u)
+    candles(g,g.cx-460*g.u,g.cy-120*g.u,920*g.u,330*g.u,14,lt,0.55)
+    handclock(g,g.cx,g.cy-330*g.u,190*g.u,3,int(lt*4)%60,WH)
+    g.text("3:00 AM","Anton",200,g.cx,g.cy+170*g.u,YE,1.0,'c',outline=8)
+    k=ap(lt,(wt('buying') or 3)-0.3)
+    g.text("WHO'S BUYING?","Anton",110,g.cx,g.cy+330*g.u,WH,max(0.0,k) if lt>0.05 else 0.0)
+    g.text("THE MARKET NEVER SLEEPS","Anton",64,g.cx,g.cy+330*g.u,RD,1-k)
+
+@vis('tclock')
+def _(g,b,lt,d,wt):
+    s1=(wt('23') or wt('twenty') or 2.5)-0.6; p=eo(cl((lt-s1+0.6)/1.6))
+    ring24(g,g.cx,g.cy-170*g.u,300*g.u,p,GR,RD,1.0)
+    g.text(f"{int(round(p*23))}","Anton",250,g.cx,g.cy-110*g.u,WH)
+    g.text("HOURS A DAY","Anton",56,g.cx,g.cy-20*g.u,GY)
+    k=ap(lt,0)
+    for i,(nm,c) in enumerate((("NASDAQ",CY),("NYSE ARCA",YE))):
+        g.box(g.cx-430*g.u+i*450*g.u,g.cy+230*g.u,410*g.u,120*g.u,24*g.u,DK,0.95*k,c,4,k); g.text(nm,"Anton",64,g.cx-225*g.u+i*450*g.u,g.cy+313*g.u,c,k)
+    g.text("MON–FRI · NEW SINCE DEC 6","Anton",56,g.cx,g.cy+440*g.u,WH,ap(lt,(wt('five') or 4)-0.3))
+
+@vis('tbreak')
+def _(g,b,lt,d,wt):
+    hi=0.5+0.5*math.sin(lt*6)
+    ring24(g,g.cx,g.cy-200*g.u,280*g.u,1.0,mix(GR,GY,0.5),RD,1.0,44,hi)
+    g.text("1","Anton",230,g.cx,g.cy-150*g.u,RD); g.text("HOUR OFF","Anton",56,g.cx,g.cy-60*g.u,GY)
+    s1=(wt('8') or wt('eight') or 1.5)-0.3; k1=ap(lt,s1)
+    g.box(g.cx-380*g.u,g.cy+180*g.u,760*g.u,170*g.u,30*g.u,DK,0.95*k1,RD,5,k1)
+    g.text("8–9 PM ET","Anton",110,g.cx,g.cy+305*g.u,WH,k1)
+    g.text("SETTLE THE BOOKS","Anton",64,g.cx,g.cy+450*g.u,YE,ap(lt,(wt('settle') or 3.5)-0.3))
+
+@vis('tasia')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); w=440*g.u; h=620*g.u; y=g.cy-420*g.u
+    g.box(g.cx-w-20*g.u,y,w,h,36*g.u,(0.05,0.06,0.14),0.97*k0,CY,4,k0)
+    moon(g,g.cx-w/2-20*g.u,y+170*g.u,80*g.u,k0)
+    g.text("NEW YORK","Anton",64,g.cx-w/2-20*g.u,y+360*g.u,WH,k0); g.text("9 PM","Anton",130,g.cx-w/2-20*g.u,y+520*g.u,CY,k0)
+    s1=(wt('morning') or 2.5)-0.4; k1=ap(lt,s1)
+    g.box(g.cx+20*g.u,y,w,h,36*g.u,(0.16,0.12,0.05),0.97*k1,YE,4,k1)
+    sun(g,g.cx+w/2+20*g.u,y+170*g.u,70*g.u,lt,k1)
+    g.text("TOKYO · SEOUL","Anton",58,g.cx+w/2+20*g.u,y+360*g.u,WH,k1); g.text("11 AM","Anton",130,g.cx+w/2+20*g.u,y+520*g.u,YE,k1)
+    g.text("SAME MOMENT","Anton",90,g.cx,g.cy+340*g.u,WH,ap(lt,s1+0.6))
+
+@vis('tkorea')
+def _(g,b,lt,d,wt):
+    s1=(wt('200') or 2)-0.4; v=eo(cl((lt-s1)/1.3))
+    g.text("KOREAN INVESTORS HOLD","Anton",70,g.cx,g.cy-520*g.u,GY,ap(lt,0))
+    g.text(f"${int(v*200)}B","Anton",250,g.cx,g.cy-250*g.u,GR,ap(lt,s1-0.1))
+    g.text("IN U.S. STOCKS","Anton",80,g.cx,g.cy-140*g.u,WH,ap(lt,s1+0.3))
+    for j in range(5): money_stack(g,g.cx-360*g.u+j*180*g.u,g.cy+170*g.u,int(2+v*(6+j%3*2)),GR,1.0,140)
+    s2=(wt('Wall') or 5)-0.3
+    stamp(g,"WALL ST WANTS IN",g.cx,g.cy+380*g.u,760,CY,ap(lt,s2,0.3),-0.04,90,BG)
+
+@vis('tthin')
+def _(g,b,lt,d,wt):
+    cr=g.cr; k0=ap(lt,0)
+    def book(x,y,lab,col,depth,gap,a):
+        g.text(lab,"Anton",64,x,y-40*g.u,col,a)
+        for i in range(5):
+            wb=depth*(1-i*0.13)*190*g.u
+            g.box(x-gap/2-wb,y+i*52*g.u,wb,40*g.u,8*g.u,GR,0.85*a); g.box(x+gap/2,y+i*52*g.u,wb,40*g.u,8*g.u,RD,0.85*a)
+        cr.set_source_rgba(*YE,a); cr.set_line_width(4*g.u); cr.move_to(x-gap/2,y+280*g.u); cr.line_to(x+gap/2,y+280*g.u); cr.stroke()
+        g.text("GAP","Anton",44,x,y+330*g.u,YE,a)
+    s1=(wt('fewer') or 1.5)-0.3; p=ap(lt,s1,1.0)
+    book(g.cx,g.cy-520*g.u,"DAY",CY,1.0,40*g.u,k0*(1-0.55*p))
+    book(g.cx,g.cy-50*g.u,"NIGHT",(0.6,0.5,1.0),lerp(1.0,0.35,p),lerp(40,330,p)*g.u,ap(lt,s1))
+    s3=(wt('move') or 6)-0.3; k3=ap(lt,s3,0.3)
+    sh=math.sin(lt*45)*10*g.u*k3
+    stamp(g,"WIDER GAPS · WILD MOVES",g.cx+sh,g.cy+440*g.u,880,RD,k3,-0.03,74)
+
+@vis('trules')
+def _(g,b,lt,d,wt):
+    g.text("OVERNIGHT RULES","Anton",100,g.cx,g.cy-540*g.u,YE,ap(lt,0))
+    s1=(wt('market') or 0.8)-0.3; k1=ap(lt,s1)
+    g.box(g.cx-420*g.u,g.cy-440*g.u,840*g.u,170*g.u,28*g.u,DK,0.95*k1,RD,5,k1)
+    g.text("MARKET ORDERS","Anton",80,g.cx-60*g.u,g.cy-325*g.u,WH,k1); icon(g,'x',g.cx+330*g.u,g.cy-355*g.u,110,RD,k1)
+    s2=(wt('Limit') or 2)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-420*g.u,g.cy-220*g.u,840*g.u,170*g.u,28*g.u,DK,0.95*k2,GR,5,k2)
+    g.text("LIMIT ORDERS","Anton",80,g.cx-60*g.u,g.cy-105*g.u,WH,k2); icon(g,'check',g.cx+330*g.u,g.cy-135*g.u,110,GR,k2)
+    s3=(wt('20') or wt('twenty') or 4)-0.4; k3=ap(lt,s3); cr=g.cr
+    y=g.cy+150*g.u; x0=g.cx-400*g.u; x1=g.cx+400*g.u
+    g.box(x0,y-40*g.u,x1-x0,80*g.u,20*g.u,GR,0.25*k3,GR,3,k3)
+    cr.set_source_rgba(*WH,k3); cr.set_line_width(6*g.u); cr.move_to(g.cx,y-60*g.u); cr.line_to(g.cx,y+60*g.u); cr.stroke()
+    g.text("−20%","Anton",70,x0,y+130*g.u,GR,k3); g.text("+20%","Anton",70,x1,y+130*g.u,GR,k3); g.text("REF","Anton",44,g.cx,y+110*g.u,GY,k3)
+    s4=(wt('rejected') or 6)-0.4; k4=ap(lt,s4); p=cl((lt-s4)/0.6)
+    ox=lerp(x1+260*g.u,x1+90*g.u,eo(p)); cr.set_source_rgba(*RD,k4); cr.arc(ox,y,34*g.u,0,7); cr.fill()
+    stamp(g,"REJECTED",g.cx,g.cy+420*g.u,560,RD,ap(lt,s4+0.2,0.3),-0.05,100)
+
+@vis('tblue')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0)
+    g.push(g.cx-280*g.u,g.cy-400*g.u,0.6); calendar(g,0,0,380,"AUGUST","5","2024",RD,k0); g.pop()
+    g.text("BIGGEST","Anton",64,g.cx+170*g.u,g.cy-450*g.u,GY,k0,'l'); g.text("OVERNIGHT","Anton",64,g.cx+170*g.u,g.cy-380*g.u,WH,k0,'l'); g.text("VENUE","Anton",64,g.cx+170*g.u,g.cy-310*g.u,GY,k0,'l')
+    cr=g.cr; times=["1:45","1:58","2:07","2:19","2:33","2:46","2:58","3:06"]
+    s1=(wt('canceled') or 2.5)-0.3
+    for i,tm in enumerate(times):
+        ki=ap(lt,0.3+i*0.12); y=g.cy-170*g.u+i*62*g.u
+        g.box(g.cx-400*g.u,y,800*g.u,50*g.u,10*g.u,DK,0.95*ki)
+        g.text(tm+" AM","Anton",38,g.cx-370*g.u,y+40*g.u,WH,ki,'l'); g.text(("BUY" if i%2 else "SELL")+f"  {(i*37)%90+10} SH","Anton",38,g.cx+370*g.u,y+40*g.u,GR if i%2 else RD,ki,'r')
+        ps=cl((lt-s1-i*0.08)/0.25)
+        if ps>0: cr.set_source_rgba(*RD,1); cr.set_line_width(6*g.u); cr.move_to(g.cx-410*g.u,y+25*g.u); cr.line_to(g.cx-410*g.u+820*g.u*ps,y+25*g.u); cr.stroke()
+    stamp(g,"ALL CANCELED",g.cx,g.cy+420*g.u,720,RD,ap(lt,s1+0.7,0.3),-0.05,110)
+
+@vis('tloop')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-250*g.u,560*g.u,(0.45,0.3,1.0),0.22)
+    moon(g,g.cx+300*g.u,g.cy-560*g.u,95*g.u)
+    k=ap(lt,0); mm=int(lt*2)%60
+    handclock(g,g.cx,g.cy-330*g.u,190*g.u,0,mm,WH,k)
+    g.text("12:00 AM","Anton",160,g.cx,g.cy+150*g.u,CY,k,'c',outline=8)
+    s1=(wt('buy') or 1.2)-0.3; k1=eb((lt-s1)/0.4) if lt>s1 else 0
+    if k1>0:
+        g.push(g.cx,g.cy+340*g.u,max(0.01,k1)); g.box(-200*g.u,-70*g.u,400*g.u,140*g.u,70*g.u,GR,0.95); g.text("BUY","Anton",90,0,32*g.u,BG); g.pop()
+
 # ---------------- captions
 def captions(g,words,lt,keys):
     if not words: return
@@ -2117,7 +2270,7 @@ def make_frame(beats,T,bg,W,H,short,t,surf=None):
             if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
         return None
     # beat push-in + flash-in
-    WIDE={'nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    WIDE={'thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
     base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
     sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
     cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
