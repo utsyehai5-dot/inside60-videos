@@ -2302,6 +2302,171 @@ def _(g,b,lt,d,wt):
     water(g,lerp(0,g.H*0.30,eo(cl((lt-st)/1.2))),lt,0.5)
     g.text("-$20B+","Anton",150,g.cx,g.cy+300*g.u,RD,k,outline=8)
 
+
+# ---------------- Ep14: Musk 20 robots = 20x income (8 Dec 2026)
+def robot(g,x,y,sz,col=CY,a=1.0,t=0.0,work=0.0):
+    """generic code-drawn humanoid robot (no brand)"""
+    cr=g.cr; s=sz*g.u; cr.new_path()
+    sw=math.sin(t*6)*work
+    g.box(x-s*0.2,y-s*0.5,s*0.4,s*0.3,s*0.08,col,a)
+    g.box(x-s*0.15,y-s*0.42,s*0.3,s*0.1,s*0.05,BG,a)
+    cr.set_source_rgba(*col,a); cr.arc(x-s*0.07,y-s*0.37,s*0.025,0,7); cr.fill(); cr.arc(x+s*0.07,y-s*0.37,s*0.025,0,7); cr.fill()
+    g.box(x-s*0.24,y-s*0.17,s*0.48,s*0.42,s*0.08,col,a)
+    g.box(x-s*0.1,y-s*0.08,s*0.2,s*0.12,s*0.03,BG,0.6*a)
+    cr.set_line_width(s*0.09); cr.set_line_cap(1); cr.set_source_rgba(*col,a)
+    cr.move_to(x-s*0.3,y-s*0.12); cr.line_to(x-s*0.38,y+s*0.12+sw*s*0.08); cr.stroke()
+    cr.move_to(x+s*0.3,y-s*0.12); cr.line_to(x+s*0.4,y+s*0.05-sw*s*0.12); cr.stroke()
+    cr.move_to(x-s*0.11,y+s*0.27); cr.line_to(x-s*0.12,y+s*0.5); cr.stroke()
+    cr.move_to(x+s*0.11,y+s*0.27); cr.line_to(x+s*0.12,y+s*0.5); cr.stroke(); cr.new_path()
+
+def robot_grid(g,cx,cy,n,sz,gap,cols=5,col=CY,a=1.0,t=0.0,k=1.0):
+    rows=(n+cols-1)//cols
+    for i in range(n):
+        r,c=divmod(i,cols); kk=cl(k*n-i)
+        if kk<=0: continue
+        robot(g,cx+(c-(cols-1)/2)*gap*g.u,cy+(r-(rows-1)/2)*gap*1.15*g.u,sz,col,a*kk,t+i*0.3,0.0)
+
+@vis('rhook')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-220*g.u,560*g.u,CY,0.2)
+    g.text("20 ROBOTS","Anton",130,g.cx,g.cy-520*g.u,CY,1.0)
+    robot_grid(g,g.cx,g.cy-210*g.u,20,95,150,5,CY,1.0,lt)
+    pl=1.0+0.06*max(0,1-(lt%1.0)/0.25)
+    g.push(g.cx,g.cy+170*g.u,pl); g.text("= 20x INCOME?","Anton",150,0,55*g.u,GR,1.0,outline=8); g.pop()
+    st=(wt('catch') or 3.5)-0.15; k=1.0+0.25*max(0,1-abs(lt-st-0.15)/0.3)
+    g.push(g.cx,g.cy+420*g.u,k); stamp(g,"THE CATCH",0,0,600,RD,1.0,-0.05,110); g.pop()
+
+@vis('rbuild')
+def _(g,b,lt,d,wt):
+    g.text("MUSK ON TIM POOL","Anton",80,g.cx,g.cy-520*g.u,GY,ap(lt,0))
+    g.text("SUN · DEC 6","Anton",56,g.cx,g.cy-440*g.u,GY,ap(lt,0))
+    p=eo(cl((lt-0.2)/2.5))
+    house(g,g.cx,g.cy-130*g.u,lerp(160,420,p),YE,0.95)
+    st=(wt('Optimus') or 2.2)-0.4; k=cl((lt-st)/2.0)
+    for i in range(20):
+        r,c=divmod(i,10); rx=g.cx+(c-4.5)*96*g.u; ry=g.cy+130*g.u+r*120*g.u
+        kk=cl(k*20-i)
+        if kk>0: robot(g,rx,ry,85,CY,kk,lt+i,1.0)
+    for j,(w_,c_) in enumerate((("CARPENTRY",WH),("PLUMBING",WH),("WIRING",WH))):
+        kk=ap(lt,(wt(w_.lower()) or 4+j*0.6)-0.15,0.3)
+        g.box(g.cx-450*g.u+j*310*g.u,g.cy+340*g.u,280*g.u,90*g.u,20*g.u,DK,0.95*kk,CY,3,kk)
+        g.text(w_,"Anton",52,g.cx-310*g.u+j*310*g.u,g.cy+405*g.u,c_,kk)
+
+@vis('rboss')
+def _(g,b,lt,d,wt):
+    g.text("YOU = THE MANAGER","Anton",100,g.cx,g.cy-500*g.u,WH,ap(lt,0))
+    icon(g,'person',g.cx,g.cy-330*g.u,170,YE,ap(lt,0))
+    robot_grid(g,g.cx,g.cy-130*g.u,10,70,110,10,CY,1.0,lt,eo(cl(lt/1.2)))
+    base=g.cy+380*g.u; cr=g.cr
+    cr.set_source_rgba(*GY,0.7); cr.set_line_width(4*g.u); cr.move_to(g.cx-420*g.u,base); cr.line_to(g.cx+420*g.u,base); cr.stroke()
+    st=(wt('income') or 1.8)-0.3; p=eo(cl((lt-st)/1.6))
+    x1=g.cx-230*g.u; g.box(x1-110*g.u,base-18*g.u,220*g.u,18*g.u,8*g.u,GY,0.9)
+    g.text("BEFORE","Anton",54,x1,base+70*g.u,GY,1)
+    x2=g.cx+170*g.u; hh=max(18,360*p)*g.u; g.box(x2-110*g.u,base-hh,220*g.u,hh,16*g.u,GR,0.95)
+    g.text(f"{max(1,int(round(20*p)))}x","Anton",110,x2,base-hh-25*g.u,GR,ap(lt,st))
+    g.text("HIS CLAIM","Anton",54,x2,base+70*g.u,GR,ap(lt,st))
+
+def pricetag(g,x,y,w,h,txt,col,a=1.0,size=90):
+    s=g.u; cr=g.cr
+    cr.new_path(); cr.move_to(x-w/2*s,y-h/2*s); cr.line_to(x+w/2*s-h/2*s,y-h/2*s); cr.line_to(x+w/2*s,y); cr.line_to(x+w/2*s-h/2*s,y+h/2*s); cr.line_to(x-w/2*s,y+h/2*s); cr.close_path()
+    cr.set_source_rgba(*col,0.95*a); cr.fill()
+    cr.set_source_rgba(*BG,a); cr.arc(x+w/2*s-h*0.55*s,y,10*s,0,7); cr.fill()
+    g.text(txt,"Anton",size,x-h*0.2*s,y+size*0.36*s,BG,a)
+
+@vis('rprice')
+def _(g,b,lt,d,wt):
+    g.text("PRICE OF ONE?","Anton",110,g.cx,g.cy-500*g.u,WH,ap(lt,0))
+    robot(g,g.cx-200*g.u,g.cy-170*g.u,330,CY,1.0,lt)
+    k1=ap(lt,(wt('car') or 2.5)-0.2)
+    g.text("≈","Anton",120,g.cx+30*g.u,g.cy-150*g.u,WH,k1) if False else g.text("=","Anton",130,g.cx+20*g.u,g.cy-130*g.u,WH,k1)
+    # simple car
+    cx_=g.cx+260*g.u; cy_=g.cy-170*g.u; cr=g.cr
+    if k1>0:
+        g.box(cx_-150*g.u,cy_-20*g.u,300*g.u,80*g.u,24*g.u,YE,k1); g.box(cx_-90*g.u,cy_-80*g.u,170*g.u,70*g.u,26*g.u,YE,k1)
+        cr.set_source_rgba(*BG,k1); cr.arc(cx_-85*g.u,cy_+60*g.u,30*g.u,0,7); cr.fill(); cr.arc(cx_+85*g.u,cy_+60*g.u,30*g.u,0,7); cr.fill()
+        g.text("A CAR","Anton",64,cx_,cy_+160*g.u,YE,k1)
+    s2=(wt('30,000') or wt('30000') or wt('Roughly') or 5)-0.3; k2=ap(lt,s2)
+    pricetag(g,g.cx-40*g.u,g.cy+210*g.u,560,150,"~$30,000",GR,k2,100)
+    s3=(wt('heading') or 7)-0.2; k3=ap(lt,s3)
+    g.text("→ ~$20,000 LATER","Anton",80,g.cx,g.cy+400*g.u,GR,k3)
+    g.text("BUILD COST, PER MUSK","Anton",46,g.cx,g.cy+480*g.u,GY,k2)
+
+@vis('rtotal')
+def _(g,b,lt,d,wt):
+    g.text("x 20 ROBOTS","Anton",120,g.cx,g.cy-500*g.u,WH,ap(lt,0))
+    p=eo(cl((lt-0.15)/2.2))
+    for i in range(20):
+        r,c=divmod(i,5); kk=cl(p*20-i)
+        if kk>0: pricetag(g,g.cx+(c-2)*190*g.u,g.cy-330*g.u+r*80*g.u,170,60,"$20-30K",GR,kk,30)
+    lo=int(400000*p); hi=int(600000*p)
+    g.text(f"${lo:,} - ${hi:,}","Anton",104,g.cx,g.cy+100*g.u,YE,ap(lt,0.15),outline=6)
+    g.text("JUST TO START","Anton",60,g.cx,g.cy+180*g.u,GY,ap(lt,1.5))
+    s2=(wt('2027') or wt('late') or 5)-0.3; k2=ap(lt,s2,0.3)
+    stamp(g,"BUYERS: LATE 2027",g.cx,g.cy+400*g.u,780,RD,k2,-0.03,92)
+
+@vis('rrent')
+def _(g,b,lt,d,wt):
+    g.text("THE TWIST","Anton",120,g.cx,g.cy-500*g.u,RD,ap(lt,0))
+    g.text("SELL OPTIMUS?","Anton",90,g.cx,g.cy-340*g.u,WH,ap(lt,(wt('sell') or 2)-0.3))
+    st=(wt('think') or 4)-0.2; k=eb((lt-st)/0.4) if lt>st else 0
+    if k>0:
+        g.push(g.cx,g.cy-40*g.u,max(0.01,k),-0.02)
+        g.box(-440*g.u,-170*g.u,880*g.u,340*g.u,30*g.u,DK,0.96,YE,6,1)
+        g.text("“I THINK PROBABLY","Anton",86,0,-30*g.u,YE,1); g.text("RENT THEM.”","Anton",120,0,110*g.u,YE,1)
+        g.pop()
+        g.text("MUSK · BARON INVESTMENT CONF · NOV","Anton",44,g.cx,g.cy+200*g.u,GY,k)
+    sx=(wt('rent') or st+1)+0.2; kx=ap(lt,sx,0.3)
+    g.box(g.cx-380*g.u,g.cy+290*g.u,330*g.u,130*g.u,22*g.u,DK,0.95*kx,GY,3,kx); g.text("BUY","Anton",80,g.cx-215*g.u,g.cy+385*g.u,GY,kx)
+    icon(g,'x',g.cx-215*g.u,g.cy+355*g.u,110,RD,kx)
+    g.box(g.cx+50*g.u,g.cy+290*g.u,330*g.u,130*g.u,22*g.u,YE,0.95*kx); g.text("RENT","Anton",80,g.cx+215*g.u,g.cy+385*g.u,BG,kx)
+
+@vis('rsplit')
+def _(g,b,lt,d,wt):
+    g.text("YOUR PAYCHECK","Anton",110,g.cx,g.cy-500*g.u,WH,ap(lt,0))
+    x0=g.cx-420*g.u; y=g.cy-360*g.u; w=840*g.u; h=150*g.u
+    g.box(x0,y,w,h,26*g.u,GR,0.95)
+    g.text("$$$","Anton",100,g.cx,y+110*g.u,BG,1)
+    st=(wt('back') or 1.8)-0.3; p=eo(cl((lt-st)/1.4))
+    cut=w*0.55*p
+    if p>0:
+        g.box(x0+w-cut,y,cut,h,26*g.u,RD,0.95)
+        for i in range(5):
+            kk=cl(p*5-i); cy_=y+h+40*g.u+kk*260*g.u
+            if 0<kk<1: btc=None; g.cr.set_source_rgba(*YE,1); g.cr.arc(x0+w-cut/2+(i-2)*40*g.u,cy_,22*g.u,0,7); g.cr.fill()
+    k2=ap(lt,(wt('owner') or 3)-0.2)
+    g.box(g.cx+60*g.u,g.cy+10*g.u,360*g.u,170*g.u,24*g.u,DK,0.95*k2,RD,5,k2)
+    g.text("ROBOT","Anton",60,g.cx+240*g.u,g.cy+80*g.u,RD,k2); g.text("OWNER","Anton",60,g.cx+240*g.u,g.cy+150*g.u,RD,k2)
+    robot(g,g.cx-220*g.u,g.cy+80*g.u,190,CY,k2,lt,1.0)
+    s3=(wt('richer') or wt('really') or 5)-0.3; k3=ap(lt,s3,0.3)
+    stamp(g,"WHO GETS 20x?",g.cx,g.cy+400*g.u,700,YE,k3,0.03,100,BG)
+
+@vis('repic')
+def _(g,b,lt,d,wt):
+    g.text("MUSK'S ANSWER","Anton",90,g.cx,g.cy-520*g.u,GY,ap(lt,0))
+    k=eb(lt/0.45) if lt>0 else 0
+    g.push(g.cx,g.cy-300*g.u,max(0.01,k))
+    g.box(-440*g.u,-130*g.u,880*g.u,260*g.u,30*g.u,DK,0.96,GR,6,1)
+    g.text("UNIVERSAL","Anton",90,0,-20*g.u,GR,1); g.text("EPIC INCOME","Anton",110,0,100*g.u,GR,1)
+    g.pop()
+    s2=(wt('five') or 2.5)-0.3; k2=ap(lt,s2)
+    g.text("IN 5-10 YEARS","Anton",100,g.cx,g.cy-30*g.u,WH,k2)
+    s3=(wt('billions') or 4)-0.3; k3=cl((lt-s3)/1.2)
+    for i in range(30):
+        kk=cl(k3*30-i)
+        if kk>0: robot(g,g.cx+((i%10)-4.5)*90*g.u,g.cy+130*g.u+(i//10)*110*g.u,70,CY,kk,lt+i)
+    g.text("BILLIONS OF ROBOTS","Anton",80,g.cx,g.cy+520*g.u,CY,ap(lt,s3))
+
+@vis('rloop')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-200*g.u,520*g.u,RD,0.18)
+    robot_grid(g,g.cx,g.cy-250*g.u,20,85,140,5,CY,1.0,lt)
+    st=(wt('own') or 1)-0.2; k=ap(lt,st,0.3)
+    for i in range(20):
+        r,c=divmod(i,5); x=g.cx+(c-2)*140*g.u; y=g.cy-250*g.u+(r-1.5)*161*g.u
+        g.box(x-50*g.u,y-80*g.u,100*g.u,30*g.u,8*g.u,RD,0.9*k); g.text("RENTED","Anton",25,x,y-58*g.u,WH,k)
+    k2=ap(lt,(wt('catch') or 2.5)-0.2,0.3)
+    stamp(g,"THE CATCH",g.cx,g.cy+330*g.u,600,RD,k2,-0.05,110)
+
 # ---------------- captions
 def captions(g,words,lt,keys):
     if not words: return
@@ -2395,7 +2560,7 @@ def make_frame(beats,T,bg,W,H,short,t,surf=None):
             if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
         return None
     # beat push-in + flash-in
-    WIDE={'yhook','yfall','ystack','ybreak','ybills','ycash','yshares','ynever','yloop','thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    WIDE={'rhook','rbuild','rboss','rprice','rtotal','rrent','rsplit','repic','rloop','yhook','yfall','ystack','ybreak','ybills','ycash','yshares','ynever','yloop','thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
     base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
     sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
     cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
