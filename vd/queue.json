@@ -465,5 +465,27 @@
   "video_id": "IZ44FoM1YpI",
   "uploaded_on": "2026-12-08",
   "note": "publicStatsViewable came back true despite 'false' param"
+ },
+ {
+  "slug": "ep015-bollore-fine",
+  "kind": "short",
+  "status": "ready",
+  "publish_at": "2026-12-08T06:00:00Z",
+  "topic": "Vincent Bolloré slapped entering Paris court (Mon 7 Dec 2026) as Togo/Guinea ports corruption trial opens (to 17 Dec); angle = 2021 €375K guilty-plea deal (~ alleged PR value) a judge rejected; €12M company settlement; €5.7B Africa logistics sale to MSC; up to 10 years, denies wrongdoing",
+  "title": "A Billionaire Tried to Pay €375K to Skip Trial ⚖️ #shorts",
+  "local_file": "vd/up/ep015-bollore-fine.mp4",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/c994078382f9d08b112cdb334e5d766319cd90bd/vd/up/ep015-bollore-fine.mp4",
+  "score": {
+   "hook": 9,
+   "topic": 9,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 9,
+   "title": 9,
+   "cover": 8,
+   "competition": 9,
+   "loop": 8
+  }
  }
 ]
