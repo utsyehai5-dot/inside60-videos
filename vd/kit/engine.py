@@ -2468,6 +2468,133 @@ def _(g,b,lt,d,wt):
     stamp(g,"THE CATCH",g.cx,g.cy+330*g.u,600,RD,k2,-0.05,110)
 
 # ---------------- captions
+# ---------------- Ep15: Bolloré €375,000 plea deal (8 Dec 2026)
+def gavel(g,x,y,sz,col=YE,a=1.0,rot=0.0):
+    s=sz*g.u; g.push(x,y,1.0,rot)
+    g.box(-s*0.06,-s*0.05,s*0.12,s*0.6,s*0.05,mix(col,BG,0.25),a)
+    g.box(-s*0.32,-s*0.28,s*0.64,s*0.26,s*0.07,col,a)
+    g.box(-s*0.36,-s*0.3,s*0.08,s*0.3,s*0.03,mix(col,WH,0.3),a); g.box(s*0.28,-s*0.3,s*0.08,s*0.3,s*0.03,mix(col,WH,0.3),a)
+    g.pop()
+
+def ship(g,x,y,sz,col=CY,a=1.0,t=0.0):
+    cr=g.cr; s=sz*g.u; bob=math.sin(t*2)*s*0.02; cr.new_path()
+    cr.move_to(x-s*0.5,y-s*0.05+bob); cr.line_to(x+s*0.5,y-s*0.05+bob); cr.line_to(x+s*0.38,y+s*0.15+bob); cr.line_to(x-s*0.42,y+s*0.15+bob); cr.close_path()
+    cr.set_source_rgba(*col,a); cr.fill()
+    cols=[RD,YE,GR,CY,(0.45,0.3,1.0),RD,YE]
+    for i in range(7):
+        for j in range(2):
+            g.box(x-s*0.42+i*s*0.115,y-s*0.2-j*s*0.13+bob,s*0.105,s*0.12,s*0.01,cols[(i+j*3)%7],0.9*a)
+    g.box(x+s*0.3,y-s*0.42+bob,s*0.12,s*0.37,s*0.02,WH,a)
+
+@vis('vbhook')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-250*g.u,560*g.u,YE,0.18)
+    g.text("BILLIONAIRE ON TRIAL","Anton",92,g.cx,g.cy-500*g.u,WH,1.0)
+    g.text("PARIS · MON DEC 7","Anton",54,g.cx,g.cy-420*g.u,GY,1.0)
+    icon(g,'bank',g.cx,g.cy-200*g.u,300,GY,1.0)
+    gavel(g,g.cx+230*g.u,g.cy-120*g.u,180,YE,1.0,-0.5+0.25*math.sin(lt*3))
+    pl=1.0+0.06*max(0,1-(lt%1.0)/0.25)
+    g.push(g.cx,g.cy+120*g.u,pl); g.text("€375,000","Anton",200,0,70*g.u,YE,1.0,outline=8); g.pop()
+    stamp(g,"THE REAL STORY",g.cx,g.cy+400*g.u,700,RD,1.0,-0.05,96)
+
+@vis('vbwho')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0)
+    g.text("VINCENT BOLLORÉ","Anton",110,g.cx,g.cy-480*g.u,WH,k0)
+    st=min(0.5,(wt('8') or wt('eight') or 1.5)-0.3); k1=ap(lt,st)
+    for i in range(5): money_stack(g,g.cx+(i-2)*170*g.u,g.cy-180*g.u,5+(i*7)%4,GR,k1,140)
+    g.text(f"~${8*eo(cl((lt-st)/0.9)):.0f} BILLION","Anton",120,g.cx,g.cy-30*g.u,GR,k1)
+    for i,(lab,col,cue) in enumerate((("FAMILY GROUP CONTROLS",GY,'family'),("CANAL+",CY,'Canal'))):
+        s=(wt(cue) or 3+i)-0.3; k=ap(lt,s)
+        y=g.cy+90*g.u+i*170*g.u
+        g.box(g.cx-420*g.u,y,840*g.u,140*g.u,24*g.u,DK,0.95*k,col,5,k)
+        g.text(lab,"Anton",76,g.cx,y+100*g.u,col,k)
+
+@vis('vbpr')
+def _(g,b,lt,d,wt):
+    g.text("PROSECUTORS SAY","Anton",96,g.cx,g.cy-490*g.u,GY,ap(lt,0))
+    k=ap(lt,0.2)
+    g.box(g.cx-380*g.u,g.cy-400*g.u,760*g.u,420*g.u,30*g.u,DK,0.95*k,CY,5,k)
+    g.text("VOTE","Anton",150,g.cx,g.cy-210*g.u,CY,k)
+    g.text("TOGO · 2010","Anton",70,g.cx,g.cy-100*g.u,WH,k)
+    icon(g,'chat',g.cx+300*g.u,g.cy-380*g.u,140,YE,k)
+    st=(wt('370,000') or wt('370000') or wt('roughly') or 3)-0.3; k2=ap(lt,st)
+    g.text(f"€{int(370000*eo(cl((lt-st)/0.9))):,}","Anton",170,g.cx,g.cy+180*g.u,YE,k2,outline=6)
+    s3=(wt('campaign') or st+1)-0.2
+    stamp(g,"OF CAMPAIGN PR",g.cx,g.cy+380*g.u,700,YE,ap(lt,s3,0.3),-0.04,90,BG)
+
+@vis('vbport')
+def _(g,b,lt,d,wt):
+    cr=g.cr; g.text("SAME YEAR","Anton",110,g.cx,g.cy-480*g.u,WH,ap(lt,0))
+    k=ap(lt,0.2); x=lerp(g.cx+600*g.u,g.cx+40*g.u,eo(cl(lt/2.2)))
+    ship(g,x,g.cy+40*g.u,460,CY,k,lt)
+    water(g,g.H-(g.cy+95*g.u),lt,0.55)
+    s=(wt('35') or wt('35-year') or 1.5)-0.3; k2=ap(lt,s,0.3)
+    stamp(g,"35-YEAR PORT DEAL",g.cx,g.cy-250*g.u,800,GR,k2,-0.04,92,BG)
+    g.text("PORT OF LOMÉ","Anton",86,g.cx,g.cy+300*g.u,WH,ap(lt,(wt('Lomé') or wt('port') or 3)-0.3),outline=6)
+
+@vis('vbplea')
+def _(g,b,lt,d,wt):
+    g.text("2021: THE OFFER","Anton",110,g.cx,g.cy-490*g.u,WH,ap(lt,0))
+    k=ap(lt,0.2)
+    doc(g,g.cx-200*g.u,g.cy-210*g.u,330,CY,k,"GUILTY",-0.06,5)
+    s=(wt('375,000') or wt('375000') or wt('agreed') or 1.8)-0.3; k1=ap(lt,s)
+    pricetag(g,g.cx+190*g.u,g.cy-200*g.u,380,170,"€375K",YE,k1,100)
+    s2=(wt('About') or wt('bill') or 4)-0.3; k2=ap(lt,s2)
+    g.text("≈ THE PR BILL","Anton",110,g.cx,g.cy+90*g.u,YE,k2)
+    s3=(wt('record') or wt('criminal') or 6)-0.4
+    stamp(g,"NO CRIMINAL RECORD",g.cx,g.cy+330*g.u,820,GR,ap(lt,s3,0.3),0.03,86,BG)
+
+@vis('vbno')
+def _(g,b,lt,d,wt):
+    k=eb(lt/0.4) if lt>0 else 0
+    gavel(g,g.cx,g.cy-300*g.u,320,YE,ap(lt,0),lerp(-1.0,-0.2,eo(cl(lt/0.35))))
+    g.push(g.cx,g.cy-20*g.u,max(0.01,k)); g.text("DEAL REJECTED","Anton",130,0,45*g.u,RD,1.0,outline=8); g.pop()
+    s=(wt('undermined') or wt('sovereignty') or 3)-0.3; k2=ap(lt,s)
+    g.box(g.cx-420*g.u,g.cy+120*g.u,840*g.u,170*g.u,26*g.u,DK,0.95*k2,RD,5,k2)
+    g.text("HURT TOGO'S SOVEREIGNTY","Anton",72,g.cx,g.cy+228*g.u,WH,k2)
+    s3=(wt('penalty') or 1.5)-0.2
+    stamp(g,"PENALTY DIDN'T FIT",g.cx,g.cy+420*g.u,780,YE,ap(lt,s3,0.3),-0.03,86,BG)
+
+@vis('vbsold')
+def _(g,b,lt,d,wt):
+    cr=g.cr; base=g.cy+260*g.u; k0=ap(lt,0)
+    g.text("THE MONEY","Anton",120,g.cx,g.cy-490*g.u,WH,k0)
+    cr.set_source_rgba(*GY,0.7); cr.set_line_width(4*g.u); cr.move_to(g.cx-420*g.u,base); cr.line_to(g.cx+420*g.u,base); cr.stroke()
+    s1=(wt('12') or wt('twelve') or 0.6)-0.3; k1=ap(lt,s1)
+    x1=g.cx-220*g.u; h1=max(4,8*k1)*g.u
+    g.box(x1-110*g.u,base-h1,220*g.u,h1,4*g.u,RD,0.95*k1)
+    g.text("€12M","Anton",90,x1,base-h1-30*g.u,RD,k1); g.text("SETTLEMENT","Anton",52,x1,base+70*g.u,RD,k1)
+    s2=(wt('5.7') or wt('sold') or 4)-0.3; k2=ap(lt,s2); p=eo(cl((lt-s2)/1.0))
+    x2=g.cx+220*g.u; h2=max(1,620*p)*g.u
+    g.box(x2-110*g.u,base-h2,220*g.u,h2,20*g.u,GR,0.95*k2)
+    g.text(f"€{5.7*p:.1f}B","Anton",90,x2,base-h2-30*g.u,GR,k2); g.text("AFRICA SALE","Anton",52,x2,base+70*g.u,GR,k2)
+    g.text("2022 · TO MSC","Anton",50,x2,base+130*g.u,GY,k2)
+
+@vis('vbtrial')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0)
+    icon(g,'bank',g.cx,g.cy-330*g.u,280,GY,k0)
+    g.text("ON TRIAL NOW","Anton",110,g.cx,g.cy-110*g.u,WH,k0)
+    s=(wt('10') or wt('ten') or 1.5)-0.3; k1=ap(lt,s,0.3)
+    stamp(g,"UP TO 10 YEARS",g.cx,g.cy+60*g.u,720,RD,k1,-0.04,100)
+    s2=(wt('denies') or 3.5)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-420*g.u,g.cy+190*g.u,840*g.u,120*g.u,24*g.u,DK,0.95*k2,CY,4,k2)
+    g.text("HE DENIES WRONGDOING","Anton",70,g.cx,g.cy+275*g.u,CY,k2)
+    k3=ap(lt,s2+1.2)
+    g.text("TRIAL RUNS TO DEC 17","Anton",76,g.cx,g.cy+420*g.u,YE,k3)
+
+@vis('vbloop')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0)
+    pl=1.0+0.05*max(0,1-(lt%1.0)/0.25)
+    g.push(g.cx,g.cy-330*g.u,pl); g.text("€375,000","Anton",180,0,60*g.u,YE,k0,outline=8); g.pop()
+    s1=(wt('fine') or 0.6)-0.3; k1=ap(lt,s1,0.3)
+    s2=(wt('bargain') or 1.4)-0.3; k2=ap(lt,s2,0.3)
+    g.box(g.cx-430*g.u,g.cy-120*g.u,380*g.u,200*g.u,28*g.u,DK,0.95*k1,RD,6,k1); g.text("FINE?","Anton",100,g.cx-240*g.u,g.cy+17*g.u,RD,k1)
+    g.box(g.cx-20*g.u,g.cy-120*g.u,450*g.u,200*g.u,28*g.u,DK,0.95*k2,GR,6,k2); g.text("BARGAIN?","Anton",88,g.cx+205*g.u,g.cy+13*g.u,GR,k2)
+    g.text("COMMENT ONE WORD","Anton",64,g.cx,g.cy+230*g.u,GY,ap(lt,s2+0.4))
+
 def captions(g,words,lt,keys):
     if not words: return
     n=3 if g.short else 6
