@@ -440,5 +440,30 @@
   "video_id": "NHj6SxErNbw",
   "uploaded_on": "2026-12-07",
   "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/4fc7be762aac7a8bf43af7fcdff10cf75ea6c7e7/vd/up/ep013-saylor-red.mp4"
+ },
+ {
+  "slug": "ep014-musk-robots",
+  "kind": "short",
+  "status": "done",
+  "publish_at": "2026-12-08T02:00:00Z",
+  "topic": "Musk on Tim Pool (released Sun 6 Dec 2026): '20 Optimus robots ... your income is 20 times higher'; catch = Tesla will 'probably rent them' (Baron conf. Nov 2026), ~$30K->$20K build cost, outside buyers late 2027",
+  "title": "Musk: 20 Robots = 20x Your Income. The Catch 🤖 #shorts",
+  "local_file": "vd/up/ep014-musk-robots-short.mp4",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/93a73fef9e2ab4c90d7f396d1635effed7872d4a/vd/up/ep014-musk-robots-short.mp4",
+  "score": {
+   "hook": 8,
+   "topic": 9,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 9,
+   "title": 8,
+   "cover": 8,
+   "competition": 8,
+   "loop": 8
+  },
+  "video_id": "IZ44FoM1YpI",
+  "uploaded_on": "2026-12-08",
+  "note": "publicStatsViewable came back true despite 'false' param"
  }
 ]

@@ -126,3 +126,10 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Views 7 Dec 12:30 UTC: Ep13 Saylor 994 (6.5 h live, best ever — billionaire money angle again), Ep6 250, Ep12 134, Ep2 96, Ep11 85, Ep3 58, Ep7 47, Ep10 44, Ep1 40, Ep8 35, Ep4 26, Ep5 23, Ep9 5. Daily cap hit (2 uploads 7 Dec), nothing made.
 - Views 7 Dec 16:30 UTC: Ep13 Saylor 1000 (10.5 h, slowing), Ep6 250, Ep12 135, Ep11 97, Ep2 96, Ep10 59, Ep3 58, Ep7 47, Ep1 40, Ep8 35, Ep4 26, Ep5 23, Ep9 5. Daily cap hit (2 uploads 7 Dec), nothing made.
 - Views 7 Dec 20:30 UTC: Ep13 Saylor 1100 (14.5 h, still the best), Ep6 250, Ep12 140, Ep11 100, Ep2 96, Ep10 63, Ep3 58, Ep7 47, Ep1 40, Ep8 35, Ep4 26, Ep5 23, Ep9 5. Subs 4. Daily cap hit (2 uploads 7 Dec), nothing made.
+
+## Production notes (Ep 14, 8 Dec 2026, researcher run 00:30 UTC) + Day-7 check
+- Day-7 check: no Short has 5K (best Ep13 Saylor 1,100). Switched lead niche from pure "money stories" (crashes/companies) to "billionaire + tech future promise, done as money math" (Musk/AI/robots: bigger US audience, 1M+ interview waves). Money math stays the angle.
+- Wave: Musk on Tim Pool ("The Singularity is Here", released Sun 6 Dec): 1.3M + Tablet Mag 1.9M (Musk on God/AI), Timcast 157K, raw clip Short "20 Optimus robots to build houses" 152K; no explainer Short -> gap.
+- Angle: his "20 robots = 20x income" claim vs his own Nov quote "I think probably rent them" + ~$30K->$20K build cost (x20 = $400-600K) + buyers late 2027. Kept fair: framed as a question, all quotes attributed.
+- Engine: added generic robot() (no brand), robot_grid, pricetag, Ep14 visuals r*. Hook stamp shown from frame 0 (cover).
+- Views 8 Dec 00:30 UTC: Ep13 Saylor 1100, Ep6 250, Ep12 140, Ep11 100, Ep2 96, Ep10 63, Ep3 58, Ep7 47, Ep1 40, Ep8 35, Ep4 27, Ep5 23, Ep9 5. Subs 4.
