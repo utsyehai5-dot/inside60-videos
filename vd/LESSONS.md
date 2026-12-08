@@ -133,3 +133,12 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Angle: his "20 robots = 20x income" claim vs his own Nov quote "I think probably rent them" + ~$30K->$20K build cost (x20 = $400-600K) + buyers late 2027. Kept fair: framed as a question, all quotes attributed.
 - Engine: added generic robot() (no brand), robot_grid, pricetag, Ep14 visuals r*. Hook stamp shown from frame 0 (cover).
 - Views 8 Dec 00:30 UTC: Ep13 Saylor 1100, Ep6 250, Ep12 140, Ep11 100, Ep2 96, Ep10 63, Ep3 58, Ep7 47, Ep1 40, Ep8 35, Ep4 27, Ep5 23, Ep9 5. Subs 4.
+
+## Production notes (Ep 15, 8 Dec 2026, researcher run 04:30 UTC)
+- Wave: Vincent Bolloré slapped entering Paris court (Mon 7 Dec) as Togo/Guinea ports corruption trial opens (to 17 Dec). 100K+: FRANCE 24 424K, Brut 340K, Channel 4 167K, CNN 133K — all raw slap clips, nobody explains the money -> gap.
+- Angle: the slap isn't the story, €375,000 is: 2021 guilty-plea deal ≈ alleged PR value, judge rejected it; €12M company settlement vs €5.7B Africa sale; up to 10 years; he denies. All claims attributed ("prosecutors say").
+- edge-tts merges "370,000 euros" / "5.7 billion euros" into ONE word token -> wt('370,000') returns None. Cue on the word before the number.
+- TTS "Canal Plus" alone was heard as "can help us" -> give context ("the TV giant Canal Plus").
+- Uploads 8 Dec: Ep14 (02:00) + Ep15 (06:00) = daily cap. Month total 15 uploads (30 Zapier tasks).
+- Views 8 Dec 04:30 UTC: Ep13 Saylor 1200, Ep6 250, Ep12 140, Ep11 100, Ep2 97, Ep10 65, Ep3 59, Ep14 Musk 48 (2.5 h), Ep7 47, Ep1 40, Ep8 35, Ep4 27, Ep5 23, Ep9 5. Nothing near 10K.
+- Ep15 Zapier response again showed publicStatsViewable true despite "false".
