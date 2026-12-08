@@ -148,3 +148,7 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 
 ## Views check (8 Dec 12:30 UTC, researcher run; daily cap already hit, nothing made)
 - Ep13 Saylor 1200, Ep6 250, Ep12 140, Ep11 100, Ep2 99, Ep14 Musk 89 (10.5 h), Ep10 65, Ep3 61, Ep7 47, Ep1 40, Ep8 35, Ep4 27, Ep5 23, Ep15 Bolloré 16 (6.5 h), Ep9 5. Nothing near 10K.
+
+## Views check (8 Dec 16:30 UTC, researcher run; daily cap already hit, nothing made)
+- Ep13 Saylor 1200, Ep6 250, Ep12 140, Ep11 100, Ep2 99, Ep14 Musk 93 (14.5 h), Ep10 65, Ep3 61, Ep7 47, Ep1 40, Ep8 35, Ep4 27, Ep15 Bolloré 25 (10.5 h), Ep5 23, Ep9 5. Nothing near 10K.
+- yt-dlp flat listing sometimes returns view_count None (first call) — just retry; per-video `yt-dlp -j` hits the bot check from cloud.
