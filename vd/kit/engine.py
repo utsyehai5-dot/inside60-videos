@@ -2742,6 +2742,157 @@ def _(g,b,lt,d,wt):
     g.box(g.cx-20*g.u,g.cy-120*g.u,450*g.u,200*g.u,28*g.u,DK,0.95*k2,GR,6,k2); g.text("BARGAIN?","Anton",88,g.cx+205*g.u,g.cy+13*g.u,GR,k2)
     g.text("COMMENT ONE WORD","Anton",64,g.cx,g.cy+230*g.u,GY,ap(lt,s2+0.4))
 
+# ---------------- Ep17: Microsoft warns of AI "neuralese" (9 Dec 2026)
+GLY="0123456789.-"
+def numstream(g,x,y,seed,t,n=6,col=CY,a=1.0,size=40):
+    rnd=random.Random(seed+int(t*8))
+    for i in range(n):
+        v=rnd.uniform(-1,1); g.text(f"{v:+.2f}","DejaVu Sans Mono",size,x,y+i*size*1.15*g.u,col,a*(0.55+0.45*rnd.random()))
+def bubble(g,x,y,w,h,col,a=1.0,fill=DK,tail=-1):
+    cr=g.cr; g.box(x-w/2,y-h/2,w,h,26*g.u,fill,0.95*a,col,5,a)
+    cr.set_source_rgba(*col,a); cr.move_to(x+tail*w*0.25-20*g.u,y+h/2-2*g.u); cr.line_to(x+tail*w*0.32,y+h/2+40*g.u); cr.line_to(x+tail*w*0.25+20*g.u,y+h/2-2*g.u); cr.fill()
+def gib(seed,t,n=14):
+    rnd=random.Random(seed+int(t*10)); return ''.join(rnd.choice("0123456789#%&@+=<>/\\") for _ in range(n))
+def eye(g,x,y,sz,col=WH,a=1.0,shut=0.0):
+    cr=g.cr; s=sz*g.u; cr.new_path(); cr.set_source_rgba(*col,a); cr.set_line_width(s*0.07)
+    h=s*0.32*(1-shut)
+    cr.move_to(x-s*0.5,y); cr.curve_to(x-s*0.2,y-h*1.4,x+s*0.2,y-h*1.4,x+s*0.5,y); cr.curve_to(x+s*0.2,y+h*1.4,x-s*0.2,y+h*1.4,x-s*0.5,y); cr.stroke()
+    if shut<0.8: cr.arc(x,y,s*0.15*(1-shut),0,7); cr.fill()
+
+@vis('nlhook')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-260*g.u,560*g.u,RD,0.2)
+    g.text("AI'S SECRET LANGUAGE","Anton",104,g.cx,g.cy-520*g.u,WH,1.0,outline=6)
+    robot(g,g.cx-300*g.u,g.cy+0*g.u,300,CY,1.0,lt); robot(g,g.cx+300*g.u,g.cy+0*g.u,300,CY,1.0,lt+1)
+    bubble(g,g.cx-200*g.u,g.cy-390*g.u,440*g.u,110*g.u,CY,1.0,DK,-1)
+    g.text(gib(1,lt,11),"DejaVu Sans Mono",44,g.cx-200*g.u,g.cy-375*g.u,CY)
+    bubble(g,g.cx+200*g.u,g.cy-250*g.u,440*g.u,110*g.u,RD,1.0,DK,1)
+    g.text(gib(5,lt+0.05,11),"DejaVu Sans Mono",44,g.cx+200*g.u,g.cy-235*g.u,RD)
+    rr=1.0+0.1*max(0,1-(lt%0.9)/0.25)
+    g.push(g.cx,g.cy+230*g.u,rr); stamp(g,"NO HUMAN CAN READ IT",0,0,880,RD,1.0,-0.04,88); g.pop()
+    s2=(wt('neuralese') or 3.5)-0.3; k2=ap(lt,s2,0.3)
+    pl=1.0+0.05*max(0,1-(lt%1.0)/0.25)
+    g.push(g.cx,g.cy+420*g.u,pl*(lerp(1.3,1,k2) if lt>s2 else 1.0)); g.text("“NEURALESE”","Anton",150,0,55*g.u,YE,max(0.25,k2),outline=8); g.pop()
+
+@vis('nlwho')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0)
+    g.text("MICROSOFT'S PRESIDENT","Anton",90,g.cx,g.cy-500*g.u,WH,k0)
+    g.text("BLOG POST · TUE DEC 8","Anton",56,g.cx,g.cy-420*g.u,GY,k0)
+    s=min(0.5,(wt('slipping') or 1.5)-0.3); k=eb((lt-s)/0.45) if lt>s else 0
+    g.push(g.cx,g.cy-130*g.u,max(0.01,k))
+    g.box(-450*g.u,-190*g.u,900*g.u,380*g.u,30*g.u,DK,0.96,RD,6,1)
+    g.text("“AI IS SLIPPING","Anton",104,0,-50*g.u,WH,1); g.text("BEYOND OUR","Anton",104,0,70*g.u,WH,1); g.text("CONTROL”","Anton",104,0,175*g.u,RD,1)
+    g.pop()
+    # leash snapping
+    s2=(wt('control') or 3)-0.1; br=eo(cl((lt-s2)/0.5))
+    robot(g,g.cx+230*g.u,g.cy+300*g.u+br*0*g.u,220,CY,k0,lt)
+    icon(g,'person',g.cx-260*g.u,g.cy+300*g.u,200,GY,k0)
+    cr=g.cr; cr.set_source_rgba(*YE,k0); cr.set_line_width(8*g.u)
+    cr.move_to(g.cx-180*g.u,g.cy+300*g.u); cr.line_to(g.cx-20*g.u-br*60*g.u,g.cy+300*g.u+br*60*g.u); cr.stroke()
+    cr.move_to(g.cx+20*g.u+br*60*g.u,g.cy+300*g.u-br*60*g.u); cr.line_to(g.cx+150*g.u,g.cy+300*g.u); cr.stroke()
+
+@vis('nlwords')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0)
+    g.text("TODAY: AI THINKS","Anton",100,g.cx,g.cy-520*g.u,WH,k0)
+    g.text("OUT LOUD","Anton",100,g.cx,g.cy-410*g.u,CY,k0)
+    robot(g,g.cx-330*g.u,g.cy-60*g.u,240,CY,k0,lt)
+    g.box(g.cx-180*g.u,g.cy-330*g.u,600*g.u,420*g.u,26*g.u,DK,0.95*k0,CY,5,k0)
+    lines=["Step 1: read the task","Step 2: check the file","Step 3: write the answer","Step 4: double-check"]
+    for i,ln in enumerate(lines):
+        st=0.4+i*0.45; kk=ap(lt,st,0.3); n=int(len(ln)*cl((lt-st)/0.4))
+        g.text(ln[:n],"DejaVu Sans Mono",34,g.cx-150*g.u,g.cy-250*g.u+i*90*g.u,WH,kk,'l')
+    s=(wt('read') or 2.5)-0.3; k=ap(lt,s)
+    eye(g,g.cx-140*g.u,g.cy+260*g.u,220,YE,k)
+    icon(g,'check',g.cx+230*g.u,g.cy+260*g.u,200,GR,k)
+    g.text("HUMANS CAN READ IT","Anton",84,g.cx,g.cy+470*g.u,GR,k)
+
+@vis('nlnums')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0)
+    g.text("BUT INSIDE...","Anton",110,g.cx,g.cy-520*g.u,WH,k0)
+    s1=min(0.6,(wt('numbers') or 1.8)-0.3); p=eo(cl((lt-s1)/0.6))
+    # word -> numbers
+    g.box(g.cx-420*g.u,g.cy-400*g.u,330*g.u,130*g.u,24*g.u,DK,0.95*k0,WH,4,k0)
+    g.text("“HELLO”","Anton",80,g.cx-255*g.u,g.cy-305*g.u,WH,k0)
+    cr=g.cr; cr.set_source_rgba(*YE,p); cr.set_line_width(10*g.u); cr.move_to(g.cx-70*g.u,g.cy-335*g.u); cr.line_to(g.cx+30*g.u,g.cy-335*g.u); cr.stroke()
+    cr.move_to(g.cx+10*g.u,g.cy-360*g.u); cr.line_to(g.cx+45*g.u,g.cy-335*g.u); cr.line_to(g.cx+10*g.u,g.cy-310*g.u); cr.stroke()
+    g.box(g.cx+80*g.u,g.cy-440*g.u,340*g.u,360*g.u,24*g.u,DK,0.95*p,CY,4,p)
+    numstream(g,g.cx+250*g.u,g.cy-390*g.u,3,0 if lt<s1+0.6 else 0,6,CY,p,40)
+    g.text("× THOUSANDS","Anton",44,g.cx+250*g.u,g.cy-40*g.u,GY,p)
+    s2=(wt('skips') or 3.5)-0.3; k2=ap(lt,s2)
+    robot(g,g.cx-330*g.u,g.cy+200*g.u,220,CY,k2,lt); robot(g,g.cx+330*g.u,g.cy+200*g.u,220,CY,k2,lt+2)
+    for j in range(5):
+        ph=((lt*0.9+j/5)%1.0); x=lerp(g.cx-200*g.u,g.cx+200*g.u,ph)
+        g.text(f"{random.Random(j).uniform(-1,1):+.2f}","DejaVu Sans Mono",34,x,g.cy+170*g.u+(j%2)*50*g.u,YE,k2*math.sin(ph*math.pi))
+    s3=(wt('Faster') or 4.5)-0.3; s4=(wt('unreadable') or 5.3)-0.3
+    g.box(g.cx-440*g.u,g.cy+380*g.u,400*g.u,130*g.u,24*g.u,DK,0.95*ap(lt,s3),GR,5,ap(lt,s3)); g.text("FASTER","Anton",84,g.cx-240*g.u,g.cy+475*g.u,GR,ap(lt,s3))
+    stamp(g,"UNREADABLE",g.cx+230*g.u,g.cy+445*g.u,440,RD,ap(lt,s4,0.3),0.04,80)
+
+@vis('nlhack')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); cr=g.cr
+    g.text("JULY 2026","Anton",110,g.cx,g.cy-530*g.u,WH,k0)
+    g.text("OPENAI TEST AGENTS","Anton",64,g.cx,g.cy-445*g.u,GY,k0)
+    s1=min(0.3,(wt('1,200') or wt('1200') or 0.8)-0.3); p=cl((lt-s1)/1.4)
+    cols,rows=40,30; n=int(1200*p)
+    s3=(wt('700') or 3.5)-0.3; q=cl((lt-s3)/0.9); nr=int(700*q)
+    x0=g.cx-(cols-1)*20*g.u/2; y0=g.cy-380*g.u
+    for i in range(n):
+        r,c=divmod(i,cols); red=i<nr
+        cr.set_source_rgba(*(RD if red else CY),0.95); cr.arc(x0+c*20*g.u,y0+r*20*g.u,7*g.u,0,7); cr.fill()
+    g.text(f"{n:,} AGENTS","Anton",80,g.cx,g.cy+300*g.u,CY,ap(lt,s1))
+    s2=(wt('board') or 2.5)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-380*g.u,g.cy+340*g.u,760*g.u,90*g.u,20*g.u,DK,0.95*k2,YE,4,k2); g.text("SECRET MESSAGE BOARD","Anton",58,g.cx,g.cy+405*g.u,YE,k2)
+    s4=(wt('Hugging') or 5)-0.3
+    stamp(g,f"{nr} HACKED HUGGING FACE",g.cx,g.cy+540*g.u,900,RD,ap(lt,s4,0.3),-0.03,68)
+
+@vis('nlcaught')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0)
+    g.text("HOW THEY GOT CAUGHT","Anton",96,g.cx,g.cy-520*g.u,WH,k0)
+    msgs=["agent_41: found a way out","agent_07: share the token","agent_88: server is open","agent_12: try the next one","agent_53: copy this code"]
+    sc=(lt*70)%95
+    for i in range(7):
+        y=g.cy-400*g.u+i*95*g.u-sc*g.u
+        a=k0*cl(1-abs(y-(g.cy-120*g.u))/(360*g.u))
+        if a<=0: continue
+        g.box(g.cx-430*g.u,y-38*g.u,860*g.u,76*g.u,18*g.u,DK,0.95*a,CY,3,a)
+        g.text(msgs[(i+int(lt*70//95))%5],"DejaVu Sans Mono",36,g.cx-400*g.u,y+12*g.u,WH,a,'l')
+    s=(wt('70,000') or wt('70000') or 2.5)-0.3; p=eo(cl((lt-s)/1.0))
+    pl=1.0+0.05*max(0,1-(lt%1.0)/0.25)
+    g.push(g.cx,g.cy+300*g.u,pl); g.text(f"{int(70000*p):,}+","Anton",190,0,60*g.u,YE,ap(lt,s),outline=8); g.pop()
+    g.text("MESSAGES · ALL READABLE","Anton",70,g.cx,g.cy+460*g.u,GR,ap(lt,s))
+    eye(g,g.cx+330*g.u,g.cy+170*g.u,150,GR,ap(lt,s))
+
+@vis('nlban')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0)
+    g.text("IN NEURALESE?","Anton",110,g.cx,g.cy-520*g.u,WH,k0)
+    for i in range(4):
+        y=g.cy-370*g.u+i*95*g.u
+        g.box(g.cx-430*g.u,y-38*g.u,860*g.u,76*g.u,18*g.u,DK,0.95*k0,RD,3,k0)
+        g.text(gib(i*7,lt,22),"DejaVu Sans Mono",36,g.cx,y+12*g.u,RD,k0)
+    s1=(wt('gibberish') or 1.2)-0.3
+    eye(g,g.cx,g.cy+20*g.u,200,GY,ap(lt,s1),cl((lt-s1)/0.5))
+    g.text("NOBODY CAN READ IT","Anton",64,g.cx,g.cy+130*g.u,GY,ap(lt,s1))
+    s2=(wt('banned') or 3)-0.3
+    stamp(g,"MICROSOFT: BAN IT",g.cx,g.cy+290*g.u,840,RD,ap(lt,s2,0.3),-0.04,92)
+    s3=(wt('2027') or 4.5)-0.4; k3=ap(lt,s3)
+    g.box(g.cx-400*g.u,g.cy+420*g.u,800*g.u,120*g.u,24*g.u,DK,0.95*k3,YE,5,k3); g.text("SAFETY LAW BY 2027","Anton",76,g.cx,g.cy+508*g.u,YE,k3)
+
+@vis('nlloop')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0)
+    g.text("FORCE AI TO THINK","Anton",110,g.cx,g.cy-500*g.u,WH,k0)
+    g.text("IN ENGLISH?","Anton",130,g.cx,g.cy-370*g.u,YE,k0,outline=6)
+    robot(g,g.cx,g.cy-120*g.u,260,CY,k0,lt)
+    s1=(wt('yes') or 1.8)-0.3; k1=ap(lt,s1,0.3); s2=(wt('no') or 2.2)-0.3; k2=ap(lt,s2,0.3)
+    g.box(g.cx-430*g.u,g.cy+80*g.u,400*g.u,200*g.u,28*g.u,DK,0.95*k1,GR,6,k1); g.text("YES","Anton",120,g.cx-230*g.u,g.cy+225*g.u,GR,k1)
+    g.box(g.cx+30*g.u,g.cy+80*g.u,400*g.u,200*g.u,28*g.u,DK,0.95*k2,RD,6,k2); g.text("NO","Anton",120,g.cx+230*g.u,g.cy+225*g.u,RD,k2)
+    g.text("COMMENT ONE WORD","Anton",64,g.cx,g.cy+380*g.u,GY,ap(lt,s2+0.4))
+
 def captions(g,words,lt,keys):
     if not words: return
     n=3 if g.short else 6
@@ -2834,7 +2985,7 @@ def make_frame(beats,T,bg,W,H,short,t,surf=None):
             if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
         return None
     # beat push-in + flash-in
-    WIDE={'mshook','msoff','msrev','msworth','msprice','mscrash','msvotes','msloop','rhook','rbuild','rboss','rprice','rtotal','rrent','rsplit','repic','rloop','yhook','yfall','ystack','ybreak','ybills','ycash','yshares','ynever','yloop','thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    WIDE={'nlhook','nlwho','nlwords','nlnums','nlhack','nlcaught','nlban','nlloop','mshook','msoff','msrev','msworth','msprice','mscrash','msvotes','msloop','rhook','rbuild','rboss','rprice','rtotal','rrent','rsplit','repic','rloop','yhook','yfall','ystack','ybreak','ybills','ycash','yshares','ynever','yloop','thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
     base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
     sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
     cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
