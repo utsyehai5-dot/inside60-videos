@@ -164,3 +164,8 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Engine: added car(), rocket(), suit() (generic silhouette), scale_() for Ep16 ms* visuals.
 - Uploaded 00:40 UTC, publish 02:00 UTC. Month total 16 uploads (32 Zapier tasks).
 - Views 9 Dec 00:40 UTC: Ep13 Saylor 1200, Ep6 250, Ep12 140, Ep11 100, Ep2 100, Ep14 Musk 94, Ep10 65, Ep3 61, Ep7 47, Ep1 40, Ep8 35, Ep4 27, Ep15 Bolloré 25, Ep5 23, Ep9 5. Nothing near 10K.
+
+## Views check (9 Dec 04:30 UTC, researcher run; no clean wave, nothing made)
+- Ep13 Saylor 1200, Ep6 250, Ep12 140, Ep11 101, Ep2 100, Ep14 Musk 94, Ep10 65, Ep3 61, Ep7 47, Ep1 40, Ep8 35, Ep4 27, Ep15 Bolloré 25, Ep16 Musk vs Musk 16 (2.5 h), Ep5 23, Ep9 5. Subs 4. Nothing near 10K.
+- Skipped: Iran nationwide fuel shutdown (Fox 544K, Jagran 129K) = active US-Iran war story, contested facts, off-niche/ad-unfriendly. Nvidia (CNN hair-dryer smuggling 445K = March 2026 Supermicro case resurfaced; general-counsel transcript 314K) = same China-chips story as Ep5 + partisan. Nano Banana 3 (DeepMind 135K, Lipsky 98K) = product launch, no money angle. Dem AGs vs AI lawsuits = only one 100K+ video.
+- Watch next run: Nvidia 10-Q deadline is today (Wed 9 Dec) — if it files/misses and a 100K+ wave forms, a sequel to Ep11 counts as a NEW event.
