@@ -494,7 +494,7 @@
  {
   "slug": "ep016-musk-vs-musk",
   "kind": "short",
-  "status": "ready",
+  "status": "done",
   "publish_at": "2026-12-09T02:00:00Z",
   "topic": "Tesla & SpaceX end merger talks (SEC filings Mon 7 Dec 2026, valuation): Tesla -10.4% to ~$368, ~$170B lost; Q3 sales Tesla ~$28B vs SpaceX $14.6B yet SpaceX worth more; Ives: Tesla needed >$475/share (Fri close ~$411); Musk 19.8% of Tesla (~$30B paper loss), ~82% SpaceX voting power",
   "title": "Musk vs Musk: The Deal That Cost Tesla $170B \ud83d\udcc9 #shorts",
@@ -523,6 +523,10 @@
    "cover": 8,
    "competition": 8,
    "loop": 8
-  }
+  },
+  "video_id": "QHhMGSgBGgM",
+  "uploaded_on": "2026-12-09",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/349776e973d786add6fb89add81e41cb3d925576/vd/up/ep016-musk-vs-musk.mp4",
+  "note": "publicStatsViewable came back true despite 'false' param"
  }
 ]

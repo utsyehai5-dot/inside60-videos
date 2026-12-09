@@ -155,3 +155,12 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 
 ## Views check (8 Dec 20:30 UTC, researcher run; daily cap already hit, nothing made)
 - Ep13 Saylor 1200, Ep6 250, Ep12 140, Ep11 100, Ep2 99, Ep14 Musk 93 (18.5 h, stalled), Ep10 65, Ep3 61, Ep7 47, Ep1 40, Ep8 35, Ep4 27, Ep15 Bolloré 25 (14.5 h, stalled), Ep5 23, Ep9 5. Nothing near 10K.
+
+## Production notes (Ep 16, 9 Dec 2026, researcher run 00:30 UTC)
+- Wave: Tesla & SpaceX end merger talks (SEC filings Mon 7 Dec, valuation). 100K+: Brighter with Herbert 201K/126K/111K, DW 116K, Meet Kevin 111K, Korean Short 115K, CNBC 100K. All long-form or non-English -> English money-math Short gap.
+- Angle: "Musk vs Musk" — SpaceX sells ~half of Tesla (Q3 $14.6B vs ~$28B) yet worth more; Ives >$475 vs ~$411; Tesla -10.4% (~$170B); Musk 19.8% Tesla (~$30B paper) vs ~82% SpaceX votes. Fair: "independent committees", "he wasn't at the table".
+- wt("SpaceX's") matched the FIRST "SpaceX's" in the beat -> early reveal. Same lesson as wt('more'): use a unique cue word.
+- First cut was 59.8 s -> trimmed words to 54.9 s. Aim ~110 words for 8 beats.
+- Engine: added car(), rocket(), suit() (generic silhouette), scale_() for Ep16 ms* visuals.
+- Uploaded 00:40 UTC, publish 02:00 UTC. Month total 16 uploads (32 Zapier tasks).
+- Views 9 Dec 00:40 UTC: Ep13 Saylor 1200, Ep6 250, Ep12 140, Ep11 100, Ep2 100, Ep14 Musk 94, Ep10 65, Ep3 61, Ep7 47, Ep1 40, Ep8 35, Ep4 27, Ep15 Bolloré 25, Ep5 23, Ep9 5. Nothing near 10K.
