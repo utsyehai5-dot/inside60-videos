@@ -185,3 +185,7 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Engine: added numstream(), bubble(), gib(), eye() and nl* visuals. Scale-in from 1.4 on a visible element overflowed the frame before its cue — only scale after the cue.
 - 117 words -> 45.8 s. Uploaded 16:40 UTC, publish 18:00 UTC. Month total 17 uploads (34 Zapier tasks).
 - Views 9 Dec 16:30 UTC: Ep13 Saylor 1200, Ep6 250, Ep12 140, Ep14 Musk 108, Ep11 101, Ep2 100, Ep16 Musk vs Musk 89 (14.5 h), Ep10 65, Ep3 61, Ep7 47, Ep1 40, Ep8 35, Ep4 27, Ep15 Bolloré 26, Ep5 23, Ep9 6. Nothing near 10K.
+
+## Views check (9 Dec 20:30 UTC, researcher run; daily cap 2/2 reached, nothing made)
+- Ep13 Saylor 1200, Ep6 250, Ep12 140, Ep14 Musk 112, Ep16 Musk vs Musk 107 (18.5 h), Ep11 101, Ep2 100, Ep10 65, Ep3 61, Ep7 47, Ep1 40, Ep8 35, Ep15 Bolloré 28, Ep4 27, Ep17 Neuralese 26 (2.5 h), Ep5 23, Ep9 6. Subs 4. Nothing near 10K.
+- Note: local clone was on a detached HEAD, so `git pull` failed — run `git checkout main` before pulling.
