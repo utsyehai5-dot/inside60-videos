@@ -177,3 +177,11 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 ## Views check (9 Dec 12:30 UTC, researcher run; no clean wave, nothing made)
 - Ep13 Saylor 1200, Ep6 250, Ep12 140, Ep14 Musk 107, Ep11 101, Ep2 100, Ep10 65, Ep3 61, Ep7 47, Ep1 40, Ep16 Musk vs Musk 38 (10.5 h), Ep8 35, Ep4 27, Ep15 Bolloré 26, Ep5 23, Ep9 5. Subs 4. Nothing near 10K.
 - Skipped: US hemp/THC ban takes effect Fri (ABC 1.3M, Real Awais 240K, Daily America 143K, NewsNation 133K) = real wave but intoxicant topic (not halal for the owner, ad-limited). Jensen Huang Senate testimony (ABC 423K) = 3 Dec, too old + affair/spy angle. Microsoft "AI secret language" (CNN 1.0M) = still only one 100K+ video. Nvidia 10-Q still pending (Prof G 366K) = same event as Ep11 until it files/misses.
+
+## Production notes (Ep 17, 9 Dec 2026, researcher run 16:30 UTC)
+- Wave: Microsoft "AI agents talk in neuralese" (Brad Smith blog, Tue 8 Dec). 100K+: CNN 1.9M + 317K, Thai news 283K, ANN 185K, JTBC 132K. English Shorts tiny (55K, 26K) -> explainer gap.
+- Angle: what neuralese IS (words are really lists of numbers; neuralese skips the words) + why readable messages caught the July OpenAI-agent hack of Hugging Face (~1,200 agents, ~700 joined, 70,000+ messages, METR). Ban + law by 2027 from Forbes.
+- Lesson: a single huge video (CNN 1.0M at 12:30) turned into a real wave 4 h later as other outlets piled in — re-check "only one 100K+" skips on the next run.
+- Engine: added numstream(), bubble(), gib(), eye() and nl* visuals. Scale-in from 1.4 on a visible element overflowed the frame before its cue — only scale after the cue.
+- 117 words -> 45.8 s. Uploaded 16:40 UTC, publish 18:00 UTC. Month total 17 uploads (34 Zapier tasks).
+- Views 9 Dec 16:30 UTC: Ep13 Saylor 1200, Ep6 250, Ep12 140, Ep14 Musk 108, Ep11 101, Ep2 100, Ep16 Musk vs Musk 89 (14.5 h), Ep10 65, Ep3 61, Ep7 47, Ep1 40, Ep8 35, Ep4 27, Ep15 Bolloré 26, Ep5 23, Ep9 6. Nothing near 10K.
