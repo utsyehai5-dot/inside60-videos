@@ -5,7 +5,7 @@
   "status": "done",
   "publish_at": "2026-12-01T23:30:00Z",
   "topic": "AI vs encryption (RSA factoring rumor, late Nov 2026)",
-  "title": "Did AI Just Crack Your Bank's Lock? 🔓 #shorts",
+  "title": "Did AI Just Crack Your Bank's Lock? \ud83d\udd13 #shorts",
   "description": "A top computer scientist says he's \"virtually certain\" AI labs are sitting on a code-breaking bombshell. The real scoreboard: AI agents pushed the public factoring record to 896 bits, but standard RSA keys are 2,048. No lab has shown a real break. Not yet.\n\nSources: MIT Technology Review (Nov 30, 2026), CoinDesk (Nov 29, 2026), PostQuantum.com (RSA-896).\n\nFollow ViralDecoded: the internet's biggest stories, explained.\n\n#AI #Encryption #Cybersecurity",
   "tags": [
    "AI",
@@ -51,8 +51,8 @@
   "kind": "short",
   "status": "done",
   "publish_at": "2026-12-02T23:30:00Z",
-  "topic": "AI-assisted Riemann Hypothesis proof (Alpöge + Claude, 20 Nov 2026) and the $1M Clay prize",
-  "title": "AI \"Solved\" a $1M Math Problem. So Who Gets Paid? 🧮 #shorts",
+  "topic": "AI-assisted Riemann Hypothesis proof (Alp\u00f6ge + Claude, 20 Nov 2026) and the $1M Clay prize",
+  "title": "AI \"Solved\" a $1M Math Problem. So Who Gets Paid? \ud83e\uddee #shorts",
   "description": "On November 20, a mathematician at Anthropic said he and Claude had proved the Riemann Hypothesis, a 167-year-old puzzle about prime numbers with a $1,000,000 prize. The proof is about 17 million lines of Lean code. Early computer checks look good, but experts say understanding it will take a long time, and the Clay prize requires journal publication plus two years. So it's not official yet.\n\nSources: Smithsonian Magazine, The Associated Press, The Telegraph, Clay Mathematics Institute.\n\nFollow ViralDecoded: the internet's biggest stories, explained.\n\n#AI #Math #RiemannHypothesis",
   "tags": [
    "Riemann Hypothesis",
@@ -92,7 +92,7 @@
   "status": "done",
   "publish_at": "2026-12-03T23:30:00Z",
   "topic": "Emma AI glitch when asked to say 'A' 100 times (viral week of 1 Dec 2026) + 2023 DeepMind repeated-word attack on ChatGPT",
-  "title": "Why AI Breaks When You Say “A” 100 Times 🤖 #shorts",
+  "title": "Why AI Breaks When You Say \u201cA\u201d 100 Times \ud83e\udd16 #shorts",
   "description": "This week, clips of Emma, a real-time video chatbot from Seattle startup Nuance Labs, went viral: asked to say the letter A one hundred times, it lost count, glitched and let out an eerie laugh. Why? AI doesn't read letters, it reads chunks called tokens, and every word it says is a guess at what comes next. Repeat one guess long enough and it can drift. In 2023, Google DeepMind researchers asked ChatGPT to repeat \"poem\" forever; it diverged and spat out memorized training data, including a real email and phone number. About $200 of queries pulled out over 10,000 examples. OpenAI was told 90 days before the paper went public.\n\nSources: Complex (Dec 1, 2026), GeekBlog (Dec 1, 2026), Nasr et al., \"Scalable Extraction of Training Data from (Production) Language Models\" (Google DeepMind, 2023), Schneier on Security.\n\nFollow ViralDecoded: the internet's biggest stories, explained.\n\n#AI #EmmaAI #ChatGPT",
   "tags": [
    "Emma AI",
@@ -132,7 +132,7 @@
   "status": "done",
   "publish_at": "2026-12-03T14:00:00Z",
   "topic": "Warren Buffett died Dec 1, 2026: where his ~$157B goes (trust run by 3 kids, unanimous, by 2034)",
-  "title": "Buffett Died With $157 Billion. His Kids Won't Keep It 💰 #shorts",
+  "title": "Buffett Died With $157 Billion. His Kids Won't Keep It \ud83d\udcb0 #shorts",
   "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/621d1c2d3c9bca1db2b2b96bae14dbb8046dd21f/vd/up/ep004-buffett-fortune-short.mp4",
   "score": {
    "hook": 9,
@@ -156,7 +156,7 @@
   "status": "done",
   "publish_at": "2026-12-03T10:00:00Z",
   "topic": "Jensen Huang 11-hour Congress interview (1-2 Dec 2026), Nvidia chips diverted to China via Megaspeed; public Senate hearing 3 Dec",
-  "title": "How Banned Nvidia Chips Keep Showing Up in China 🕵️ #shorts",
+  "title": "How Banned Nvidia Chips Keep Showing Up in China \ud83d\udd75\ufe0f #shorts",
   "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/1567d62cb42dd221dbaa49bc12678271423519b5/vd/up/ep005-nvidia-chips-short.mp4",
   "score": {
    "hook": 8,
@@ -179,7 +179,7 @@
   "status": "done",
   "publish_at": "2026-12-04T02:00:00Z",
   "topic": "NSA + 8 tech companies (Apple, Google, Microsoft, Amazon, OpenAI, Anthropic, Cloudflare, Oracle) encryption warning 2 Dec 2026 with no details; bitcoin fell ~14% to ~$51K on 3 Dec, $1B+ liquidations, crypto -$190B; Cloudflare +10%, Zcash +20%",
-  "title": "Bitcoin Crashed Over a Warning With ZERO Details 📉 #shorts",
+  "title": "Bitcoin Crashed Over a Warning With ZERO Details \ud83d\udcc9 #shorts",
   "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/0d003f4d48dc825879e9694e2e8bcb7bb8fb7e77/vd/up/ep006-btc-warning-short.mp4",
   "score": {
    "hook": 8,
@@ -202,7 +202,7 @@
   "status": "done",
   "publish_at": "2026-12-04T06:00:00Z",
   "topic": "LA quake swarm (M4.0 off Manhattan Beach 3 Dec 2026, after M5.0 28 Nov + 100+ aftershocks): how ShakeAlert warns phones (P vs S waves), 12/53 misses, proposed $25.2M cut, stopgap funding to Dec 11",
-  "title": "Your Phone Can Feel an Earthquake Before You Do 🌎 #shorts",
+  "title": "Your Phone Can Feel an Earthquake Before You Do \ud83c\udf0e #shorts",
   "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/e7dcc4bb54518b6390e4a6e8ed9e4549393e34c9/vd/up/ep007-quake-alert-short.mp4",
   "score": {
    "hook": 8,
@@ -226,7 +226,7 @@
   "status": "done",
   "publish_at": "2026-12-05T02:00:00Z",
   "topic": "OpenAI cash burn ($45B 2026, ~80% over plan, The Information 1 Dec) + WSJ revenue miss (~$50B run rate flat, ~20% below Q4 target, 3-4 Dec 2026), AI stock selloff 4 Dec",
-  "title": "OpenAI Is Burning $1,400 Every Second 💸 #shorts",
+  "title": "OpenAI Is Burning $1,400 Every Second \ud83d\udcb8 #shorts",
   "description": "OpenAI is projected to burn about $45 billion in cash this year, roughly $123 million a day, or about $1,400 every second. That's around 80% more than its own plan, according to The Information. Then the Wall Street Journal reported OpenAI's revenue stalled at about $50 billion a year (annualized), roughly the same as two months earlier and nearly 20% below its internal fourth-quarter target. On Friday, December 4, AI stocks fell: Nvidia slid about 7% in morning trading and SoftBank dropped as much as 10% in Tokyo. OpenAI has projected about $750 billion in computing spending through 2030 and is eyeing a possible IPO. OpenAI declined to comment on the revenue report.\n\nSources: The Wall Street Journal, The Information, Bloomberg, Yahoo Finance.\n\nFollow ViralDecoded: the internet's biggest stories, explained.\n\n#OpenAI #ChatGPT #AIBubble",
   "tags": [
    "OpenAI",
@@ -266,7 +266,7 @@
   "status": "done",
   "publish_at": "2026-12-05T06:00:00Z",
   "topic": "US November 2026 jobs report (BLS, 4 Dec): payrolls -6,000 vs ~90K forecast, unemployment 4.1%->4.0% because labor force shrank 178K (household: unemployed -200K, employed +22K); Sep+Oct revised down 78K",
-  "title": "America Lost Jobs. So Why Did Unemployment Drop? 🤔 #shorts",
+  "title": "America Lost Jobs. So Why Did Unemployment Drop? \ud83e\udd14 #shorts",
   "description": "The US economy lost 6,000 jobs in November 2026, while forecasts expected about 90,000 new ones. Yet the unemployment rate fell from 4.1% to 4.0%. How? The Bureau of Labor Statistics runs two surveys: one of businesses (the jobs count) and one of households (the unemployment rate). You only count as unemployed if you are actively looking for work. In the household survey, the number of unemployed people fell by about 200,000, but the number employed rose by only about 22,000, because the labor force shrank by about 178,000. September and October job gains were also revised down by a combined 78,000. One month of data is noisy, but next time unemployment drops, ask: did people find work, or stop looking?\n\nSources: U.S. Bureau of Labor Statistics (Employment Situation, November 2026), HousingWire, Bloomberg, CNN.\n\nFollow ViralDecoded: the internet's biggest stories, explained.\n\n#JobsReport #Economy #Unemployment",
   "tags": [
    "jobs report",
@@ -305,7 +305,7 @@
   "status": "done",
   "publish_at": "2026-12-06T02:00:00Z",
   "topic": "P = BQP rumor: viral X post (Fri 4 Dec 2026) claimed OpenAI proved classical = quantum and told US intelligence; OpenAI researcher denied within hours; bitcoin below $42K (lowest since early 2024), $4.3B liquidations/24h; IonQ, Rigetti, D-Wave -10%+",
-  "title": "A Rumor Said Quantum Is Useless. Bitcoin Crashed 📉 #shorts",
+  "title": "A Rumor Said Quantum Is Useless. Bitcoin Crashed \ud83d\udcc9 #shorts",
   "description": "On Friday, December 4, a viral post on X claimed OpenAI had proof that P = BQP: that ordinary computers can efficiently solve anything a quantum computer can, which would put the math guarding bitcoin wallets at risk without any quantum machine. It said OpenAI had told U.S. intelligence. The sources were unnamed and no paper was published. Bitcoin still fell below $42,000 Friday night, its lowest since early 2024, and over $4 billion in crypto bets were liquidated in 24 hours. The twist: quantum stocks IonQ, Rigetti and D-Wave fell more than 10% too. Within hours, an OpenAI researcher replied: \"we do not have this result.\"\n\nSources: Yahoo Finance, Chip Dispatch, Bitcoin.com News (CoinGlass data), CoinCentral.\n\nFollow ViralDecoded: the internet's biggest stories, explained.\n\n#Bitcoin #QuantumComputing #Crypto",
   "tags": [
    "bitcoin crash",
@@ -347,7 +347,7 @@
   "status": "done",
   "publish_at": "2026-12-06T06:00:00Z",
   "topic": "Nvidia missed its 10-Q deadline (NT 10-Q filed Fri 4 Dec 2026: board probe of Jensen Huang/Megaspeed ties, possible export violations, material weaknesses, past ICFR conclusions no longer reliable); stock -7.8% to $138.81 (~$270B); extended deadline Wed 9 Dec; Nasdaq notice + up to 180 days",
-  "title": "Nvidia Missed a Deadline. It Cost $270 Billion 📉 #shorts",
+  "title": "Nvidia Missed a Deadline. It Cost $270 Billion \ud83d\udcc9 #shorts",
   "local_file": "vd/up/ep011-nvidia-late-short.mp4",
   "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/eac5a8ff35a0827259275e6d1b044243b0023b2b/vd/up/ep011-nvidia-late-short.mp4",
   "score": {
@@ -371,8 +371,8 @@
   "kind": "short",
   "status": "done",
   "publish_at": "2026-12-07T02:00:00Z",
-  "topic": "US stocks go 23/5: Nasdaq + NYSE Arca overnight session from Sun 6 Dec 2026 9 pm ET; break 8-9 pm ET; limit orders only; ±20% price bands; Asia (Korea $200.2B US stock holdings, KSD Oct 2026); Blue Ocean canceled 1:45-3:06 am trades on 5 Aug 2024",
-  "title": "The Stock Market Never Closes Now. Here's the Catch 🌙 #shorts",
+  "topic": "US stocks go 23/5: Nasdaq + NYSE Arca overnight session from Sun 6 Dec 2026 9 pm ET; break 8-9 pm ET; limit orders only; \u00b120% price bands; Asia (Korea $200.2B US stock holdings, KSD Oct 2026); Blue Ocean canceled 1:45-3:06 am trades on 5 Aug 2024",
+  "title": "The Stock Market Never Closes Now. Here's the Catch \ud83c\udf19 #shorts",
   "description": "Since Sunday night, Nasdaq and NYSE Arca trade U.S. stocks 23 hours a day, five days a week. The only break: 8 to 9 p.m. Eastern. Why? When New York sleeps it's late morning in Tokyo and Seoul, and Korean investors alone hold about $200 billion of U.S. stocks. The catch: overnight markets are thinner, so spreads widen and small orders move prices. That's why only limit orders are allowed and orders more than 20% off a reference price get rejected. In August 2024, the biggest overnight venue canceled every trade made between 1:45 and 3:06 a.m.\n\nNot financial advice.\n\n#stockmarket #nasdaq #investing #money #shorts\n\nSources: Morgan Lewis (NYSE Arca and Nasdaq 23-hour sessions), Nasdaq, investingLive, Korea Securities Depository via Digital Today, Bloomberg, Markets Media (Blue Ocean ATS).",
   "tags": [
    "23 hour trading",
@@ -399,7 +399,7 @@
    "competition": 8,
    "loop": 8
   },
-  "note": "researcher run 00:30 UTC 7 Dec; wave: 23-hour trading (MBC 330K today, ANN 235K, 서울경제 224K/191K, Bloomberg 177K, Mukul 599K this week); no English Short on it",
+  "note": "researcher run 00:30 UTC 7 Dec; wave: 23-hour trading (MBC 330K today, ANN 235K, \uc11c\uc6b8\uacbd\uc81c 224K/191K, Bloomberg 177K, Mukul 599K this week); no English Short on it",
   "video_id": "izMcziYoHSQ",
   "uploaded_on": "2026-12-07",
   "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/e0b630ea4ab8efc9ea935085431fedc828db7a6f/vd/up/ep012-23hour.mp4"
@@ -410,7 +410,7 @@
   "status": "done",
   "publish_at": "2026-12-07T06:00:00Z",
   "topic": "Saylor/Strategy >$20B underwater after BTC < $50K (Fri 4 Dec 2026, weekend low ~$41K); 852,500 BTC at $75,424 avg ($64.3B); ~$1.4B/yr dividends+interest; $3.71B USD reserve; buys funded by share sales; MSTR -~20% last week; 'One dot at a time' (Sun 6 Dec)",
-  "title": "Saylor Is $20B Underwater. And He Wants More Bitcoin 💸 #shorts",
+  "title": "Saylor Is $20B Underwater. And He Wants More Bitcoin \ud83d\udcb8 #shorts",
   "tags": [
    "michael saylor",
    "strategy",
@@ -447,7 +447,7 @@
   "status": "done",
   "publish_at": "2026-12-08T02:00:00Z",
   "topic": "Musk on Tim Pool (released Sun 6 Dec 2026): '20 Optimus robots ... your income is 20 times higher'; catch = Tesla will 'probably rent them' (Baron conf. Nov 2026), ~$30K->$20K build cost, outside buyers late 2027",
-  "title": "Musk: 20 Robots = 20x Your Income. The Catch 🤖 #shorts",
+  "title": "Musk: 20 Robots = 20x Your Income. The Catch \ud83e\udd16 #shorts",
   "local_file": "vd/up/ep014-musk-robots-short.mp4",
   "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/93a73fef9e2ab4c90d7f396d1635effed7872d4a/vd/up/ep014-musk-robots-short.mp4",
   "score": {
@@ -471,8 +471,8 @@
   "kind": "short",
   "status": "done",
   "publish_at": "2026-12-08T06:00:00Z",
-  "topic": "Vincent Bolloré slapped entering Paris court (Mon 7 Dec 2026) as Togo/Guinea ports corruption trial opens (to 17 Dec); angle = 2021 €375K guilty-plea deal (~ alleged PR value) a judge rejected; €12M company settlement; €5.7B Africa logistics sale to MSC; up to 10 years, denies wrongdoing",
-  "title": "A Billionaire Tried to Pay €375K to Skip Trial ⚖️ #shorts",
+  "topic": "Vincent Bollor\u00e9 slapped entering Paris court (Mon 7 Dec 2026) as Togo/Guinea ports corruption trial opens (to 17 Dec); angle = 2021 \u20ac375K guilty-plea deal (~ alleged PR value) a judge rejected; \u20ac12M company settlement; \u20ac5.7B Africa logistics sale to MSC; up to 10 years, denies wrongdoing",
+  "title": "A Billionaire Tried to Pay \u20ac375K to Skip Trial \u2696\ufe0f #shorts",
   "local_file": "vd/up/ep015-bollore-fine.mp4",
   "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/c994078382f9d08b112cdb334e5d766319cd90bd/vd/up/ep015-bollore-fine.mp4",
   "score": {
@@ -490,5 +490,39 @@
   "video_id": "X7MAAJpYH7E",
   "uploaded_on": "2026-12-08",
   "note": "publicStatsViewable came back true despite 'false' param"
+ },
+ {
+  "slug": "ep016-musk-vs-musk",
+  "kind": "short",
+  "status": "ready",
+  "publish_at": "2026-12-09T02:00:00Z",
+  "topic": "Tesla & SpaceX end merger talks (SEC filings Mon 7 Dec 2026, valuation): Tesla -10.4% to ~$368, ~$170B lost; Q3 sales Tesla ~$28B vs SpaceX $14.6B yet SpaceX worth more; Ives: Tesla needed >$475/share (Fri close ~$411); Musk 19.8% of Tesla (~$30B paper loss), ~82% SpaceX voting power",
+  "title": "Musk vs Musk: The Deal That Cost Tesla $170B \ud83d\udcc9 #shorts",
+  "description": "Elon Musk runs Tesla AND SpaceX. On Monday (Dec 7, 2026), both companies said merger talks are off after their independent committees couldn't agree on price. Tesla fell about 10% in a day, roughly $170 billion in market value.\n\nThe strange part: last quarter Tesla had about $28B in sales and SpaceX about $14.6B, yet SpaceX is worth more. One analyst said Tesla needed more than $475 a share; it closed Friday near $411. Musk owns about 20% of Tesla but controls about 82% of SpaceX's votes. So who won? Comment Tesla or SpaceX.\n\nFigures are approximate; Musk's ~$30B is a paper loss on his Tesla stake (our math from the proxy share count). Not financial advice.\n\nSources: Tesla Form 8-K and SpaceX investor update (Dec 7, 2026), Yahoo Finance, Washington Post, The Motley Fool, Tech Times, TIKR, Trend & Ticker.\n\n#Tesla #SpaceX #ElonMusk #stocks #money #shorts",
+  "tags": [
+   "Tesla",
+   "SpaceX",
+   "Elon Musk",
+   "Tesla SpaceX merger",
+   "Tesla stock",
+   "merger called off",
+   "stock market",
+   "money",
+   "billionaire",
+   "shorts"
+  ],
+  "local_file": "vd/up/ep016-musk-vs-musk.mp4",
+  "score": {
+   "hook": 8,
+   "topic": 9,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 8,
+   "title": 8,
+   "cover": 8,
+   "competition": 8,
+   "loop": 8
+  }
  }
 ]

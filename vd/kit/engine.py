@@ -2467,6 +2467,153 @@ def _(g,b,lt,d,wt):
     k2=ap(lt,(wt('catch') or 2.5)-0.2,0.3)
     stamp(g,"THE CATCH",g.cx,g.cy+330*g.u,600,RD,k2,-0.05,110)
 
+# ---------------- Ep16: Musk vs Musk, Tesla-SpaceX merger off (9 Dec 2026)
+def car(g,x,y,sz,col=RD,a=1.0):
+    cr=g.cr; s=sz*g.u; cr.new_path()
+    g.box(x-s*0.5,y-s*0.08,s*1.0,s*0.22,s*0.08,col,a)
+    cr.set_source_rgba(*col,a); cr.move_to(x-s*0.3,y-s*0.06); cr.curve_to(x-s*0.2,y-s*0.3,x+s*0.15,y-s*0.3,x+s*0.3,y-s*0.06); cr.close_path(); cr.fill()
+    cr.set_source_rgba(*BG,0.7*a); cr.move_to(x-s*0.22,y-s*0.08); cr.curve_to(x-s*0.14,y-s*0.24,x+s*0.1,y-s*0.24,x+s*0.22,y-s*0.08); cr.close_path(); cr.fill()
+    for dx in (-0.3,0.3):
+        cr.set_source_rgba(*DK,a); cr.arc(x+dx*s,y+s*0.15,s*0.1,0,7); cr.fill()
+        cr.set_source_rgba(*GY,a); cr.arc(x+dx*s,y+s*0.15,s*0.045,0,7); cr.fill()
+def rocket(g,x,y,sz,col=CY,a=1.0,t=0.0,fire=1.0):
+    cr=g.cr; s=sz*g.u; cr.new_path()
+    if fire>0:
+        fl=0.25+0.06*math.sin(t*30)
+        cr.set_source_rgba(*YE,0.9*a*fire); cr.move_to(x-s*0.08,y+s*0.38); cr.line_to(x,y+s*(0.38+fl)); cr.line_to(x+s*0.08,y+s*0.38); cr.close_path(); cr.fill()
+    cr.set_source_rgba(*col,a); cr.move_to(x,y-s*0.5); cr.curve_to(x+s*0.12,y-s*0.35,x+s*0.12,y-s*0.2,x+s*0.12,y+s*0.38)
+    cr.line_to(x-s*0.12,y+s*0.38); cr.curve_to(x-s*0.12,y-s*0.2,x-s*0.12,y-s*0.35,x,y-s*0.5); cr.close_path(); cr.fill()
+    cr.move_to(x-s*0.12,y+s*0.18); cr.line_to(x-s*0.24,y+s*0.4); cr.line_to(x-s*0.12,y+s*0.38); cr.fill()
+    cr.move_to(x+s*0.12,y+s*0.18); cr.line_to(x+s*0.24,y+s*0.4); cr.line_to(x+s*0.12,y+s*0.38); cr.fill()
+    cr.set_source_rgba(*BG,a); cr.arc(x,y-s*0.15,s*0.05,0,7); cr.fill()
+def suit(g,x,y,sz,col=WH,a=1.0,flip=False):
+    """generic businessman silhouette (no real likeness)"""
+    cr=g.cr; s=sz*g.u; cr.new_path(); cr.set_source_rgba(*col,a)
+    cr.arc(x,y-s*0.28,s*0.17,0,7); cr.fill()
+    cr.move_to(x-s*0.36,y+s*0.45); cr.curve_to(x-s*0.36,y-s*0.02,x-s*0.2,y-s*0.08,x,y-s*0.08); cr.curve_to(x+s*0.2,y-s*0.08,x+s*0.36,y-s*0.02,x+s*0.36,y+s*0.45); cr.close_path(); cr.fill()
+    cr.set_source_rgba(*RD,a); cr.move_to(x-s*0.035,y-s*0.07); cr.line_to(x+s*0.035,y-s*0.07); cr.line_to(x+s*0.05,y+s*0.22); cr.line_to(x,y+s*0.3); cr.line_to(x-s*0.05,y+s*0.22); cr.close_path(); cr.fill()
+def scale_(g,x,y,sz,tilt,a=1.0,lab=("","")):
+    cr=g.cr; s=sz*g.u; cr.new_path(); cr.set_source_rgba(*GY,a); cr.set_line_width(s*0.03)
+    cr.move_to(x,y-s*0.3); cr.line_to(x,y+s*0.45); cr.stroke(); g.box(x-s*0.2,y+s*0.43,s*0.4,s*0.06,s*0.02,GY,a)
+    dx=math.cos(tilt)*s*0.5; dy=math.sin(tilt)*s*0.5
+    cr.move_to(x-dx,y-s*0.3-dy); cr.line_to(x+dx,y-s*0.3+dy); cr.stroke()
+    return (x-dx,y-s*0.3-dy),(x+dx,y-s*0.3+dy)
+
+@vis('mshook')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-260*g.u,560*g.u,RD,0.2)
+    g.text("MUSK  VS  MUSK","Anton",130,g.cx,g.cy-500*g.u,WH,1.0,outline=6)
+    bob=math.sin(lt*4)*8*g.u
+    suit(g,g.cx-250*g.u,g.cy-230*g.u+bob,300,CY,1.0); suit(g,g.cx+250*g.u,g.cy-230*g.u-bob,300,CY,1.0)
+    car(g,g.cx-250*g.u,g.cy-30*g.u,230,RD,1.0); rocket(g,g.cx+250*g.u,g.cy-30*g.u,170,WH,1.0,lt)
+    g.box(g.cx-470*g.u,g.cy+40*g.u,940*g.u,26*g.u,10*g.u,GY,0.8)
+    rr=1.0+0.12*max(0,1-(lt%0.9)/0.25)
+    g.push(g.cx,g.cy-210*g.u,rr); stamp(g,"NO DEAL",0,0,360,RD,1.0,-0.08,96); g.pop()
+    pl=1.0+0.06*max(0,1-(lt%1.0)/0.25)
+    g.push(g.cx,g.cy+230*g.u,pl); g.text("-$170B","Anton",210,0,70*g.u,RD,1.0,outline=8); g.pop()
+    g.text("TESLA · ONE DAY","Anton",80,g.cx,g.cy+400*g.u,WH,1.0,outline=6)
+
+@vis('msoff')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); s1=(wt('SpaceX') or 1)-0.2; k1=ap(lt,s1)
+    g.text("HE RUNS BOTH","Anton",110,g.cx,g.cy-500*g.u,WH,k0)
+    car(g,g.cx-240*g.u,g.cy-250*g.u,300,RD,k0); g.text("TESLA","Anton",80,g.cx-240*g.u,g.cy-90*g.u,RD,k0)
+    rocket(g,g.cx+240*g.u,g.cy-290*g.u,240,CY,k1,lt); g.text("SPACEX","Anton",80,g.cx+240*g.u,g.cy-90*g.u,CY,k1)
+    s2=(wt('merge') or 3)-0.3; p=eo(cl((lt-s2)/0.8)); s3=(wt('off') or 5)-0.25; br=eo(cl((lt-s3)/0.4))
+    if p>0:
+        cr=g.cr; cr.set_line_width(14*g.u); cr.set_line_cap(1)
+        cr.set_source_rgba(*YE,ap(lt,s2)); cr.move_to(g.cx-110*g.u,g.cy-260*g.u); cr.line_to(g.cx-110*g.u+lerp(0,110,p)*g.u-br*40*g.u,g.cy-260*g.u+br*30*g.u); cr.stroke()
+        cr.move_to(g.cx+110*g.u,g.cy-260*g.u); cr.line_to(g.cx+110*g.u-lerp(0,110,p)*g.u+br*40*g.u,g.cy-260*g.u-br*30*g.u); cr.stroke()
+    g.text("MERGER?","Anton",90,g.cx,g.cy+60*g.u,YE,ap(lt,s2))
+    stamp(g,"TALKS OFF",g.cx,g.cy+260*g.u,620,RD,ap(lt,s3,0.3),-0.05,110)
+    g.text("SEC FILINGS · MON DEC 7","Anton",54,g.cx,g.cy+420*g.u,GY,ap(lt,s3+0.3))
+
+@vis('msrev')
+def _(g,b,lt,d,wt):
+    cr=g.cr; base=g.cy+250*g.u; k0=ap(lt,0)
+    g.text("SALES · LAST QUARTER","Anton",90,g.cx,g.cy-500*g.u,WH,k0)
+    cr.set_source_rgba(*GY,0.7); cr.set_line_width(4*g.u); cr.move_to(g.cx-420*g.u,base); cr.line_to(g.cx+420*g.u,base); cr.stroke()
+    s1=(wt('28') or 1.5)-0.3; p1=eo(cl((lt-s1)/0.9)); s2=(wt('14.6') or 3)-0.3; p2=eo(cl((lt-s2)/0.9))
+    for x,p,h,val,lab,col,kk,draw in ((g.cx-200*g.u,p1,500,28,"TESLA",RD,ap(lt,s1),0),(g.cx+200*g.u,p2,261,14.6,"SPACEX",CY,ap(lt,s2),1)):
+        hh=max(1,h*p)*g.u; g.box(x-120*g.u,base-hh,240*g.u,hh,20*g.u,col,0.92*kk)
+        g.text(f"${val*p:.1f}B","Anton",88,x,base-hh-28*g.u,WH,kk); g.text(lab,"Anton",64,x,base+80*g.u,col,kk)
+    s3=(wt('half') or 5)-0.3
+    stamp(g,"ABOUT HALF",g.cx+200*g.u,g.cy+430*g.u,480,YE,ap(lt,s3,0.3),0.04,90,BG)
+
+@vis('msworth')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); t1=eo(cl(lt/1.2))
+    g.text("YET IT'S WORTH MORE","Anton",96,g.cx,g.cy-500*g.u,WH,k0)
+    a,bb=scale_(g,g.cx,g.cy-60*g.u,560,lerp(0,0.16,t1),k0)
+    car(g,a[0],a[1]-60*g.u,200,RD,k0); g.text("TESLA","Anton",56,a[0],a[1]+60*g.u,RD,k0)
+    rocket(g,bb[0],bb[1]-90*g.u,170,CY,k0,lt,0)
+    g.text("SPACEX","Anton",56,bb[0],bb[1]+60*g.u,CY,k0)
+    s=(wt('next') or 2)-0.3
+    for i,(w,lab) in enumerate((('Starlink',"STARLINK"),('rockets',"ROCKETS"),('AI',"AI BUSINESS"))):
+        kk=ap(lt,(wt(w) or s+0.8*i)-0.2); y=g.cy+250*g.u+i*115*g.u
+        g.box(g.cx-330*g.u,y-50*g.u,660*g.u,100*g.u,22*g.u,DK,0.95*kk,CY,4,kk); g.text(lab,"Anton",66,g.cx,y+24*g.u,CY,kk)
+    g.text("INVESTORS PAY FOR WHAT'S NEXT","Anton",54,g.cx,g.cy-415*g.u,GY,ap(lt,s))
+
+@vis('msprice')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("THE FIGHT: PRICE","Anton",110,g.cx,g.cy-500*g.u,WH,k0)
+    cr=g.cr; x0=g.cx-330*g.u; ytop=g.cy-330*g.u; hh=560*g.u
+    def yv(v): return ytop+hh*(1-(v-300)/200)
+    s1=(wt('475') or 2)-0.3; k1=ap(lt,s1)
+    ki=ap(lt,0.05)*(1-ap(lt,s1-0.2,0.3))
+    if ki>0:
+        car(g,g.cx,g.cy-170*g.u,380,RD,ki); g.text("$ PER SHARE?","Anton",130,g.cx,g.cy+60*g.u,YE,ki,outline=6)
+    y1=yv(475); g.box(g.cx-380*g.u,y1-55*g.u,760*g.u,110*g.u,22*g.u,GR,0.92*k1); g.text("NEEDED: $475+","Anton",76,g.cx,y1+27*g.u,BG,k1)
+    s2=(wt('411') or wt('Friday') or 4)-0.3; k2=ap(lt,s2)
+    y2=yv(411); g.box(g.cx-380*g.u,y2-55*g.u,760*g.u,110*g.u,22*g.u,YE,0.92*k2); g.text("FRIDAY: ~$411","Anton",76,g.cx,y2+27*g.u,BG,k2)
+    if k2>0:
+        cr.set_source_rgba(*RD,k2); cr.set_line_width(8*g.u); cr.move_to(g.cx+430*g.u,y2-60*g.u); cr.line_to(g.cx+430*g.u,y1+60*g.u); cr.stroke()
+        g.text("GAP","Anton",60,g.cx+400*g.u,(y1+y2)/2+20*g.u,RD,k2,'r',outline=5)
+    g.text("ANALYST ESTIMATE · TESLA $/SHARE","Anton",46,g.cx,g.cy+360*g.u,GY,k1)
+
+@vis('mscrash')
+def _(g,b,lt,d,wt):
+    cr=g.cr; k0=ap(lt,0)
+    g.text("NO DEAL → TESLA","Anton",100,g.cx,g.cy-510*g.u,WH,k0)
+    x0=g.cx-400*g.u; y0=g.cy-420*g.u; w=800*g.u; h=330*g.u
+    pts=[(0,0.08),(0.15,0.12),(0.3,0.05),(0.45,0.1),(0.55,0.55),(0.7,0.75),(0.85,0.7),(1,0.9)]
+    ex,ey=downchart(g,x0,y0,w,h,eo(cl(lt/1.4)),RD,10,pts)
+    cr.set_source_rgba(*RD,1); cr.arc(ex,ey,13*g.u,0,7); cr.fill()
+    s1=(wt('10') or wt('fell') or 1)-0.2
+    stamp(g,"-10% MONDAY",g.cx,g.cy+30*g.u,600,RD,ap(lt,s1,0.3),-0.04,100)
+    s2=(wt('owns') or 3.5)-0.3; k2=ap(lt,s2)
+    suit(g,g.cx-300*g.u,g.cy+290*g.u,220,CY,k2)
+    g.text("OWNS ~20%","Anton",70,g.cx+90*g.u,g.cy+230*g.u,CY,k2)
+    s3=(wt('30') or wt('stake') or 6)-0.3; k3=ap(lt,s3)
+    g.text("-$30B","Anton",150,g.cx+90*g.u,g.cy+390*g.u,RD,k3,'c',outline=6)
+    g.text("ON PAPER","Anton",52,g.cx+90*g.u,g.cy+460*g.u,GY,k3)
+
+@vis('msvotes')
+def _(g,b,lt,d,wt):
+    cr=g.cr; k0=ap(lt,0); g.text("BUT AT SPACEX","Anton",110,g.cx,g.cy-500*g.u,WH,k0)
+    cx,cy,r=g.cx,g.cy-190*g.u,220*g.u; p=eo(cl((lt-0.3)/1.4))
+    cr.set_source_rgba(*DK,0.95*k0); cr.arc(cx,cy,r,0,7); cr.fill()
+    cr.set_source_rgba(*CY,k0); cr.move_to(cx,cy); cr.arc(cx,cy,r,-math.pi/2,-math.pi/2+2*math.pi*0.82*p); cr.close_path(); cr.fill()
+    g.text(f"{int(82*p)}%","Anton",120,cx,cy+42*g.u,WH,k0,outline=8)
+    g.text("OF THE VOTES","Anton",70,g.cx,g.cy+110*g.u,CY,k0)
+    s2=(wt('extra') or 3.5)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-450*g.u,g.cy+180*g.u,900*g.u,300*g.u,28*g.u,DK,0.95*k2,YE,5,k2)
+    g.text("+$1 FOR TESLA","Anton",86,g.cx,g.cy+290*g.u,RD,k2)
+    s3=max(s2+0.5,(wt('side') or s2+1.2)-0.6)
+    g.text("= -$1 FOR SPACEX","Anton",86,g.cx,g.cy+410*g.u,CY,ap(lt,s3))
+
+@vis('msloop')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-260*g.u,560*g.u,YE,0.16); k0=ap(lt,0)
+    g.box(g.cx-430*g.u,g.cy-170*g.u,860*g.u,30*g.u,10*g.u,GY,0.8*k0)
+    suit(g,g.cx-300*g.u,g.cy-330*g.u,300,CY,k0); suit(g,g.cx+300*g.u,g.cy-330*g.u,300,CY,k0)
+    g.text("?","Anton",200,g.cx,g.cy-260*g.u,YE,ap(lt,0.3))
+    s1=(wt('both') or 1)-0.2; stamp(g,"BOTH SIDES",g.cx,g.cy-30*g.u,600,YE,ap(lt,s1,0.3),-0.04,100,BG)
+    s2=(wt('Comment') or 3)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-430*g.u,g.cy+110*g.u,400*g.u,180*g.u,28*g.u,DK,0.95*k2,RD,6,k2); g.text("TESLA","Anton",96,g.cx-230*g.u,g.cy+235*g.u,RD,k2)
+    g.box(g.cx+30*g.u,g.cy+110*g.u,400*g.u,180*g.u,28*g.u,DK,0.95*k2,CY,6,k2); g.text("SPACEX","Anton",90,g.cx+230*g.u,g.cy+233*g.u,CY,k2)
+    g.text("WHO WON? COMMENT","Anton",64,g.cx,g.cy+380*g.u,GY,k2)
+
 # ---------------- captions
 # ---------------- Ep15: Bolloré €375,000 plea deal (8 Dec 2026)
 def gavel(g,x,y,sz,col=YE,a=1.0,rot=0.0):
@@ -2687,7 +2834,7 @@ def make_frame(beats,T,bg,W,H,short,t,surf=None):
             if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
         return None
     # beat push-in + flash-in
-    WIDE={'rhook','rbuild','rboss','rprice','rtotal','rrent','rsplit','repic','rloop','yhook','yfall','ystack','ybreak','ybills','ycash','yshares','ynever','yloop','thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    WIDE={'mshook','msoff','msrev','msworth','msprice','mscrash','msvotes','msloop','rhook','rbuild','rboss','rprice','rtotal','rrent','rsplit','repic','rloop','yhook','yfall','ystack','ybreak','ybills','ycash','yshares','ynever','yloop','thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
     base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
     sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
     cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
