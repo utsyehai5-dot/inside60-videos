@@ -197,3 +197,11 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Engine: added hv* visuals + pulse(). Grid/visual that waits for a late cue word leaves an empty frame at beat start — start something moving at lt≈0.3.
 - 9 beats, ~118 words -> 52.0 s. Uploaded 00:45 UTC, publish 02:00 UTC. Month total 18 uploads (36 Zapier tasks).
 - Views 10 Dec 00:35 UTC (YouTube API): Ep13 Saylor 1217, Ep6 250, Ep12 140, Ep16 Musk vs Musk 130, Ep14 Musk 112, Ep11 101, Ep2 101, Ep10 65, Ep3 61, Ep17 Neuralese 49, Ep7 47, Ep1 40, Ep8 35, Ep15 Bolloré 28, Ep4 27, Ep5 23, Ep9 6. Subs 4. Nothing near 10K.
+
+## Production notes (Ep 19, 10 Dec 2026, researcher run 04:35 UTC)
+- Wave: Fed hike 25 bp to 4-4.25% (Wed 9 Dec, Warsh, 12-0). 100K+: AP 430K, ABN Telugu 385K, Graham Stephan 345K, Pushkar 278K, ABC 163K, Tamil Thuli Short 631K. Top Shorts = Indian-language "will gold fall?" predictions.
+- Angle (non-loan, per the halal rule): textbook says rate hike = gold down; gold fell to ~$3,726 minutes after, then closed ~+2% near $3,832 (>$100 swing), silver +4% — hike priced in, yields fell after Warsh spoke, Middle East tension. Asia 10 Dec back below $3,800.
+- yt-dlp search (trend.py) WORKS again this run; yt-dlp channel listing returns view_count None -> use Zapier youtube_make_api_get_request videos?part=statistics (0 tasks) for views.
+- Engine: added goldbar(), gchart(), chartframe() + gd* visuals. First draft was 56.7 s -> trimmed words to 51.9 s. Keep visuals clear of the caption band (y > cy+500 at 1080 width collides with captions).
+- Uploaded 04:42 UTC, publish 06:00 UTC. Month total 19 uploads (38 Zapier tasks). Daily cap 2/2 for 10 Dec.
+- Views 10 Dec 04:35 UTC: Ep13 Saylor 1218, Ep6 250, Ep16 Musk vs Musk 141, Ep12 140, Ep14 Musk 116, Ep11 101, Ep2 101, Ep10 65, Ep17 Neuralese 63, Ep3 62, Ep7 47, Ep1 40, Ep8 35, Ep15 Bolloré 28, Ep4 27, Ep5 23, Ep18 Huang $1 8, Ep9 6. Nothing near 10K.

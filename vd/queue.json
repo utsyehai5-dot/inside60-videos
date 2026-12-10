@@ -582,7 +582,7 @@
  {
   "slug": "ep019-gold-fed",
   "kind": "short",
-  "status": "ready",
+  "status": "done",
   "publish_at": "2026-12-10T06:00:00Z",
   "topic": "Fed hikes 25 bp to 4-4.25% (12-0, Wed 9 Dec 2026, Warsh; Trump emailed board asking for cuts); gold fell to ~$3,726 (2:17 pm ET) then closed ~+2% near $3,832 (>$100 swing), silver +4%; hike priced in, yields fell after Warsh spoke, Middle East tension; Asia 10 Dec back below $3,800",
   "title": "The Fed Raised Rates. Gold Was Supposed to Crash 🪙 #shorts",
@@ -600,6 +600,9 @@
    "competition": 8,
    "loop": 8
   },
-  "note": "researcher wave: Fed hike Dec 9: AP 430K, Graham Stephan 345K, ABN Telugu 385K, Pushkar 278K, Tamil Thuli short 631K, ABC 163K. Top Shorts = Indian-language gold predictions; our angle = why gold jumped despite the hike (English explainer). Non-loan angle (gold), per LESSONS rule."
+  "note": "researcher wave: Fed hike Dec 9: AP 430K, Graham Stephan 345K, ABN Telugu 385K, Pushkar 278K, Tamil Thuli short 631K, ABC 163K. Top Shorts = Indian-language gold predictions; our angle = why gold jumped despite the hike (English explainer). Non-loan angle (gold), per LESSONS rule. publicStatsViewable came back true again.",
+  "video_id": "dDFH6uffAsA",
+  "uploaded_on": "2026-12-10",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/6433e11b74193c5a7d4f5a277ab2f5f57a912423/vd/up/ep019-gold-fed-short.mp4"
  }
 ]
