@@ -208,3 +208,7 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 
 ## Views check (10 Dec 12:30 UTC, researcher run; daily cap 2/2 reached, nothing made)
 - Ep13 Saylor 1219, Ep6 250, Ep16 Musk vs Musk 152, Ep12 140, Ep14 Musk 118, Ep11 101, Ep2 101, Ep17 Neuralese 83, Ep10 65, Ep3 62, Ep7 47, Ep18 Huang $1 43, Ep1 40, Ep19 Gold 39, Ep8 35, Ep15 Bolloré 28, Ep4 27, Ep5 23, Ep9 6. Nothing near 10K.
+
+## Views check (10 Dec 20:30 UTC, researcher run; daily cap 2/2 reached, nothing made)
+- Saylor 1222, Bitcoin warning 250, Musk vs Musk 173, 24/7 market 140, Musk robots 118, Neuralese 105, Nvidia deadline 101, AI $1M math 101, Huang $1 73, Gold/Fed 68 (14.5 h), Quantum 65, AI "A" 62, Earthquake 47, AI bank lock 40, OpenAI burn 35, Bolloré 28, Buffett 27, Nvidia China 23, Jobs 6. Nothing near 10K.
+- yt-dlp channel listing still gives view_count None; Zapier videos?part=statistics works (0 tasks).
