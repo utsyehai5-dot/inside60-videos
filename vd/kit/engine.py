@@ -3046,6 +3046,172 @@ def _(g,b,lt,d,wt):
     g.box(g.cx+20*g.u,g.cy+170*g.u,430*g.u,170*g.u,28*g.u,DK,0.95*k3,CY,6,k3); g.text("PUBLICITY","Anton",76,g.cx+235*g.u,g.cy+282*g.u,CY,k3)
     g.text("COMMENT","Anton",70,g.cx,g.cy+430*g.u,GY,ap(lt,(wt('Comment') or 4)-0.3))
 
+# ---------------- Ep19: Fed hikes, gold jumps anyway (10 Dec 2026)
+GOLD=(1.0,0.76,0.2); GOLDD=(0.72,0.5,0.1)
+def goldbar(g,x,y,sz,a=1.0,rot=0.0,shine=0.0):
+    cr=g.cr; s=sz*g.u; g.push(x,y,1.0,rot); cr.new_path()
+    cr.move_to(-s*0.5,s*0.22); cr.line_to(s*0.5,s*0.22); cr.line_to(s*0.36,-s*0.22); cr.line_to(-s*0.36,-s*0.22); cr.close_path()
+    lg=cairo.LinearGradient(0,-s*0.22,0,s*0.22); lg.add_color_stop_rgba(0,*GOLD,a); lg.add_color_stop_rgba(1,*GOLDD,a)
+    cr.set_source(lg); cr.fill_preserve(); cr.set_source_rgba(0.45,0.3,0.05,a); cr.set_line_width(s*0.02); cr.stroke()
+    cr.move_to(-s*0.36,-s*0.22); cr.line_to(-s*0.3,-s*0.32); cr.line_to(s*0.3,-s*0.32); cr.line_to(s*0.36,-s*0.22); cr.close_path()
+    cr.set_source_rgba(1,0.88,0.5,a); cr.fill()
+    if shine>0:
+        xx=lerp(-s*0.6,s*0.6,shine); cr.set_source_rgba(1,1,1,0.45*a*(1-abs(shine-0.5)*2))
+        cr.move_to(xx-s*0.06,-s*0.32); cr.line_to(xx+s*0.06,-s*0.32); cr.line_to(xx-s*0.04,s*0.22); cr.line_to(xx-s*0.16,s*0.22); cr.close_path(); cr.fill()
+    g.text("GOLD","Anton",sz*0.17,0,s*0.07/g.u*g.u,(0.45,0.3,0.05),a)
+    g.pop()
+
+GPTS=[(0,3775),(0.18,3792),(0.36,3786),(0.44,3726),(0.52,3740),(0.62,3768),(0.72,3790),(0.84,3815),(1,3832)]
+def gchart(g,x0,y0,w,h,p,lo=3700,hi=3850):
+    pts=[(x,(hi-v)/(hi-lo)) for x,v in GPTS]
+    cr=g.cr; cr.set_line_width(2*g.u); cr.set_source_rgba(*GY,0.25)
+    for k in range(4): yy=y0+h*k/3; cr.move_to(x0,yy); cr.line_to(x0+w,yy)
+    cr.stroke()
+    col=RD if p<0.47 else GOLD
+    return downchart(g,x0,y0,w,h,p,col,11,pts)
+
+@vis('gdhook')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-230*g.u,600*g.u,GOLD,0.22)
+    g.text("FED RAISES RATES","Anton",115,g.cx,g.cy-520*g.u,WH,1.0,outline=6)
+    s1=(wt('crash') or 1.5)-0.3; s2=(wt('jumped') or 2.6)-0.25
+    k2=ap(lt,s2,0.35)
+    drop=ap(lt,s1,0.4)*(1-k2)*120; rise=-k2*90+math.sin(lt*5)*6*k2
+    goldbar(g,g.cx,g.cy-230*g.u+(drop+rise)*g.u,380,1.0,0.0,(lt*0.6)%1)
+    k_=ap(lt,0.1)*(1-ap(lt,s1,0.3))
+    g.box(g.cx-330*g.u,g.cy+10*g.u,660*g.u,150*g.u,26*g.u,DK,0.95*k_,CY,5,k_); g.text("RATES  +0.25%","Anton",90,g.cx,g.cy+118*g.u,CY,k_)
+    tri(g,g.cx-330*g.u,g.cy-200*g.u,110,RD,False,ap(lt,s1)*(1-k2*0.7))
+    tri(g,g.cx+330*g.u,g.cy-260*g.u,110,GR,True,k2)
+    stamp(g,"SUPPOSED TO CRASH",g.cx,g.cy+40*g.u,820,RD,ap(lt,s1,0.3)*(1-0.6*k2),-0.04,96)
+    stamp(g,"IT JUMPED",g.cx,g.cy+250*g.u,600,GR,k2,0.05,120,BG)
+    s3=(wt('Why') or 3.6)-0.2
+    g.push(g.cx,g.cy+420*g.u,pulse(lt)); g.text("WHY?","Anton",110,0,40*g.u,YE,ap(lt,s3),outline=6); g.pop()
+
+@vis('gdvote')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("WEDNESDAY · THE FED","Anton",96,g.cx,g.cy-520*g.u,WH,k0)
+    icon(g,'bank',g.cx,g.cy-330*g.u,240,CY,k0)
+    s1=(wt('quarter') or 1)-0.3; k1=ap(lt,s1)
+    g.box(g.cx-420*g.u,g.cy-180*g.u,840*g.u,190*g.u,28*g.u,DK,0.95*k1,CY,6,k1)
+    g.text("+0.25%","Anton",150,g.cx,g.cy-35*g.u,CY,k1)
+    s2=(wt('Twelve') or 2.5)-0.3; k2=ap(lt,s2)
+    n=int(12*eo(cl((lt-s2)/0.9)))
+    for i in range(n):
+        x=g.cx+(i-5.5)*72*g.u; icon(g,'check',x,g.cy+90*g.u,62,GR,1.0)
+    g.text("12 – 0","Anton",110,g.cx,g.cy+230*g.u,GR,k2)
+    s3=(wt('emailed') or 4.5)-0.3; k3=ap(lt,s3)
+    g.box(g.cx-450*g.u,g.cy+290*g.u,900*g.u,170*g.u,26*g.u,DK,0.95*k3,RD,5,k3)
+    g.text("TRUMP EMAIL: \"CUT\"","Anton",80,g.cx,g.cy+400*g.u,RD,k3)
+
+@vis('gdbook')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("THE TEXTBOOK","Anton",120,g.cx,g.cy-520*g.u,WH,k0)
+    s1=min(0.3,(wt('rule') or 1)-0.3)
+    g.box(g.cx-470*g.u,g.cy-430*g.u,940*g.u,170*g.u,26*g.u,DK,0.95*ap(lt,s1),RD,5,ap(lt,s1))
+    g.text("RATES UP = GOLD DOWN","Anton",86,g.cx,g.cy-315*g.u,RD,ap(lt,s1))
+    s2=(wt('nothing') or 2.5)-0.3; k2=ap(lt,s2)
+    goldbar(g,g.cx-240*g.u,g.cy-60*g.u,300,k0)
+    g.text("PAYS $0","Anton",90,g.cx-240*g.u,g.cy+110*g.u,YE,k2)
+    s3=(wt('cash') or 4)-0.3; k3=ap(lt,s3)
+    money_stack(g,g.cx+240*g.u,g.cy-40*g.u,int(3+5*eo(cl((lt-s3)/0.8))),GR,max(k0*0.3,k3),220)
+    g.text("PAYS MORE","Anton",90,g.cx+240*g.u,g.cy+110*g.u,GR,k3)
+    s4=(wt('worse') or 5)-0.3
+    stamp(g,"GOLD LOOKS WORSE",g.cx,g.cy+320*g.u,800,RD,ap(lt,s4,0.3),-0.04,100)
+
+def chartframe(g,lt,p,label,lab_a=1.0):
+    x0=g.cx-430*g.u; y0=g.cy-400*g.u; w=860*g.u; h=420*g.u
+    ex,ey=gchart(g,x0,y0,w,h,p)
+    cr=g.cr; cr.set_source_rgba(*(RD if p<0.47 else GOLD),1); cr.arc(ex,ey,15*g.u,0,7); cr.fill()
+    g.glow(ex,ey,70*g.u,(RD if p<0.47 else GOLD),0.35)
+    hx=x0+0.40*w; cr.set_source_rgba(*CY,0.7*lab_a); cr.set_line_width(3*g.u); cr.set_dash([12*g.u,10*g.u]); cr.move_to(hx,y0-20*g.u); cr.line_to(hx,y0+h+10*g.u); cr.stroke(); cr.set_dash([])
+    g.text("RATE HIKE","Anton",44,hx,y0-35*g.u,CY,lab_a)
+    g.text(label,"Anton",110,g.cx,g.cy-520*g.u,WH,1.0)
+    return ex,ey
+
+@vis('gddrop')
+def _(g,b,lt,d,wt):
+    s0=(wt('worked') or 0.8)
+    p=lerp(0.05,0.44,eo(cl((lt-0.2)/max(1.0,(wt('fell') or 3)-0.2))))
+    chartframe(g,lt,p,"AT FIRST...",ap(lt,0))
+    s1=(wt('fell') or 2.5)-0.3; k1=ap(lt,s1)
+    tri(g,g.cx-330*g.u,g.cy+130*g.u,100,RD,False,k1)
+    g.push(g.cx+40*g.u,g.cy+170*g.u,pulse(lt) if k1>=1 else 1); g.text("$3,726","Anton",190,0,60*g.u,RD,k1,outline=8); g.pop()
+    g.text("PER OUNCE · MINUTES AFTER","Anton",56,g.cx,g.cy+330*g.u,GY,ap(lt,(wt('3,726') or wt('ounce') or s1+0.5)-0.1))
+    g.text("IT WORKED","Anton",80,g.cx,g.cy+450*g.u,RD,ap(lt,s0-0.3))
+
+@vis('gdturn')
+def _(g,b,lt,d,wt):
+    s1=(wt('talking') or 1.5)-0.3; s2=(wt('reversed') or 3)-0.3
+    p=lerp(0.44,0.62,eo(cl((lt-s2)/1.2)))
+    chartframe(g,lt,p,"THEN...")
+    suit(g,g.cx-250*g.u,g.cy+250*g.u,260,CY,ap(lt,0.1))
+    k1=ap(lt,s1)
+    if k1>0:
+        g.box(g.cx-120*g.u,g.cy+80*g.u,520*g.u,150*g.u,40*g.u,WH,0.95*k1)
+        for i in range(3):
+            yy=g.cy+125*g.u+i*30*g.u; ww=(380-60*i)*g.u*cl((lt-s1-0.1*i)/0.4)
+            g.box(g.cx-70*g.u,yy,ww,14*g.u,7*g.u,DK,k1)
+    g.text("FED CHAIR KEVIN WARSH","Anton",60,g.cx,g.cy+470*g.u,GY,ap(lt,0.3))
+    stamp(g,"REVERSED",g.cx+210*g.u,g.cy+330*g.u,460,GOLD,ap(lt,s2,0.3),0.05,100,BG)
+
+@vis('gdswing')
+def _(g,b,lt,d,wt):
+    p=lerp(0.62,1.0,eo(cl((lt-0.1)/2.2)))
+    chartframe(g,lt,p,"BY THE CLOSE")
+    s1=(wt('2') or wt('percent') or 1)-0.3; k1=ap(lt,s1)
+    v=lerp(3726,3832,eo(cl((lt-0.1)/2.2)))
+    g.text(f"${int(v):,}","Anton",170,g.cx,g.cy+150*g.u,GOLD,k1,outline=8)
+    g.text("+2%","Anton",80,g.cx+360*g.u,g.cy+70*g.u,GR,k1)
+    s2=(wt('100') or 3.5)-0.3
+    stamp(g,"$100+ SWING",g.cx,g.cy+285*g.u,620,GOLD,ap(lt,s2,0.3),-0.04,110,BG)
+    s3=(wt('Silver') or 5)-0.3; k3=ap(lt,s3)
+    g.box(g.cx-330*g.u,g.cy+390*g.u,660*g.u,110*g.u,24*g.u,DK,0.95*k3,(0.85,0.88,0.95),5,k3)
+    g.text("SILVER +4%","Anton",70,g.cx,g.cy+470*g.u,(0.85,0.88,0.95),k3)
+
+@vis('gdwhy')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("SO WHY?","Anton",120,g.cx,g.cy-520*g.u,WH,k0)
+    s1=min(0.3,(wt('expected') or 1)-0.3); k1=ap(lt,s1)
+    g.box(g.cx-450*g.u,g.cy-430*g.u,900*g.u,170*g.u,26*g.u,DK,0.95*k1,GY,5,k1)
+    g.text("HIKE = EXPECTED","Anton",90,g.cx,g.cy-315*g.u,GY,k1)
+    s2=(wt('priced') or 2)-0.3
+    stamp(g,"ALREADY PRICED IN",g.cx,g.cy-140*g.u,800,CY,ap(lt,s2,0.3),0.03,92,BG)
+    s3=(wt('surprise') or 3.5)-0.3; k3=ap(lt,s3)
+    g.text("THE SURPRISE:","Anton",80,g.cx,g.cy+50*g.u,YE,k3)
+    s4=(wt('yields') or 4.5)-0.3; k4=ap(lt,s4)
+    x0=g.cx-300*g.u; y0=g.cy+110*g.u
+    downchart(g,x0,y0,600*g.u,200*g.u,eo(cl((lt-s4)/1.0)),RD,10,[(0,0.1),(0.3,0.25),(0.5,0.2),(0.75,0.6),(1,0.85)])
+    g.text("BOND YIELDS FELL","Anton",80,g.cx,g.cy+400*g.u,RD,k4)
+
+@vis('gdsafe')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("PLUS...","Anton",120,g.cx,g.cy-520*g.u,WH,k0)
+    icon(g,'globe',g.cx,g.cy-270*g.u,330,CY,k0)
+    s1=(wt('Middle') or 0.8)-0.3; k1=ap(lt,s1)
+    for i in range(3):
+        r=(120+((lt*120+i*80)%240))*g.u; g.cr.set_source_rgba(*RD,0.6*k1*(1-((lt*120+i*80)%240)/240)); g.cr.set_line_width(5*g.u)
+        g.cr.arc(g.cx+60*g.u,g.cy-300*g.u,r*0.4,0,7); g.cr.stroke()
+    g.text("MIDDLE EAST TENSION","Anton",84,g.cx,g.cy-30*g.u,RD,k1)
+    s2=(wt('buyers') or 2.5)-0.3; k2=ap(lt,s2)
+    for i in range(5):
+        x=g.cx-460*g.u+lerp(0,1,eo(cl((lt-s2-0.1*i)/1.2)))*(260+i*20)*g.u
+        icon(g,'person',x,g.cy+250*g.u,110,WH,k2)
+    goldbar(g,g.cx+300*g.u,g.cy+250*g.u,300,k2,0.0,(lt*0.7)%1)
+    g.text("SAFE HAVEN","Anton",80,g.cx+300*g.u,g.cy+440*g.u,GOLD,ap(lt,s2+0.5))
+
+@vis('gdloop')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("BUT TODAY IN ASIA...","Anton",100,g.cx,g.cy-520*g.u,WH,k0)
+    s1=(wt('3,800') or wt('below') or 1.5)-0.3; k1=ap(lt,s1)
+    goldbar(g,g.cx,g.cy-300*g.u+30*k1*g.u,330,1.0,0.0,(lt*0.6)%1)
+    g.box(g.cx-450*g.u,g.cy-110*g.u,900*g.u,170*g.u,26*g.u,DK,0.95*k1,RD,5,k1)
+    g.text("BACK BELOW $3,800","Anton",88,g.cx,g.cy+5*g.u,RD,k1)
+    s2=(wt('buy') or 3)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-450*g.u,g.cy+130*g.u,430*g.u,170*g.u,28*g.u,DK,0.95*k2,GOLD,6,k2); g.text("BUY THE NEWS","Anton",62,g.cx-235*g.u,g.cy+240*g.u,GOLD,k2)
+    s3=(wt('wait') or 3.8)-0.3; k3=ap(lt,s3)
+    g.box(g.cx+20*g.u,g.cy+130*g.u,430*g.u,170*g.u,28*g.u,DK,0.95*k3,CY,6,k3); g.text("WAIT","Anton",80,g.cx+235*g.u,g.cy+250*g.u,CY,k3)
+    g.text("COMMENT","Anton",70,g.cx,g.cy+420*g.u,GY,ap(lt,(wt('Comment') or 4.5)-0.3))
+
 # ---------------- pipeline
 def load(spec,which):
     sp=importlib.util.spec_from_file_location('s',spec); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return getattr(m,which)
