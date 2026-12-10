@@ -205,3 +205,6 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Engine: added goldbar(), gchart(), chartframe() + gd* visuals. First draft was 56.7 s -> trimmed words to 51.9 s. Keep visuals clear of the caption band (y > cy+500 at 1080 width collides with captions).
 - Uploaded 04:42 UTC, publish 06:00 UTC. Month total 19 uploads (38 Zapier tasks). Daily cap 2/2 for 10 Dec.
 - Views 10 Dec 04:35 UTC: Ep13 Saylor 1218, Ep6 250, Ep16 Musk vs Musk 141, Ep12 140, Ep14 Musk 116, Ep11 101, Ep2 101, Ep10 65, Ep17 Neuralese 63, Ep3 62, Ep7 47, Ep1 40, Ep8 35, Ep15 Bolloré 28, Ep4 27, Ep5 23, Ep18 Huang $1 8, Ep9 6. Nothing near 10K.
+
+## Views check (10 Dec 12:30 UTC, researcher run; daily cap 2/2 reached, nothing made)
+- Ep13 Saylor 1219, Ep6 250, Ep16 Musk vs Musk 152, Ep12 140, Ep14 Musk 118, Ep11 101, Ep2 101, Ep17 Neuralese 83, Ep10 65, Ep3 62, Ep7 47, Ep18 Huang $1 43, Ep1 40, Ep19 Gold 39, Ep8 35, Ep15 Bolloré 28, Ep4 27, Ep5 23, Ep9 6. Nothing near 10K.
