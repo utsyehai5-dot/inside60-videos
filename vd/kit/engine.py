@@ -2925,6 +2925,127 @@ def captions(g,words,lt,keys):
             g.text(w+' ',face,size,x,y,col,al,'l',outline=10 if g.short else 0)
         x+=g.tw(w+' ',face,size)+gap_
 
+# ---------------- Ep18: Nvidia cuts Jensen Huang's salary to $1 (10 Dec 2026)
+def pulse(lt,per=1.0,amt=0.06): return 1.0+amt*max(0,1-(lt%per)/0.25)
+
+@vis('hvhook')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-250*g.u,560*g.u,YE,0.2)
+    g.text("NVIDIA CEO PAY","Anton",110,g.cx,g.cy-510*g.u,WH,1.0,outline=6)
+    g.push(g.cx,g.cy-250*g.u,pulse(lt)); g.text("$1","Anton",360,0,120*g.u,YE,1.0,outline=10); g.pop()
+    g.text("PER YEAR","Anton",90,g.cx,g.cy+20*g.u,WH,1.0,outline=6)
+    suit(g,g.cx-300*g.u,g.cy+250*g.u,260,CY,1.0)
+    s2=(wt('broke') or 4)-0.3; k2=ap(lt,s2,0.3)
+    q=1+0.1*math.sin(lt*6)
+    g.push(g.cx-300*g.u,g.cy+110*g.u,q); g.text("?","Anton",130,0,40*g.u,YE,ap(lt,0.4)); g.pop()
+    stamp(g,"BROKE?",g.cx+170*g.u,g.cy+270*g.u,480,RD,max(k2,0.0),-0.06,110)
+
+@vis('hvquit')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("NEW SEC FILING","Anton",100,g.cx,g.cy-510*g.u,WH,k0)
+    s1=(wt('resigned') or 1)-0.25; k1=ap(lt,s1)
+    out=1-0.75*k1
+    s3=(wt('back') or 5)-0.3; k3=ap(lt,s3)
+    suit(g,g.cx,g.cy-250*g.u,300,mix(CY,GY,k1*(1-k3)),max(0.25,out) if k3<=0 else lerp(out,1,k3))
+    g.box(g.cx-440*g.u,g.cy-40*g.u,880*g.u,150*g.u,26*g.u,DK,0.95*k1,RD,5,k1)
+    g.text("NOV: RESIGNED","Anton",90,g.cx,g.cy+65*g.u,RD,k1)
+    s2=(wt('conduct') or 3)-0.3; g.text("CODE OF CONDUCT VIOLATIONS","Anton",52,g.cx,g.cy+170*g.u,GY,ap(lt,s2))
+    if k3>0:
+        cr=g.cr; cr.set_source_rgba(*GR,k3); cr.set_line_width(10*g.u); cr.move_to(g.cx,g.cy+210*g.u); cr.line_to(g.cx,g.cy+260*g.u); cr.stroke()
+    g.box(g.cx-440*g.u,g.cy+280*g.u,880*g.u,150*g.u,26*g.u,DK,0.95*k3,GR,5,k3)
+    g.text("DAYS LATER: BACK","Anton",90,g.cx,g.cy+385*g.u,GR,k3)
+
+@vis('hvprice')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("THE PRICE","Anton",120,g.cx,g.cy-510*g.u,WH,k0)
+    s1=(wt('189') or 1.2)-0.3; p=eo(cl((lt-s1)/1.2))
+    for i in range(5):
+        x=g.cx+(i-2)*170*g.u; y=g.cy-170*g.u-p*(180+60*i%3)*g.u
+        money_stack(g,x,y,6,GR,k0*(1-0.85*p),140)
+    g.push(g.cx,g.cy-10*g.u,pulse(lt)); g.text("-$189M","Anton",200,0,70*g.u,RD,ap(lt,s1),outline=8); g.pop()
+    g.text("UNVESTED STOCK · GONE","Anton",64,g.cx,g.cy+150*g.u,GY,ap(lt,s1+0.2))
+    s2=(wt('bonus') or 4)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-450*g.u,g.cy+230*g.u,900*g.u,220*g.u,28*g.u,DK,0.95*k2,YE,5,k2)
+    g.text("NO CASH BONUS","Anton",86,g.cx,g.cy+325*g.u,YE,k2); g.text("UNTIL 2028","Anton",86,g.cx,g.cy+425*g.u,WH,ap(lt,(wt('2028') or s2+0.8)-0.3))
+
+@vis('hvexec')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("MEANWHILE...","Anton",110,g.cx,g.cy-510*g.u,WH,k0)
+    s1=(wt('15') or 1.5)-0.4
+    for i in range(4):
+        x=g.cx+(i-1.5)*230*g.u; ki=ap(lt,0.1+0.12*i)
+        suit(g,x,g.cy-250*g.u,200,WH,ki)
+        kk=ap(lt,s1+0.18*i,0.3)
+        if kk>0:
+            g.push(x,g.cy-60*g.u,lerp(1.4,1,kk)); g.box(-100*g.u,-48*g.u,200*g.u,96*g.u,20*g.u,GR,0.95*kk); g.text("$15M","Anton",64,0,24*g.u,BG,kk); g.pop()
+    g.text("EACH · IN STOCK","Anton",80,g.cx,g.cy+110*g.u,GR,ap(lt,s1+0.6))
+    s2=(wt('stay') or 4)-0.3
+    stamp(g,"JUST TO STAY",g.cx,g.cy+320*g.u,700,YE,ap(lt,s2,0.3),-0.05,110,BG)
+
+@vis('hvprofit')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.glow(g.cx,g.cy-150*g.u,560*g.u,GR,0.16)
+    g.text("AND NVIDIA?","Anton",120,g.cx,g.cy-510*g.u,WH,k0)
+    gpu_card(g,g.cx,g.cy-300*g.u,300,GR,k0,math.sin(lt*1.5)*0.04)
+    s1=(wt('65') or 1)-0.3; p=eo(cl((lt-s1)/1.3))
+    g.text(f"${65.3*p:.1f}B","Anton",210,g.cx,g.cy+70*g.u,GR,ap(lt,s1),outline=8)
+    g.text("PROFIT","Anton",90,g.cx,g.cy+190*g.u,WH,ap(lt,s1))
+    s2=(wt('three') or 3)-0.3
+    stamp(g,"IN 3 MONTHS",g.cx,g.cy+370*g.u,640,CY,ap(lt,s2,0.3),0.04,110,BG)
+
+@vis('hvshares')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); s0=(wt('catch') or 0.5)-0.2
+    stamp(g,"THE CATCH",g.cx,g.cy-480*g.u,560,RD,ap(lt,s0,0.3),-0.04,100)
+    p=cl((lt-0.3)/2.2)
+    n=int(80*eo(p))
+    for i in range(n):
+        r,c=divmod(i,10); x=g.cx+(c-4.5)*80*g.u; y=g.cy-300*g.u+r*55*g.u
+        g.box(x-32*g.u,y-20*g.u,64*g.u,40*g.u,8*g.u,CY,0.85)
+    s2=(wt('800') or 3)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-470*g.u,g.cy+170*g.u,940*g.u,260*g.u,30*g.u,DK,0.96*k2,YE,6,k2)
+    g.push(g.cx,g.cy+290*g.u,pulse(lt) if k2>=1 else 1); g.text("~800,000,000","Anton",130,0,10*g.u,YE,k2); g.pop()
+    g.text("NVIDIA SHARES · FAMILY","Anton",56,g.cx,g.cy+400*g.u,WH,k2)
+
+@vis('hvmove')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("SO EVERY TIME...","Anton",110,g.cx,g.cy-510*g.u,WH,k0)
+    s1=(wt('one') or 1)-0.3; k1=ap(lt,s1)
+    g.box(g.cx-400*g.u,g.cy-380*g.u,800*g.u,230*g.u,30*g.u,DK,0.95*k1,CY,6,k1)
+    g.text("STOCK +$1","Anton",130,g.cx,g.cy-215*g.u,CY,k1)
+    tri(g,g.cx,g.cy-60*g.u,90,YE,False,k1)
+    s2=(wt('800') or wt('fortune') or 3)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-470*g.u,g.cy+40*g.u,940*g.u,260*g.u,30*g.u,DK,0.95*k2,GR,6,k2)
+    g.push(g.cx,g.cy+170*g.u,pulse(lt) if k2>=1 else 1); g.text("+$800M","Anton",190,0,65*g.u,GR,k2); g.pop()
+    g.text("FOR THE FAMILY","Anton",70,g.cx,g.cy+400*g.u,WH,ap(lt,s2+0.3))
+
+@vis('hvday')
+def _(g,b,lt,d,wt):
+    cr=g.cr; k0=ap(lt,0); g.text("WEDNESDAY","Anton",120,g.cx,g.cy-510*g.u,WH,k0)
+    x0=g.cx-400*g.u; y0=g.cy-420*g.u; w=800*g.u; h=300*g.u
+    pts=[(0,0.9),(0.15,0.8),(0.3,0.85),(0.45,0.6),(0.6,0.65),(0.75,0.35),(0.9,0.3),(1,0.1)]
+    ex,ey=downchart(g,x0,y0,w,h,eo(cl(lt/1.4)),GR,10,pts)
+    cr.set_source_rgba(*GR,1); cr.arc(ex,ey,13*g.u,0,7); cr.fill()
+    s1=(wt('three') or 1)-0.3; k1=ap(lt,s1)
+    g.text("NVDA +$2.96","Anton",110,g.cx,g.cy+20*g.u,GR,k1,outline=6)
+    s2=(wt('2.4') or wt('roughly') or 3)-0.3; k2=ap(lt,s2)
+    g.push(g.cx,g.cy+210*g.u,pulse(lt) if k2>=1 else 1); g.text("~$2.4B","Anton",200,0,70*g.u,YE,k2,outline=8); g.pop()
+    s3=(wt('day') or 5)-0.4
+    stamp(g,"IN ONE DAY",g.cx,g.cy+420*g.u,600,RD,ap(lt,s3,0.3),-0.04,100)
+
+@vis('hvloop')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.glow(g.cx,g.cy-250*g.u,560*g.u,YE,0.15)
+    t1=eo(cl((lt-0.3)/1.2))
+    a,bb=scale_(g,g.cx,g.cy-150*g.u,640,lerp(0,0.22,t1),k0)
+    g.text("$1","Anton",110,a[0],a[1]-90*g.u,YE,k0,outline=6); g.text("SALARY","Anton",52,a[0],a[1]-25*g.u,YE,k0,outline=4)
+    money_stack(g,bb[0],bb[1]-20*g.u,7,GR,k0,170); g.text("BILLIONS","Anton",60,bb[0],bb[1]+60*g.u,GR,k0)
+    s2=(wt('Punishment') or 2.5)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-450*g.u,g.cy+170*g.u,430*g.u,170*g.u,28*g.u,DK,0.95*k2,RD,6,k2); g.text("PUNISHMENT","Anton",72,g.cx-235*g.u,g.cy+282*g.u,RD,k2)
+    s3=(wt('publicity') or 3.3)-0.3; k3=ap(lt,s3)
+    g.box(g.cx+20*g.u,g.cy+170*g.u,430*g.u,170*g.u,28*g.u,DK,0.95*k3,CY,6,k3); g.text("PUBLICITY","Anton",76,g.cx+235*g.u,g.cy+282*g.u,CY,k3)
+    g.text("COMMENT","Anton",70,g.cx,g.cy+430*g.u,GY,ap(lt,(wt('Comment') or 4)-0.3))
+
 # ---------------- pipeline
 def load(spec,which):
     sp=importlib.util.spec_from_file_location('s',spec); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return getattr(m,which)
@@ -2985,7 +3106,7 @@ def make_frame(beats,T,bg,W,H,short,t,surf=None):
             if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
         return None
     # beat push-in + flash-in
-    WIDE={'nlhook','nlwho','nlwords','nlnums','nlhack','nlcaught','nlban','nlloop','mshook','msoff','msrev','msworth','msprice','mscrash','msvotes','msloop','rhook','rbuild','rboss','rprice','rtotal','rrent','rsplit','repic','rloop','yhook','yfall','ystack','ybreak','ybills','ycash','yshares','ynever','yloop','thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    WIDE={'hvhook','hvquit','hvprice','hvexec','hvprofit','hvshares','hvmove','hvday','hvloop','nlhook','nlwho','nlwords','nlnums','nlhack','nlcaught','nlban','nlloop','mshook','msoff','msrev','msworth','msprice','mscrash','msvotes','msloop','rhook','rbuild','rboss','rprice','rtotal','rrent','rsplit','repic','rloop','yhook','yfall','ystack','ybreak','ybills','ycash','yshares','ynever','yloop','thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
     base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
     sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
     cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
