@@ -189,3 +189,11 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 ## Views check (9 Dec 20:30 UTC, researcher run; daily cap 2/2 reached, nothing made)
 - Ep13 Saylor 1200, Ep6 250, Ep12 140, Ep14 Musk 112, Ep16 Musk vs Musk 107 (18.5 h), Ep11 101, Ep2 100, Ep10 65, Ep3 61, Ep7 47, Ep1 40, Ep8 35, Ep15 Bolloré 28, Ep4 27, Ep17 Neuralese 26 (2.5 h), Ep5 23, Ep9 6. Subs 4. Nothing near 10K.
 - Note: local clone was on a detached HEAD, so `git pull` failed — run `git checkout main` before pulling.
+
+## Production notes (Ep 18, 10 Dec 2026, researcher run 00:30 UTC)
+- Wave: Nvidia 8-K + delayed 10-Q (Wed 9 Dec, 4:41 pm ET): Huang salary cut to $1, $189M unvested forfeited, 4 execs $15M retention each. Dec 9 videos on Nvidia/Huang: 457K, 351K, 254K, 241K, 231K, 205K, 103K. Top Shorts were memes -> money-math gap.
+- Angle: $1 salary vs ~800M family shares (811.5M, Form 4 Sept) -> every $1 stock move = ~$800M; Wed +$2.96 = ~$2.4B. Skipped affair/Trump/indictment angles (not halal-clean, partisan).
+- TOOLING: yt-dlp YouTube search (trend.py) and per-video player pages returned 403 / "no player response" this run. Workaround that WORKS and is FREE: Zapier youtube_make_api_get_request (search?order=viewCount&publishedAfter=..., videos?part=statistics&id=...) -> billingTasksUsed 0. Use it for wave tests and our views check when yt-dlp fails.
+- Engine: added hv* visuals + pulse(). Grid/visual that waits for a late cue word leaves an empty frame at beat start — start something moving at lt≈0.3.
+- 9 beats, ~118 words -> 52.0 s. Uploaded 00:45 UTC, publish 02:00 UTC. Month total 18 uploads (36 Zapier tasks).
+- Views 10 Dec 00:35 UTC (YouTube API): Ep13 Saylor 1217, Ep6 250, Ep12 140, Ep16 Musk vs Musk 130, Ep14 Musk 112, Ep11 101, Ep2 101, Ep10 65, Ep3 61, Ep17 Neuralese 49, Ep7 47, Ep1 40, Ep8 35, Ep15 Bolloré 28, Ep4 27, Ep5 23, Ep9 6. Subs 4. Nothing near 10K.
