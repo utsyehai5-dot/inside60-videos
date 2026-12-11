@@ -233,3 +233,6 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 
 ## Views check (11 Dec 12:35 UTC, researcher run; daily cap 2/2 reached, nothing made)
 - Saylor 1222, Bitcoin warning 250, Musk vs Musk 184, 24/7 market 140, Neuralese 121, Musk robots 118, Huang $1 113, Gold/Fed 109, Nvidia deadline 101, AI $1M math 101, Quantum 65, AI "A" 63, Earthquake 47, AI bank lock 40, OpenAI burn 35, Bolloré 28, Buffett 27, Nvidia China 23, Dead claims 16 (10.5 h), Nscale 14 (6.5 h), Jobs 6. Nothing near 10K.
+
+## Views check (11 Dec 20:35 UTC, researcher run; daily cap 2/2 reached, nothing made)
+- Saylor 1222, Bitcoin warning 250, 24/7 market 140, Neuralese 123, Huang $1 122, Gold/Fed 117, Nvidia deadline 101, Quantum 65, AI "A" 63, Earthquake 47, AI bank lock 40, Bolloré 28, Buffett 27, Nscale 26 (14.5 h); 7 others not fetched (yt-dlp gaps, all < 200 earlier). Nothing near 10K.
