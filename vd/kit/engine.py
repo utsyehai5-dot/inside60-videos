@@ -3212,6 +3212,148 @@ def _(g,b,lt,d,wt):
     g.box(g.cx+20*g.u,g.cy+130*g.u,430*g.u,170*g.u,28*g.u,DK,0.95*k3,CY,6,k3); g.text("WAIT","Anton",80,g.cx+235*g.u,g.cy+250*g.u,CY,k3)
     g.text("COMMENT","Anton",70,g.cx,g.cy+420*g.u,GY,ap(lt,(wt('Comment') or 4.5)-0.3))
 
+# ---------------- Ep20: AI-linked attacks on state unemployment systems, claims for the dead (11 Dec 2026)
+def tomb(g,x,y,sz,col=GY,a=1.0,txt="RIP"):
+    cr=g.cr; s=sz*g.u; cr.new_path()
+    cr.move_to(x-s*0.38,y+s*0.5); cr.line_to(x-s*0.38,y-s*0.12); cr.arc(x,y-s*0.12,s*0.38,math.pi,2*math.pi); cr.line_to(x+s*0.38,y+s*0.5); cr.close_path()
+    cr.set_source_rgba(*DK,0.95*a); cr.fill_preserve(); cr.set_source_rgba(*col,a); cr.set_line_width(s*0.035); cr.stroke()
+    g.text(txt,"Anton",sz*0.26,x,y+s*0.05,col,a)
+    g.box(x-s*0.5,y+s*0.48,s,s*0.06,s*0.02,col,0.6*a)
+def form(g,x,y,w,h,rows,a=1.0,col=CY,title="CLAIM FORM",hl=-1,hk=0.0):
+    g.box(x-w/2,y-h/2,w,h,22*g.u,DK,0.96*a,col,5,a)
+    g.box(x-w/2,y-h/2,w,90*g.u,22*g.u,col,0.95*a); g.text(title,"Anton",56,x,y-h/2+68*g.u,BG,a)
+    rh=(h-130*g.u)/max(1,len(rows))
+    for i,(lab,val) in enumerate(rows):
+        yy=y-h/2+120*g.u+i*rh
+        g.text(lab,"Anton",40,x-w/2+40*g.u,yy+46*g.u,GY,a,'l')
+        fc=RD if i==hl else WH
+        g.box(x-w/2+300*g.u,yy+4*g.u,w-340*g.u,62*g.u,12*g.u,BG2,0.95*a,fc if i==hl else GY,3,a*(1 if i==hl else 0.5))
+        g.text(val,"DejaVu Sans Mono",36,x-w/2+320*g.u,yy+48*g.u,fc,a,'l')
+
+@vis('uhook')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-200*g.u,600*g.u,RD,0.18)
+    g.text("UNEMPLOYMENT CLAIMS","Anton",96,g.cx,g.cy-520*g.u,WH,1.0,outline=6)
+    form(g,g.cx-170*g.u,g.cy-170*g.u,560*g.u,420*g.u,[("NAME","J. DOE"),("STATUS","DECEASED"),("PAY TO","*******")],1.0,CY,"CLAIM FORM",1,1)
+    tomb(g,g.cx+300*g.u,g.cy-60*g.u+8*math.sin(lt*3)*g.u,300,GY,1.0)
+    s1=0.0
+    stamp(g,"FILED BY THE DEAD?",g.cx,g.cy+230*g.u,880,RD,ap(lt,s1,0.3),-0.05,96)
+    s2=(wt('17') or 2.5)-0.3; k2=ap(lt,s2)
+    g.push(g.cx,g.cy+400*g.u,pulse(lt) if k2>=1 else 1); g.text("17 STATES","Anton",110,0,40*g.u,YE,k2,outline=6); g.pop()
+
+ST=[str(i+1) for i in range(17)]
+@vis('umap')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("AI-LINKED ATTACKS","Anton",110,g.cx,g.cy-520*g.u,WH,k0)
+    p=cl((lt-0.2)/2.6); s2=(wt('seven') or 5)-0.3; k2=ap(lt,s2)
+    for i,n in enumerate(ST):
+        r,c=divmod(i,5); x=g.cx+(c-2)*190*g.u; y=g.cy-340*g.u+r*130*g.u
+        on=cl(p*17-i); col=mix(GY,RD,on)
+        g.box(x-80*g.u,y-50*g.u,160*g.u,100*g.u,18*g.u,DK,0.95,col,4,0.5+0.5*on)
+        off=k2>0 and i in (0,3,5,8,10,13,16)
+        if off: g.box(x-80*g.u,y-50*g.u,160*g.u,100*g.u,18*g.u,YE,0.95*k2)
+        g.text("OFF" if off and k2>0.5 else n,"Anton",54,x,y+20*g.u,BG if off and k2>0.5 else col,0.6+0.4*on)
+    cnt=int(round(17*eo(p)))
+    g.text(f"{cnt} STATES","Anton",100,g.cx,g.cy+250*g.u,RD,ap(lt,0.3),outline=6)
+    g.box(g.cx-430*g.u,g.cy+300*g.u,860*g.u,150*g.u,26*g.u,DK,0.95*k2,YE,5,k2)
+    g.text("7+ SITES OFFLINE","Anton",86,g.cx,g.cy+405*g.u,YE,k2)
+
+@vis('udead')
+def _(g,b,lt,d,wt):
+    cr=g.cr; k0=ap(lt,0); g.text("STRANGE THING #1","Anton",110,g.cx,g.cy-520*g.u,WH,k0)
+    x0=g.cx-400*g.u; y0=g.cy-430*g.u; w=800*g.u; h=330*g.u
+    g.box(x0-30*g.u,y0-30*g.u,w+60*g.u,h+60*g.u,24*g.u,DK,0.8*k0,GY,3,0.4*k0)
+    pts=[(0,0.85),(0.15,0.82),(0.3,0.86),(0.45,0.8),(0.6,0.84),(0.7,0.78),(0.8,0.3),(0.9,0.12),(1,0.05)]
+    s1=(wt('spike') or 1.5)-0.6
+    ex,ey=downchart(g,x0,y0,w,h,lerp(0.6,1,eo(cl((lt-s1)/0.9))) if lt>s1 else 0.6*eo(cl(lt/0.6)),RD,10,pts)
+    cr.set_source_rgba(*RD,1); cr.arc(ex,ey,14*g.u,0,7); cr.fill()
+    g.text("CLAIMS","Anton",44,x0,y0+h+20*g.u,GY,k0,'l')
+    s2=(wt('died') or 4)-0.35; k2=ap(lt,s2)
+    tomb(g,g.cx-250*g.u,g.cy+250*g.u-60*(1-k2)*g.u,250,GY,k2)
+    g.text("FILED FOR","Anton",70,g.cx+170*g.u,g.cy+200*g.u,WH,k2); g.text("THE DEAD","Anton",110,g.cx+170*g.u,g.cy+320*g.u,RD,k2,outline=6)
+
+def mailbox(g,x,y,sz,a=1.0,n=0):
+    cr=g.cr; s=sz*g.u
+    g.box(x-s*0.06,y,s*0.12,s*0.6,s*0.02,GY,a)
+    g.box(x-s*0.4,y-s*0.35,s*0.8,s*0.4,s*0.18,CY,a)
+    for i in range(n):
+        g.push(x-s*0.2+i*s*0.07,y-s*0.42-i*s*0.03,1,-0.3+0.15*i); g.box(-s*0.18,-s*0.1,s*0.36,s*0.2,s*0.02,WH,a); g.pop()
+@vis('uwhy')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("WHY THE DEAD?","Anton",120,g.cx,g.cy-520*g.u,WH,k0)
+    s1=(wt('checks') or 1.5)-0.3; k1=ap(lt,s1)
+    n=int(cl((lt-0.2)/2.0)*7)
+    mailbox(g,g.cx-220*g.u,g.cy-220*g.u,340,k0,n)
+    tomb(g,g.cx+240*g.u,g.cy-170*g.u,260,GY,k0)
+    g.box(g.cx-450*g.u,g.cy+60*g.u,900*g.u,160*g.u,26*g.u,DK,0.95*k1,CY,5,k1); g.text("NEVER CHECKS MAIL","Anton",80,g.cx,g.cy+170*g.u,CY,k1)
+    s2=(wt('complains') or 3)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-450*g.u,g.cy+260*g.u,900*g.u,160*g.u,26*g.u,DK,0.95*k2,RD,5,k2); g.text("NEVER COMPLAINS","Anton",80,g.cx,g.cy+370*g.u,RD,k2)
+
+@vis('uswap')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("STRANGE THING #2","Anton",110,g.cx,g.cy-520*g.u,WH,k0)
+    s1=(wt('changed') or 3)-0.4; k1=ap(lt,s1,0.25)
+    em="you@mail.com" if lt<s1 else gib(3,lt,12) if lt<s1+0.5 else "x7@temp.io"
+    bk="**** 4821" if lt<s1 else gib(9,lt,9) if lt<s1+0.5 else "**** 0666"
+    form(g,g.cx,g.cy-250*g.u,880*g.u,360*g.u,[("NAME","REAL CLAIMANT"),("EMAIL",em),("BANK",bk)],k0,CY,"YOUR ACCOUNT",2 if k1>0 else -1)
+    s2=(wt('lands') or wt('payment') or 5)-0.3; p=eo(cl((lt-s2)/1.0))
+    kp=ap(lt,0.3); ks=ap(lt,s1)
+    icon(g,'person',g.cx-330*g.u,g.cy+250*g.u,170,CY,kp)
+    g.text("YOU","Anton",56,g.cx-330*g.u,g.cy+390*g.u,CY,kp)
+    icon(g,'person',g.cx+330*g.u,g.cy+250*g.u,170,RD,ks)
+    g.text("SCAMMER","Anton",56,g.cx+330*g.u,g.cy+390*g.u,RD,ks)
+    if lt>s2-0.4: money_stack(g,lerp(g.cx-330*g.u,g.cx+200*g.u,p),g.cy+150*g.u-math.sin(p*math.pi)*90*g.u,4,GR,1.0,120)
+    stamp(g,"REDIRECTED",g.cx,g.cy+70*g.u,560,RD,ap(lt,s2+0.9,0.3),-0.05,80)
+
+@vis('uai')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("WHY AI?","Anton",130,g.cx,g.cy-520*g.u,WH,k0)
+    robot(g,g.cx-300*g.u,g.cy-210*g.u,320,CY,k0,lt,1.0)
+    n=int(lt*7)
+    for i in range(min(n,9)):
+        g.push(g.cx+200*g.u+((i*37)%5-2)*14*g.u,g.cy-110*g.u-i*26*g.u,1,(((i*53)%7)-3)*0.04)
+        g.box(-140*g.u,-90*g.u,280*g.u,180*g.u,14*g.u,DK,0.97,WH,3,0.8); g.box(-140*g.u,-90*g.u,280*g.u,40*g.u,14*g.u,CY,0.9)
+        for j in range(3): g.box(-110*g.u,-25*g.u+j*38*g.u,200*g.u,14*g.u,7*g.u,GY,0.8)
+        g.pop()
+    s1=(wt('nonstop') or 1.5)-0.3
+    g.text("FORMS · NONSTOP","Anton",80,g.cx,g.cy+70*g.u,YE,ap(lt,s1),outline=6)
+    s2=(wt('block') or 5)-0.4; k2=ap(lt,s2)
+    g.box(g.cx-450*g.u,g.cy+140*g.u,900*g.u,290*g.u,28*g.u,DK,0.95*k2,RD,6,k2)
+    g.text("\"BLOCK AI AGENTS\"","Anton",96,g.cx,g.cy+270*g.u,RD,k2)
+    g.text("- FRAUD EXPERT, LEXISNEXIS RISK","Anton",44,g.cx,g.cy+370*g.u,GY,k2)
+
+@vis('ucovid')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.glow(g.cx,g.cy-200*g.u,560*g.u,GR,0.15)
+    g.text("THE PRIZE","Anton",130,g.cx,g.cy-520*g.u,WH,k0)
+    s0=(wt('COVID') or 1.2)-0.3; k0b=ap(lt,s0)
+    g.text("COVID-ERA UNEMPLOYMENT FRAUD","Anton",58,g.cx,g.cy-400*g.u,GY,k0b)
+    for i in range(6): money_stack(g,g.cx+(i-2.5)*160*g.u,g.cy-210*g.u-(i%2)*30*g.u,5+i%3,GR,k0b,130)
+    s2=(wt('135') or 3.5)-0.5; p2=eo(cl((lt-s2)/1.0))
+    g.text("UP TO","Anton",80,g.cx,g.cy-90*g.u,WH,ap(lt,s2-0.3))
+    g.push(g.cx,g.cy+60*g.u,pulse(lt) if p2>=1 else 1); g.text(f"${int(135*p2)}B","Anton",210,0,80*g.u,RD,ap(lt,s2),outline=8); g.pop()
+    g.text("GAO ESTIMATE: $100B-$135B","Anton",58,g.cx,g.cy+210*g.u,GY,ap(lt,s2+0.4))
+    stamp(g,"STOLEN",g.cx,g.cy+360*g.u,460,RD,ap(lt,s2+0.7,0.3),-0.05,100)
+
+@vis('uprobe')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("NOW","Anton",130,g.cx,g.cy-520*g.u,WH,k0)
+    doc(g,g.cx,g.cy-170*g.u,460,WH,k0,"LABOR DEPT",0.03*math.sin(lt*1.5),6)
+    s1=(wt('criminal') or 1.5)-0.3
+    stamp(g,"CRIMINAL",g.cx,g.cy+20*g.u,620,RD,ap(lt,s1,0.3),-0.07,130)
+    g.text("INVESTIGATION OPEN","Anton",88,g.cx,g.cy+230*g.u,YE,ap(lt,s1+0.4),outline=6)
+    g.text("INSPECTOR GENERAL","Anton",56,g.cx,g.cy+330*g.u,GY,ap(lt,s1+0.6))
+
+@vis('uloop')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("YOUR MOVE","Anton",130,g.cx,g.cy-520*g.u,WH,k0)
+    form(g,g.cx,g.cy-250*g.u,860*g.u,300*g.u,[("EMAIL","you@mail.com"),("BANK","**** 4821")],k0,GR,"CHECK TODAY",1 if int(lt*2)%2 else -1)
+    s2=(wt('catch') or 3)-0.3; k2=ap(lt,s2)
+    g.text("WOULD YOUR STATE CATCH IT?","Anton",66,g.cx,g.cy+20*g.u,WH,k2,outline=5)
+    g.box(g.cx-450*g.u,g.cy+80*g.u,430*g.u,170*g.u,28*g.u,DK,0.95*k2,GR,6,k2); g.text("YES","Anton",90,g.cx-235*g.u,g.cy+200*g.u,GR,k2)
+    g.box(g.cx+20*g.u,g.cy+80*g.u,430*g.u,170*g.u,28*g.u,DK,0.95*k2,RD,6,k2); g.text("NO","Anton",90,g.cx+235*g.u,g.cy+200*g.u,RD,k2)
+    g.text("COMMENT","Anton",70,g.cx,g.cy+360*g.u,GY,ap(lt,(wt('Comment') or 4.5)-0.3))
+
 # ---------------- pipeline
 def load(spec,which):
     sp=importlib.util.spec_from_file_location('s',spec); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return getattr(m,which)
@@ -3272,7 +3414,7 @@ def make_frame(beats,T,bg,W,H,short,t,surf=None):
             if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
         return None
     # beat push-in + flash-in
-    WIDE={'hvhook','hvquit','hvprice','hvexec','hvprofit','hvshares','hvmove','hvday','hvloop','nlhook','nlwho','nlwords','nlnums','nlhack','nlcaught','nlban','nlloop','mshook','msoff','msrev','msworth','msprice','mscrash','msvotes','msloop','rhook','rbuild','rboss','rprice','rtotal','rrent','rsplit','repic','rloop','yhook','yfall','ystack','ybreak','ybills','ycash','yshares','ynever','yloop','thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    WIDE={'uhook','umap','udead','uwhy','uswap','uai','ucovid','uprobe','uloop','hvhook','hvquit','hvprice','hvexec','hvprofit','hvshares','hvmove','hvday','hvloop','nlhook','nlwho','nlwords','nlnums','nlhack','nlcaught','nlban','nlloop','mshook','msoff','msrev','msworth','msprice','mscrash','msvotes','msloop','rhook','rbuild','rboss','rprice','rtotal','rrent','rsplit','repic','rloop','yhook','yfall','ystack','ybreak','ybills','ycash','yshares','ynever','yloop','thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
     base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
     sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
     cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
