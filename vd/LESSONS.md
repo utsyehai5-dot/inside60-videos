@@ -227,3 +227,6 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Engine: added dcenter(), crane(), bigmoney() + ns* visuals. Anton lacks ≈ too (used words). Crane jib must point left when the crane sits on the right (it went off-frame). First draft 58.2 s -> trimmed to 54.1 s.
 - Uploaded 04:39 UTC, publish 06:00 UTC. Month total 21 uploads (42 Zapier tasks). Daily cap 2/2 for 11 Dec.
 - Views 11 Dec 04:35 UTC (YouTube API): Saylor 1222, Bitcoin warning 250, Musk vs Musk 184, 24/7 market 140, Musk robots 118, Neuralese 114, Huang $1 104, Nvidia deadline 101, AI $1M math 101, Gold/Fed 91, Quantum 65, AI "A" 63, Earthquake 47, AI bank lock 40, OpenAI burn 35, Bolloré 28, Buffett 27, Nvidia China 23, Jobs 6, Dead claims 4 (2.5 h). Nothing near 10K.
+
+## Views check (11 Dec 08:35 UTC, researcher run; daily cap 2/2 reached, nothing made)
+- Saylor 1222, Bitcoin warning 250, Musk vs Musk 184, 24/7 market 140, Neuralese 121, Musk robots 118, Huang $1 108, Gold/Fed 107, Nvidia deadline 101, AI $1M math 101, Quantum 65, AI "A" 63, Earthquake 47, AI bank lock 40, OpenAI burn 35, Bolloré 28, Buffett 27, Nvidia China 23, Nscale 11 (2.5 h), Dead claims 9 (6.5 h), Jobs 6. Nothing near 10K.
