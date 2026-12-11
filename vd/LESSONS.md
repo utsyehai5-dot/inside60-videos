@@ -220,3 +220,10 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Uploaded 00:40 UTC, publish 02:00 UTC. Month total 20 uploads (40 Zapier tasks). Daily 1/2 for 11 Dec.
 - Views 11 Dec 00:30 UTC: Saylor 1222, Bitcoin warning 250, Musk vs Musk 173, 24/7 market 140, Musk robots 118, Neuralese 108, Nvidia deadline 101, AI $1M math 101, Huang $1 91, Gold/Fed 71, Quantum 65, AI "A" 63, Earthquake 47, AI bank lock 40, OpenAI burn 35, Bolloré 28, Buffett 27, Nvidia China 23, Jobs 6. Nothing near 10K.
 - Skipped: "bank failure" (Fox Business 1.1M) = United Fidelity failed 27 Nov (old) + interest-bank topic. Terence Tao/Claude proof (Daily Show 492K, 10 Dec) = core story 6 Dec (old) and AI-math did 101 views before.
+
+## Production notes (Ep 21, 11 Dec 2026, researcher run 04:30 UTC)
+- Wave: Dow -1,586.58 (-3.1%) Thu 10 Dec on CPI 3.7% + Fed hike + AI financing fears. 100K+: MS NOW "Dow PLUNGES on A.I." 197K, CNBC "Stocks sharply lower following CPI" 179K, MS NOW live 147K, Markus Koch (Nscale) 103K. No strong Shorts on it.
+- Angle: Nscale (Nvidia-backed) "managed ramp-down" of 8-GW Monarch site in West Virginia for Anthropic (up to $45B); H1 2026 loss $1.02B on $140.6M revenue (>$7 lost per $1), $8B+ debt; "a $45B promise is not $45B in the bank". Facts: TechCrunch, Quartz, The Register, AP.
+- Engine: added dcenter(), crane(), bigmoney() + ns* visuals. Anton lacks ≈ too (used words). Crane jib must point left when the crane sits on the right (it went off-frame). First draft 58.2 s -> trimmed to 54.1 s.
+- Uploaded 04:39 UTC, publish 06:00 UTC. Month total 21 uploads (42 Zapier tasks). Daily cap 2/2 for 11 Dec.
+- Views 11 Dec 04:35 UTC (YouTube API): Saylor 1222, Bitcoin warning 250, Musk vs Musk 184, 24/7 market 140, Musk robots 118, Neuralese 114, Huang $1 104, Nvidia deadline 101, AI $1M math 101, Gold/Fed 91, Quantum 65, AI "A" 63, Earthquake 47, AI bank lock 40, OpenAI burn 35, Bolloré 28, Buffett 27, Nvidia China 23, Jobs 6, Dead claims 4 (2.5 h). Nothing near 10K.

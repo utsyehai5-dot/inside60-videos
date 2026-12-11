@@ -633,7 +633,7 @@
  {
   "slug": "ep021-nscale-pause",
   "kind": "short",
-  "status": "ready",
+  "status": "done",
   "publish_at": "2026-12-11T06:00:00Z",
   "topic": "Nscale (Nvidia-backed) begins 'managed ramp-down' of its 8-GW Monarch AI data center in West Virginia meant for Anthropic (up to $45B), Thu 10 Dec 2026; H1 2026 net loss $1.02B on $140.6M revenue, $8B+ debt; same day Dow -1,586 (3.1%), ~95% of S&P 500 stocks down",
   "title": "A $45 Billion AI Data Center Just Stopped 🏗️ #shorts",
@@ -651,6 +651,9 @@
    "competition": 8,
    "loop": 8
   },
-  "note": "researcher wave: Dow -1,586 on 10 Dec (inflation + AI financing fears). 100K+ in 48 h: MS NOW 'Dow PLUNGES on A.I.' 197K, CNBC 'Stocks sharply lower following CPI' 179K, MS NOW live 147K, Markus Koch 'Nscale funding issues' 103K. Top videos = news/live; our angle = Nscale money math (lost $7 per $1, borrowed build, promise != cash)."
+  "note": "researcher wave: Dow -1,586 on 10 Dec (inflation + AI financing fears). 100K+ in 48 h: MS NOW 'Dow PLUNGES on A.I.' 197K, CNBC 'Stocks sharply lower following CPI' 179K, MS NOW live 147K, Markus Koch 'Nscale funding issues' 103K. Top videos = news/live; our angle = Nscale money math (lost $7 per $1, borrowed build, promise != cash). publicStatsViewable came back true again.",
+  "video_id": "1Kt7gUnX7T4",
+  "uploaded_on": "2026-12-11",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/572e0a78dd98207cc4c5b7f6ab8f53d5ba989f61/vd/up/ep021-nscale-pause-short.mp4"
  }
 ]
