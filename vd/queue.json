@@ -604,5 +604,30 @@
   "video_id": "dDFH6uffAsA",
   "uploaded_on": "2026-12-10",
   "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/6433e11b74193c5a7d4f5a277ab2f5f57a912423/vd/up/ep019-gold-fed-short.mp4"
+ },
+ {
+  "slug": "ep020-dead-claims",
+  "kind": "short",
+  "status": "done",
+  "publish_at": "2026-12-11T02:00:00Z",
+  "topic": "AI-linked attacks on unemployment systems in 17+ states (began Fri 4 Dec 2026, reported 9-10 Dec): spike in claims filed for deceased people, changed email/bank details, 7+ portals offline; Labor Dept OIG criminal probe; GAO pandemic UI fraud $100-135B",
+  "title": "Hackers Are Filing Jobless Claims for the Dead 🪦 #shorts",
+  "tags": "AI cyberattack,unemployment,unemployment fraud,hackers,AI agents,identity theft,cybersecurity,fraud,news,shorts",
+  "score": {
+   "hook": 8,
+   "topic": 8,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 8,
+   "title": 8,
+   "cover": 8,
+   "competition": 8,
+   "loop": 8
+  },
+  "note": "researcher wave: CNN 'AI attacks hit 17 state websites' 450K (10 Dec), BBC 'Cyber attacks are exploding' 275K (9 Dec), Aaron Parnas Short 75K, TODAY 61K. Top videos = news clips; our angle = why claims for the dead + bank-detail swaps (money mechanics). publicStatsViewable came back true again.",
+  "video_id": "rFXPqdBj7r0",
+  "uploaded_on": "2026-12-11",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/593d716c1690f0fe7501f90d5daa2b5e00e1244b/vd/up/ep020-dead-claims-short.mp4"
  }
 ]

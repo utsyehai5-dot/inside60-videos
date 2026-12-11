@@ -212,3 +212,11 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 ## Views check (10 Dec 20:30 UTC, researcher run; daily cap 2/2 reached, nothing made)
 - Saylor 1222, Bitcoin warning 250, Musk vs Musk 173, 24/7 market 140, Musk robots 118, Neuralese 105, Nvidia deadline 101, AI $1M math 101, Huang $1 73, Gold/Fed 68 (14.5 h), Quantum 65, AI "A" 62, Earthquake 47, AI bank lock 40, OpenAI burn 35, Bolloré 28, Buffett 27, Nvidia China 23, Jobs 6. Nothing near 10K.
 - yt-dlp channel listing still gives view_count None; Zapier videos?part=statistics works (0 tasks).
+
+## Production notes (Ep 20, 11 Dec 2026, researcher run 00:30 UTC)
+- Wave: AI-linked attacks on state unemployment systems (began Fri 4 Dec; AP broke it Wed 9 Dec). 100K+ in 48 h: CNN 450K (10 Dec), BBC "Cyber attacks are exploding" 275K (9 Dec); Aaron Parnas Short 75K, TODAY 61K. The Lesson from Ep17 held: a single 450K CNN clip + a broad cyber wave = enough.
+- Angle: why claims for the DEAD (nobody checks mail or complains) + bank/email swaps redirect payments; GAO pandemic UI fraud $100-135B as the prize; Labor Dept OIG criminal probe. AP named 9 states with sites down but said not all are confirmed linked -> showed numbered tiles, not state names.
+- Engine: added tomb(), form(), mailbox() + u* visuals. First draft 56.5 s -> trimmed to 54.2 s. Zapier youtube_upload_video direct tool rejects tags as a string and has no connection_id -> use execute_zapier_write_action (YouTubeV4CLIAPI / upload_video / youtube_upload_video) with connection_id and tags as a list.
+- Uploaded 00:40 UTC, publish 02:00 UTC. Month total 20 uploads (40 Zapier tasks). Daily 1/2 for 11 Dec.
+- Views 11 Dec 00:30 UTC: Saylor 1222, Bitcoin warning 250, Musk vs Musk 173, 24/7 market 140, Musk robots 118, Neuralese 108, Nvidia deadline 101, AI $1M math 101, Huang $1 91, Gold/Fed 71, Quantum 65, AI "A" 63, Earthquake 47, AI bank lock 40, OpenAI burn 35, Bolloré 28, Buffett 27, Nvidia China 23, Jobs 6. Nothing near 10K.
+- Skipped: "bank failure" (Fox Business 1.1M) = United Fidelity failed 27 Nov (old) + interest-bank topic. Terence Tao/Claude proof (Daily Show 492K, 10 Dec) = core story 6 Dec (old) and AI-math did 101 views before.
