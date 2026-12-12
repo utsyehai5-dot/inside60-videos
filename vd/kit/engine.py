@@ -3506,6 +3506,159 @@ def _(g,b,lt,d,wt):
     g.box(g.cx+20*g.u,g.cy+20*g.u,430*g.u,170*g.u,28*g.u,DK,0.95*k3,RD,6,k3); g.text("FIRST CRACK","Anton",70,g.cx+235*g.u,g.cy+135*g.u,RD,k3)
     g.text("COMMENT","Anton",70,g.cx,g.cy+320*g.u,GY,ap(lt,(wt('Comment') or 4.5)-0.3))
 
+# ---------------- Ep22: passport leaks — six countries' border systems (Zveare, Black Hat Europe 10 Dec) + Changi 1.7M (12 Dec 2026)
+NAVY=(0.10,0.16,0.36)
+def passport(g,x,y,sz,a=1.0,rot=0.0,col=NAVY,name=None,open_=0.0):
+    s=sz*g.u; g.push(x,y,1.0,rot)
+    g.box(-s*0.36,-s*0.5,s*0.72,s,s*0.05,col,a,YE,3,0.8*a)
+    g.text("PASSPORT","Anton",sz*0.11,0,-s*0.3,YE,a)
+    icon(g,'globe',0,s*0.02,sz*0.38,YE,a)
+    g.box(-s*0.12,s*0.3,s*0.24,s*0.08,s*0.02,YE,0.6*a)
+    if name: g.text(name,"Anton",sz*0.08,0,s*0.47-s*0.03,WH,a*0.9)
+    g.pop()
+def datapage(g,x,y,w,h,a=1.0,name="GATES, WILLIAM",blur=1.0,t=0.0):
+    g.box(x-w/2,y-h/2,w,h,20*g.u,(0.93,0.95,0.98),0.97*a,CY,4,a)
+    g.box(x-w/2+30*g.u,y-h/2+40*g.u,w*0.26,h*0.62,12*g.u,GY,0.55*a)
+    icon(g,'person',x-w/2+30*g.u+w*0.13,y-h/2+40*g.u+h*0.34,w*0.2,(0.45,0.5,0.6),a)
+    tx=x-w/2+w*0.34
+    g.text("NAME","Anton",30,tx,y-h/2+70*g.u,(0.4,0.45,0.55),a,'l')
+    g.text(name,"Anton",50,tx,y-h/2+125*g.u,BG,a,'l')
+    for i in range(3):
+        yy=y-h/2+170*g.u+i*62*g.u
+        g.text(("NO.","BORN","EXPIRES")[i],"Anton",28,tx,yy+22*g.u,(0.4,0.45,0.55),a,'l')
+        g.box(tx+130*g.u,yy,w*0.36,32*g.u,10*g.u,BG,0.8*a*blur)
+    cr=g.cr
+    for i in range(2):
+        yy=y+h/2-80*g.u+i*38*g.u
+        g.font("DejaVu Sans Mono",26); cr.set_source_rgba(*BG,0.75*a); cr.move_to(x-w/2+30*g.u,yy); cr.show_text(("P<USA" if i==0 else "")+"<"*28); cr.new_path()
+
+@vis('pphook')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-200*g.u,620*g.u,RD,0.18)
+    g.text("PASSPORTS LEAKED","Anton",110,g.cx,g.cy-520*g.u,WH,1.0,outline=6)
+    datapage(g,g.cx,g.cy-250*g.u,860*g.u,400*g.u,1.0,"GATES, WILLIAM")
+    stamp(g,"LEAKED",g.cx+220*g.u,g.cy-120*g.u,420,RD,1.0,-0.12,110)
+    k2=1.0
+    g.push(g.cx,g.cy+95*g.u,pulse(lt) if lt>(wt('Altman') or 2.2)-0.3 else 1)
+    g.box(-430*g.u,-65*g.u,860*g.u,130*g.u,24*g.u,DK,0.95*k2,YE,5,k2)
+    g.text("+ SAM ALTMAN & MORE","Anton",72,0,27*g.u,YE,k2); g.pop()
+    s3=(wt('American') or 4)-0.35; k3=1.0 if lt<0.05 else max(0.0,ap(lt,s3)) if lt>s3 else 0.35
+    g.box(g.cx-430*g.u,g.cy+200*g.u,860*g.u,150*g.u,24*g.u,DK,0.95*k3,CY,5,k3)
+    g.text("US SYSTEMS: NOT HACKED","Anton",72,g.cx,g.cy+300*g.u,CY,k3)
+
+CTRY=["NIGERIA","GHANA","ETHIOPIA","ZAMBIA","SRI LANKA","FIJI"]
+@vis('ppsix')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("1 RESEARCHER","Anton",120,g.cx,g.cy-520*g.u,WH,k0)
+    laptop(g,g.cx,g.cy-330*g.u,300,CY,k0)
+    g.text(gib(5,lt,10),"DejaVu Sans Mono",34,g.cx,g.cy-345*g.u,GR,k0)
+    s1=(wt('six') or 1.8)-0.3
+    g.text("6 COUNTRIES' BORDER SYSTEMS","Anton",62,g.cx,g.cy-140*g.u,YE,ap(lt,s1))
+    for i,c in enumerate(CTRY):
+        st=s1+0.1+0.3*i; k=ap(lt,st,0.3)
+        r,cc=divmod(i,2); x=g.cx+(cc-0.5)*440*g.u; y=g.cy-40*g.u+r*150*g.u
+        g.push(x,y+60*g.u,lerp(1.3,1,k)); g.box(-200*g.u,-55*g.u,400*g.u,110*g.u,20*g.u,DK,0.95*k,RD,5,k)
+        padlock(g,-140*g.u,8*g.u,60,open_=k,col=RD,a=k); g.text(c,"Anton",58,30*g.u,22*g.u,WH,k); g.pop()
+
+@vis('ppwhy')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("WHY WAS IT THERE?","Anton",110,g.cx,g.cy-520*g.u,WH,k0)
+    passport(g,g.cx,g.cy-250*g.u,360,k0,-0.06)
+    s1=(wt('copy') or 2.0)-0.3; p=eo(cl((lt-s1)/1.2))
+    for i,lab in enumerate(("VISA FORM","ARRIVAL RECORD","BORDER DATABASE")):
+        k=ap(lt,s1+0.3*i,0.35); x=g.cx+(i-1)*330*g.u; y=g.cy+60*g.u+70*(1-k)*g.u
+        doc(g,x,y,240,CY if i<2 else YE,k,"COPY",(i-1)*0.06,4)
+        g.text(lab,"Anton",40,x,y+160*g.u,WH,k)
+    s2=(wt('visit') or wt('every') or 3.5)-0.3
+    g.text("EVERY TRIP = A COPY","Anton",80,g.cx,g.cy+400*g.u,YE,ap(lt,s2),outline=6)
+
+@vis('ppsearch')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("ZAMBIA","Anton",130,g.cx,g.cy-520*g.u,WH,k0,outline=6)
+    g.box(g.cx-430*g.u,g.cy-420*g.u,860*g.u,130*g.u,65*g.u,DK,0.95*k0,CY,5,k0)
+    s1=(wt('name') or 1.4)-0.4; nm="JOHN"; n=int(cl((lt-s1)/0.6)*len(nm))
+    g.text(nm[:n]+("|" if int(lt*3)%2 else ""),"DejaVu Sans Mono",58,g.cx-370*g.u,g.cy-335*g.u,WH,k0,'l')
+    g.text("SEARCH","Anton",44,g.cx+360*g.u,g.cy-338*g.u,CY,k0,'r')
+    g.text("NO LOGIN. NO PASSWORD.","Anton",60,g.cx,g.cy-200*g.u,RD,ap(lt,0.5))
+    s2=(wt('passport') or 3)-0.4
+    for i in range(3):
+        k=ap(lt,s2+0.25*i,0.35); y=g.cy-110*g.u+i*170*g.u
+        g.box(g.cx-430*g.u,y,860*g.u,145*g.u,20*g.u,DK,0.95*k,GY,3,0.6*k)
+        g.box(g.cx-410*g.u,y+18*g.u,90*g.u,110*g.u,10*g.u,GY,0.6*k); icon(g,'person',g.cx-365*g.u,y+78*g.u,70,DK,k)
+        g.text(["JOHN M****","JOHN K****","JOHN B****"][i],"Anton",50,g.cx-290*g.u,y+65*g.u,WH,k,'l')
+        g.text("PASSPORT NO. ********","DejaVu Sans Mono",30,g.cx-290*g.u,y+115*g.u,YE,k,'l')
+
+@vis('ppvisa')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("HE COULD...","Anton",120,g.cx,g.cy-520*g.u,WH,k0)
+    s1=(wt('Ethiopia') or 0.3)-0.3; k1=ap(lt,s1)
+    g.box(g.cx-440*g.u,g.cy-420*g.u,880*g.u,330*g.u,26*g.u,DK,0.95*k1,YE,5,k1)
+    g.text("ETHIOPIA","Anton",60,g.cx,g.cy-345*g.u,GY,k1)
+    s1b=(wt('fees') or 2)-0.4; ff=eo(cl((lt-s1b)/0.8))
+    fee=("$"+''.join(random.Random(int(lt*8)).choice("0123456789") for _ in range(3))) if (lt>s1b and ff<1) else ("ANY PRICE" if ff>=1 else "$ ???")
+    g.text("CHANGE VISA FEES","Anton",56,g.cx-200*g.u,g.cy-200*g.u,WH,k1)
+    g.text(fee,"Anton",88,g.cx+240*g.u,g.cy-180*g.u,YE if ff<1 else RD,k1,outline=6)
+    s2=(wt('Nigeria') or 3)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-440*g.u,g.cy-50*g.u,880*g.u,400*g.u,26*g.u,DK,0.95*k2,GR,5,k2)
+    g.text("NIGERIA","Anton",60,g.cx,g.cy+25*g.u,GY,k2)
+    passport(g,g.cx-220*g.u,g.cy+170*g.u,230,k2,-0.08,NAVY)
+    s3=(wt('approve') or 4)-0.3
+    stamp(g,"APPROVED",g.cx+170*g.u,g.cy+180*g.u,440,GR,ap(lt,s3,0.3),-0.1,90,BG)
+
+@vis('ppcount')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("FILES EXPOSED","Anton",120,g.cx,g.cy-520*g.u,WH,k0)
+    rows=[("NIGERIA","2.5M",'2.5' ,"PASSPORT FILES",RD),("GHANA","1.5M",'1.5',"VISA FILES",YE),("ETHIOPIA","1.3M",'1.3',"VISA FILES",CY)]
+    for i,(c,v,key,lab,col) in enumerate(rows):
+        st=(wt(c.title()) or 0.3+1.6*i)-0.3; k=ap(lt,st); y=g.cy-400*g.u+i*270*g.u
+        g.box(g.cx-450*g.u,y,900*g.u,230*g.u,26*g.u,DK,0.95*k,col,5,k)
+        g.text(c,"Anton",56,g.cx-410*g.u,y+80*g.u,GY,k,'l'); g.text(lab,"Anton",40,g.cx-410*g.u,y+150*g.u,WH,k,'l')
+        vv=float(v[:-1])*eo(cl((lt-st)/0.8))
+        g.text(f"{vv:.1f}M","Anton",140,g.cx+410*g.u,y+175*g.u,col,k,'r',outline=6)
+
+@vis('ppchangi')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("SAME WEEK","Anton",130,g.cx,g.cy-520*g.u,WH,k0)
+    g.text("SINGAPORE · CHANGI AIRPORT","Anton",60,g.cx,g.cy-420*g.u,CY,ap(lt,(wt('Changi') or 1)-0.3))
+    x=lerp(g.cx-520*g.u,g.cx+520*g.u,(lt*0.25)%1); icon(g,'plane',x,g.cy-270*g.u,170,GY,k0)
+    g.cr.save(); g.cr.translate(x,g.cy-270*g.u); g.cr.restore()
+    s1=(wt('stole') or 2)-0.3; k1=ap(lt,s1)
+    for i in range(5):
+        kk=ap(lt,s1+0.12*i,0.3); passport(g,g.cx+(i-2)*170*g.u,g.cy-40*g.u-40*(1-kk)*g.u,200,kk,(i-2)*0.08)
+    s2=(wt('1.7') or wt('million') or 3.2)-0.3; k2=ap(lt,s2)
+    bigmoney(g,"1.7 MILLION",g.cx,g.cy+190*g.u,150,RD,k2,1,lt)
+    g.text("PASSENGERS' PASSPORT DATA","Anton",56,g.cx,g.cy+360*g.u,WH,ap(lt,s2+0.4))
+
+@vis('ppfix')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("NOW?","Anton",140,g.cx,g.cy-520*g.u,WH,k0)
+    s1=(wt('fixed') or 1.5)-0.3; k1=ap(lt,s1)
+    padlock(g,g.cx-230*g.u,g.cy-260*g.u,240,open_=1-k1,col=GR if k1>0.5 else RD,a=k0)
+    g.text("HE SAYS:","Anton",50,g.cx+190*g.u,g.cy-320*g.u,GY,k1); g.text("ALL FIXED","Anton",90,g.cx+190*g.u,g.cy-220*g.u,GR,k1)
+    s2=(wt('Altman') or wt("Altman's") or 2.8)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-450*g.u,g.cy-60*g.u,900*g.u,420*g.u,26*g.u,DK,0.95*k2,YE,5,k2)
+    g.text("ALTMAN'S TEAM:","Anton",54,g.cx,g.cy+10*g.u,GY,k2)
+    s3=(wt('new') or 4)-0.3; k3=ap(lt,s3)
+    passport(g,g.cx-200*g.u,g.cy+170*g.u,220,k2,-0.1,(0.3,0.3,0.35))
+    g.text("→","DejaVu Sans",90,g.cx,g.cy+200*g.u,WH,k3)
+    passport(g,g.cx+200*g.u,g.cy+170*g.u,220,k3,0.06,NAVY)
+    g.text("NEW PASSPORT","Anton",50,g.cx+200*g.u,g.cy+330*g.u,GR,k3)
+
+@vis('pploop')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("THE LESSON","Anton",130,g.cx,g.cy-520*g.u,WH,k0)
+    passport(g,g.cx,g.cy-290*g.u,300,k0)
+    s1=(wt('weakest') or 2.5)-0.3; k1=ap(lt,s1)
+    for i in range(5):
+        x=g.cx+(i-2)*175*g.u; y=g.cy-40*g.u; weak=(i==3)
+        col=RD if (weak and k1>0) else CY
+        g.box(x-70*g.u,y-50*g.u,140*g.u,100*g.u,14*g.u,DK,0.95*k0,col,4,k0)
+        padlock(g,x,y+8*g.u,56,open_=(1 if weak and k1>0 else 0),col=col,a=k0)
+    g.text("SAFE AS THE","Anton",70,g.cx,g.cy+140*g.u,WH,k1)
+    g.text("WEAKEST WEBSITE","Anton",110,g.cx,g.cy+270*g.u,RD,k1,outline=6)
+    s2=(wt('Even') or 5)-0.3
+    g.text("EVEN FOR BILLIONAIRES","Anton",56,g.cx,g.cy+390*g.u,YE,ap(lt,s2))
+
 # ---------------- pipeline
 def load(spec,which):
     sp=importlib.util.spec_from_file_location('s',spec); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return getattr(m,which)
@@ -3566,7 +3719,7 @@ def make_frame(beats,T,bg,W,H,short,t,surf=None):
             if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
         return None
     # beat push-in + flash-in
-    WIDE={'nshook','nssite','nsdeal','nsloss','nsdebt','nspause','nsdow','nslesson','nsloop','uhook','umap','udead','uwhy','uswap','uai','ucovid','uprobe','uloop','hvhook','hvquit','hvprice','hvexec','hvprofit','hvshares','hvmove','hvday','hvloop','nlhook','nlwho','nlwords','nlnums','nlhack','nlcaught','nlban','nlloop','mshook','msoff','msrev','msworth','msprice','mscrash','msvotes','msloop','rhook','rbuild','rboss','rprice','rtotal','rrent','rsplit','repic','rloop','yhook','yfall','ystack','ybreak','ybills','ycash','yshares','ynever','yloop','thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    WIDE={'pphook','ppsix','ppwhy','ppsearch','ppvisa','ppcount','ppchangi','ppfix','pploop','nshook','nssite','nsdeal','nsloss','nsdebt','nspause','nsdow','nslesson','nsloop','uhook','umap','udead','uwhy','uswap','uai','ucovid','uprobe','uloop','hvhook','hvquit','hvprice','hvexec','hvprofit','hvshares','hvmove','hvday','hvloop','nlhook','nlwho','nlwords','nlnums','nlhack','nlcaught','nlban','nlloop','mshook','msoff','msrev','msworth','msprice','mscrash','msvotes','msloop','rhook','rbuild','rboss','rprice','rtotal','rrent','rsplit','repic','rloop','yhook','yfall','ystack','ybreak','ybills','ycash','yshares','ynever','yloop','thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
     base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
     sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
     cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
