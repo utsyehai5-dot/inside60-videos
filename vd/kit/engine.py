@@ -3659,6 +3659,145 @@ def _(g,b,lt,d,wt):
     s2=(wt('Even') or 5)-0.3
     g.text("EVEN FOR BILLIONAIRES","Anton",56,g.cx,g.cy+390*g.u,YE,ap(lt,s2))
 
+
+# ---------------- Ep23: GPT-6.3 Astra — same token price, ~1/10 cost per task (12 Dec 2026)
+def receipt(g,x,y,w,h,title,amt,col,a=1.0,rot=0.0,n=6,p=1.0):
+    g.push(x,y,1.0,rot); u=g.u
+    hh=h*p
+    g.box(-w/2*u,-h/2*u,w*u,hh*u,14*u,(0.93,0.95,0.98),0.97*a,col,5,a)
+    g.text(title,"Anton",54,0,(-h/2+70)*u,BG,a)
+    for i in range(n):
+        yy=-h/2+110+i*44
+        if yy+20>-h/2+hh-110: break
+        g.box((-w/2+40)*u,yy*u,(w*0.45)*u,16*u,8*u,GY,0.8*a); g.box((w/2-40-w*0.2)*u,yy*u,(w*0.2)*u,16*u,8*u,GY,0.8*a)
+    if p>=0.99:
+        g.box((-w/2+30)*u,(h/2-120)*u,(w-60)*u,4*u,2*u,BG,0.6*a)
+        g.text("TOTAL","Anton",44,(-w/2+40)*u,(h/2-50)*u,BG,a,'l')
+        g.text(amt,"Anton",76,(w/2-36)*u,(h/2-44)*u,col,a,'r')
+    g.pop()
+def tokrow(g,x,y,n,shown,col,a=1.0,sz=34,per=10):
+    for i in range(min(n,shown)):
+        r,c=divmod(i,per); g.box(x+c*(sz+8)*g.u,y+r*(sz+8)*g.u,sz*g.u,sz*g.u,7*g.u,col,0.9*a)
+
+@vis('gahook')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-200*g.u,620*g.u,GR,0.16)
+    g.text("SAME PRICE.","Anton",130,g.cx,g.cy-540*g.u,WH,1.0,outline=6)
+    g.text("1/10 THE BILL?".replace(" THE",""),"Anton",130,g.cx,g.cy-395*g.u,YE,1.0,outline=6)
+    receipt(g,g.cx-235*g.u,g.cy-30*g.u,400,560,"OPENAI ASTRA","$4.40",GR,1.0,-0.04)
+    receipt(g,g.cx+235*g.u,g.cy-30*g.u,400,560,"RIVAL AI","$49.98",RD,1.0,0.04)
+    s=(wt('ten') or 3.5)-0.3; k=ap(lt,s,0.3)
+    g.push(g.cx,g.cy+340*g.u,pulse(lt) if k>=1 else 1)
+    g.box(-420*g.u,-70*g.u,840*g.u,140*g.u,24*g.u,DK,0.95,YE,5,1)
+    g.text("SAME $ PER TOKEN","Anton",76,0,28*g.u,YE,1.0); g.pop()
+
+@vis('galaunch')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("FRIDAY, DEC 11","Anton",110,g.cx,g.cy-520*g.u,WH,k0)
+    s1=(wt('GPT-6.3') or wt('GPT') or 1.0)-0.4; k1=ap(lt,s1)
+    g.push(g.cx,g.cy-270*g.u,lerp(1.4,1,k1)); g.box(-420*g.u,-130*g.u,840*g.u,260*g.u,34*g.u,DK,0.95*k1,GR,7,k1)
+    g.text("GPT-6.3","Anton",120,0,-10*g.u,WH,k1); g.text("ASTRA","Anton",90,0,95*g.u,GR,k1); g.pop()
+    g.glow(g.cx,g.cy-270*g.u,500*g.u,GR,0.15*k1)
+    s2=(wt('month') or 3.2)-0.3; k2=ap(lt,s2)
+    g.box(g.cx-420*g.u,g.cy-40*g.u,840*g.u,220*g.u,30*g.u,DK,0.95*k2,GY,4,k2)
+    g.text("GPT-6.2  ·  NOV 17","Anton",70,g.cx,g.cy+50*g.u,GY,k2)
+    g.text("24 DAYS EARLIER","Anton",54,g.cx,g.cy+130*g.u,WH,k2)
+    s3=(wt('flat') or 4.5)-0.3
+    stamp(g,"FELL FLAT",g.cx,g.cy+330*g.u,560,RD,ap(lt,s3,0.3),-0.05,110)
+
+@vis('gaprice')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("PRICE PER 1M TOKENS","Anton",96,g.cx,g.cy-520*g.u,WH,k0)
+    s1=(wt('8') or wt('eight') or 0.8)-0.3; s2=(wt('40') or wt('forty') or 2.2)-0.3; s3=(wt('Fable') or 4.5)-0.4
+    for j,(nm,col,st) in enumerate((("ASTRA",GR,s1),("FABLE",RD,s3))):
+        k=ap(lt,st); x=g.cx+(j*2-1)*230*g.u
+        g.box(x-205*g.u,g.cy-420*g.u,410*g.u,560*g.u,30*g.u,DK,0.95*k,col,6,k)
+        g.text(nm,"Anton",80,x,g.cy-320*g.u,col,k)
+        g.text("IN","Anton",44,x,g.cy-230*g.u,GY,k); g.text("$8","Anton",120,x,g.cy-110*g.u,WH,k if j else ap(lt,s1))
+        g.text("OUT","Anton",44,x,g.cy-30*g.u,GY,k); g.text("$40","Anton",120,x,g.cy+90*g.u,WH,k if j else ap(lt,s2))
+    g.text("=","Anton",130,g.cx,g.cy-90*g.u,YE,ap(lt,s3+0.4))
+    stamp(g,"IDENTICAL",g.cx,g.cy+330*g.u,560,YE,ap(lt,s3+0.7,0.3),-0.04,110,BG)
+
+@vis('gatask')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("1 CODING TASK","Anton",120,g.cx,g.cy-520*g.u,WH,k0)
+    g.text("OPENAI'S OWN TEST","Anton",50,g.cx,g.cy-430*g.u,GY,k0)
+    s1=(wt('4') or wt('dollars') or 2.0)-0.5; s2=(wt('Fable') or 4.0)-0.3
+    base=g.cy+250*g.u; maxh=560*g.u
+    h1=maxh*(4.40/49.98)*eo(cl((lt-s1)/0.5)); k1=ap(lt,s1)
+    g.box(g.cx-330*g.u,base-h1,240*g.u,h1,14*g.u,GR,0.95*k1)
+    g.text("$4.40","Anton",90,g.cx-210*g.u,base-h1-30*g.u,GR,k1); g.text("ASTRA","Anton",60,g.cx-210*g.u,base+80*g.u,GR,k1)
+    p2=eo(cl((lt-s2)/1.0)); h2=maxh*p2; k2=ap(lt,s2)
+    g.box(g.cx+90*g.u,base-h2,240*g.u,h2,14*g.u,RD,0.95*k2)
+    g.text(f"${49.98*p2:.2f}","Anton",90,g.cx+210*g.u,base-h2-30*g.u,RD,k2); g.text("FABLE","Anton",60,g.cx+210*g.u,base+80*g.u,RD,k2)
+    g.text("~11X CHEAPER","Anton",96,g.cx,g.cy+430*g.u,YE,ap(lt,s2+1.1),outline=6)
+
+@vis('gatokens')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("THE TRICK","Anton",130,g.cx,g.cy-520*g.u,WH,k0)
+    s1=(wt('fewer') or 3)-0.4
+    tot=int(cl(lt/max(d-0.5,1))*100)+1
+    g.text("RIVAL","Anton",60,g.cx-440*g.u,g.cy-390*g.u,RD,k0,'l')
+    tokrow(g,g.cx-440*g.u,g.cy-360*g.u,100,tot,RD,k0,34,20)
+    k1=ap(lt,s1)
+    g.text("ASTRA","Anton",60,g.cx-440*g.u,g.cy-30*g.u,GR,k1,'l')
+    tokrow(g,g.cx-440*g.u,g.cy,9,int(cl((lt-s1)/0.6)*9),GR,k1,34,20)
+    g.text("FEWER TOKENS","Anton",110,g.cx,g.cy+200*g.u,YE,k1,outline=6)
+    g.text("= SMALLER BILL","Anton",90,g.cx,g.cy+320*g.u,WH,ap(lt,s1+0.6))
+
+@vis('gausage')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("CHATGPT USERS","Anton",116,g.cx,g.cy-520*g.u,WH,k0)
+    for i,pl in enumerate(("PLUS","PRO","BUSINESS")):
+        k=ap(lt,0.3+0.25*i,0.3); x=g.cx+(i-1)*300*g.u
+        g.box(x-135*g.u,g.cy-440*g.u,270*g.u,100*g.u,50*g.u,DK,0.95*k,CY,4,k); g.text(pl,"Anton",50,x,g.cy-372*g.u,CY,k)
+    s1=(wt('three') or 2.5)-0.3
+    for i in range(3):
+        k=ap(lt,s1+0.25*i,0.35); x=g.cx+(i-1)*300*g.u; y=g.cy-130*g.u
+        g.box(x-110*g.u,y-150*g.u,220*g.u,300*g.u,24*g.u,DK,0.95*k,GR,5,k)
+        icon(g,'chat',x,y-20*g.u,140,GR,k)
+    bigmoney(g,"3X USAGE",g.cx,g.cy+130*g.u,150,GR,ap(lt,s1+0.6),1,lt)
+    s2=(wt('Same') or 4.5)-0.3
+    pricetag(g,g.cx,g.cy+330*g.u,560,130,"SAME PRICE",YE,ap(lt,s2),70)
+
+@vis('gahours')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("PERSISTENT MODE","Anton",110,g.cx,g.cy-520*g.u,WH,k0)
+    robot(g,g.cx-230*g.u,g.cy-160*g.u,330,CY,k0,lt,1.0)
+    laptop(g,g.cx+230*g.u,g.cy-170*g.u,300,CY,k0)
+    g.text(gib(3,lt,9),"DejaVu Sans Mono",32,g.cx+230*g.u,g.cy-190*g.u,GR,k0)
+    s1=(wt('hours') or 2)-0.4; s2=(wt('day') or 4)-0.3
+    hrs=int(lerp(0,12,eo(cl((lt-s1)/1.2)))) if lt<s2 else int(lerp(12,24,eo(cl((lt-s2)/0.8))))
+    clockface(g,g.cx,g.cy+170*g.u,120*g.u,lt*4*math.pi,WH,ap(lt,s1))
+    if lt>s2+0.7: hrs=24
+    g.text(f"{hrs}+ HOURS" if hrs>=24 else f"{hrs} HOURS","Anton",110,g.cx,g.cy+400*g.u,YE if hrs<24 else GR,ap(lt,s1),outline=6)
+
+@vis('gacatch')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("THE CATCH","Anton",130,g.cx,g.cy-520*g.u,RD,k0,outline=6)
+    s1=(wt('own') or 1.6)-0.3; k1=ap(lt,s1)
+    doc(g,g.cx-230*g.u,g.cy-210*g.u,320,CY,k1,"TEST",-0.05,5)
+    g.text("RUN BY OPENAI","Anton",56,g.cx-230*g.u,g.cy+0*g.u,CY,k1)
+    s2=(wt('more') or 4)-0.3; k2=ap(lt,s2)
+    robot(g,g.cx+230*g.u,g.cy-200*g.u,300,YE,k2,lt,1.0)
+    g.text("DID MORE THAN ASKED","Anton",56,g.cx+230*g.u,g.cy+0*g.u,YE,k2)
+    stamp(g,"IN SOME TESTS",g.cx,g.cy+220*g.u,640,RD,ap(lt,s2+0.5,0.3),-0.04,100)
+
+@vis('galoop')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("THE LESSON","Anton",130,g.cx,g.cy-520*g.u,WH,k0)
+    s1=(wt('token') or 1.2)-0.3; k1=ap(lt,s1)
+    g.box(g.cx-430*g.u,g.cy-410*g.u,860*g.u,180*g.u,28*g.u,DK,0.95*k1,GY,4,k1)
+    g.text("PRICE PER TOKEN","Anton",84,g.cx,g.cy-290*g.u,GY,k1)
+    if lt>s1+0.6:
+        cr=g.cr; cr.set_source_rgba(*RD,ap(lt,s1+0.6)); cr.set_line_width(12*g.u)
+        cr.move_to(g.cx-400*g.u,g.cy-320*g.u); cr.line_to(g.cx+400*g.u,g.cy-320*g.u); cr.stroke()
+    s2=(wt('job') or 3)-0.3; k2=ap(lt,s2)
+    g.push(g.cx,g.cy-30*g.u,pulse(lt) if k2>=1 else lerp(1.3,1,k2))
+    g.box(-430*g.u,-120*g.u,860*g.u,240*g.u,30*g.u,DK,0.95*k2,GR,7,k2)
+    g.text("PRICE PER JOB","Anton",120,0,45*g.u,GR,k2); g.pop()
+    receipt(g,g.cx,g.cy+330*g.u,420,300,"YOUR BILL","$?",YE,ap(lt,s2+0.5),0.0,3)
+
 # ---------------- pipeline
 def load(spec,which):
     sp=importlib.util.spec_from_file_location('s',spec); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return getattr(m,which)
@@ -3719,7 +3858,7 @@ def make_frame(beats,T,bg,W,H,short,t,surf=None):
             if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
         return None
     # beat push-in + flash-in
-    WIDE={'pphook','ppsix','ppwhy','ppsearch','ppvisa','ppcount','ppchangi','ppfix','pploop','nshook','nssite','nsdeal','nsloss','nsdebt','nspause','nsdow','nslesson','nsloop','uhook','umap','udead','uwhy','uswap','uai','ucovid','uprobe','uloop','hvhook','hvquit','hvprice','hvexec','hvprofit','hvshares','hvmove','hvday','hvloop','nlhook','nlwho','nlwords','nlnums','nlhack','nlcaught','nlban','nlloop','mshook','msoff','msrev','msworth','msprice','mscrash','msvotes','msloop','rhook','rbuild','rboss','rprice','rtotal','rrent','rsplit','repic','rloop','yhook','yfall','ystack','ybreak','ybills','ycash','yshares','ynever','yloop','thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    WIDE={'gahook','galaunch','gaprice','gatask','gatokens','gausage','gahours','gacatch','galoop','pphook','ppsix','ppwhy','ppsearch','ppvisa','ppcount','ppchangi','ppfix','pploop','nshook','nssite','nsdeal','nsloss','nsdebt','nspause','nsdow','nslesson','nsloop','uhook','umap','udead','uwhy','uswap','uai','ucovid','uprobe','uloop','hvhook','hvquit','hvprice','hvexec','hvprofit','hvshares','hvmove','hvday','hvloop','nlhook','nlwho','nlwords','nlnums','nlhack','nlcaught','nlban','nlloop','mshook','msoff','msrev','msworth','msprice','mscrash','msvotes','msloop','rhook','rbuild','rboss','rprice','rtotal','rrent','rsplit','repic','rloop','yhook','yfall','ystack','ybreak','ybills','ycash','yshares','ynever','yloop','thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
     base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
     sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
     cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
