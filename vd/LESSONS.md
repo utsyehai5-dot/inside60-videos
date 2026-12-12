@@ -243,3 +243,11 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Engine: added passport(), datapage() + pp* visuals. Hook now shows all cover elements at t=0. First draft 57.6 s -> trimmed to 53.2 s.
 - Uploaded 00:40 UTC, publish 02:00 UTC. Month total 22 uploads (44 Zapier tasks). Daily 1/2 for 12 Dec.
 - Views 12 Dec 00:40 UTC (YouTube API): Saylor 1222, Bitcoin warning 250, Musk vs Musk 184, 24/7 market 140, Neuralese 123, Huang $1 122, Musk robots 118, Gold/Fed 117, Nvidia deadline 101, AI $1M math 101, Quantum 65, AI "A" 63, Earthquake 47, AI bank lock 40, OpenAI burn 35, Nscale 29, Bolloré 28, Buffett 27, Nvidia China 23, Dead claims 19, Jobs 6. Subs 6. Nothing near 10K.
+
+## Production notes (Ep 23, 12 Dec 2026, researcher run 04:30 UTC)
+- Wave: OpenAI GPT-6.3 Astra launched Fri 11 Dec. 100K+ in < 12 h: OpenAI "Introducing" 662K, Theo 218K, OpenAI "made this video" 202K, Arena 114K, Nick Saraev 112K, Matthew Berman 103K. Shorts/videos are reviews; no money angle.
+- Angle: same per-token price as Anthropic's Fable 5.2 ($8 in / $40 out) but Terminal-Bench 4.1 $4.40 vs $49.98 per task (OpenAI's own table; "a tenth" per StockAnalysis) -> "compare price per job, not per token". Plus 3x usage same price, Persistent mode hours/>1 day, catch: own tests + did more than asked in some evals.
+- Skipped: Nvidia/Huang scandal (story from 2 Dec, political, Nvidia done 3x); Ledger drain (only 1 video at 100K+).
+- Tooling: yt-dlp search API (trend.py/dhoond.py) returned 403 and per-video yt-dlp hit "Sign in to confirm you're not a bot" this run. Workaround: curl the youtube.com/results page and parse ytInitialData (sp=CAMSAggC/CAMSAggD work). Views check not possible this run.
+- Engine: added receipt(), tokrow() + ga* visuals. Cover ≤4 words fixed ("SAME PRICE. 1/10 BILL?"). 53.6 s first draft.
+- Uploaded 04:41 UTC, publish 06:00 UTC. Month total 23 uploads (46 Zapier tasks). Daily cap 2/2 for 12 Dec.

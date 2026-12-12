@@ -681,5 +681,28 @@
   "video_id": "dZ4Ro1NnCnE",
   "uploaded_on": "2026-12-12",
   "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/57b2fd15a47e8d18459a9ff4261d1d88ada7b288/vd/up/ep022-passport-leak.mp4"
+ },
+ {
+  "id": "ep023-astra-bill",
+  "status": "done",
+  "title": "OpenAI's New AI Costs the Same. The Bill Is 10x Smaller 💸 #shorts",
+  "publish_at": "2026-12-12T06:00:00Z",
+  "video_id": "jdkxXpgGqR0",
+  "uploaded_on": "2026-12-12T04:41:26Z",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/59c2b451d66196d0d1d4006be76ffd6a6c6efda4/vd/up/ep023-astra-bill.mp4",
+  "spec": "vd/ep/ep023-astra-bill/spec.py",
+  "duration": 53.6,
+  "scores": {
+   "hook": 8,
+   "topic": 9,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 8,
+   "title": 8,
+   "thumbnail": 8,
+   "competition": 8,
+   "loop": 8
+  }
  }
 ]
