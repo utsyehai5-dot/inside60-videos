@@ -236,3 +236,10 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 
 ## Views check (11 Dec 20:35 UTC, researcher run; daily cap 2/2 reached, nothing made)
 - Saylor 1222, Bitcoin warning 250, 24/7 market 140, Neuralese 123, Huang $1 122, Gold/Fed 117, Nvidia deadline 101, Quantum 65, AI "A" 63, Earthquake 47, AI bank lock 40, Bolloré 28, Buffett 27, Nscale 26 (14.5 h); 7 others not fetched (yt-dlp gaps, all < 200 earlier). Nothing near 10K.
+
+## Production notes (Ep 22, 12 Dec 2026, researcher run 00:30 UTC)
+- Wave: passport leaks. Eaton Zveare (Black Hat Europe, 10 Dec) exposed border/visa systems of Nigeria, Ghana, Ethiopia, Zambia, Sri Lanka, Fiji -> passports of Bill Gates, Sam Altman, royals. 100K+: CNN 295K (11 Dec), plus Changi Airport 1.7M-passenger breach (announced 10 Dec): 7NEWS 212K, CNA 165K; BBC 96K. Best Short ~3.5K (Firstpost) -> Shorts gap. Treated both leaks as one "passport leak" wave.
+- Angle: "no US system was hacked" — your passport is copied by every country you visit (visa forms, arrival records); only as safe as the weakest website. Billionaire names as hook (no photos), numbers only where 2 sources agree (Nigeria ~2.5M, Ghana 1.5M, Ethiopia 1.3M); Fiji OTP-in-response and Zambia "John" 87K were single-source -> left out.
+- Engine: added passport(), datapage() + pp* visuals. Hook now shows all cover elements at t=0. First draft 57.6 s -> trimmed to 53.2 s.
+- Uploaded 00:40 UTC, publish 02:00 UTC. Month total 22 uploads (44 Zapier tasks). Daily 1/2 for 12 Dec.
+- Views 12 Dec 00:40 UTC (YouTube API): Saylor 1222, Bitcoin warning 250, Musk vs Musk 184, 24/7 market 140, Neuralese 123, Huang $1 122, Musk robots 118, Gold/Fed 117, Nvidia deadline 101, AI $1M math 101, Quantum 65, AI "A" 63, Earthquake 47, AI bank lock 40, OpenAI burn 35, Nscale 29, Bolloré 28, Buffett 27, Nvidia China 23, Dead claims 19, Jobs 6. Subs 6. Nothing near 10K.
