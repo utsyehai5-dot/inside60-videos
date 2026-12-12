@@ -251,3 +251,7 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Tooling: yt-dlp search API (trend.py/dhoond.py) returned 403 and per-video yt-dlp hit "Sign in to confirm you're not a bot" this run. Workaround: curl the youtube.com/results page and parse ytInitialData (sp=CAMSAggC/CAMSAggD work). Views check not possible this run.
 - Engine: added receipt(), tokrow() + ga* visuals. Cover ≤4 words fixed ("SAME PRICE. 1/10 BILL?"). 53.6 s first draft.
 - Uploaded 04:41 UTC, publish 06:00 UTC. Month total 23 uploads (46 Zapier tasks). Daily cap 2/2 for 12 Dec.
+
+## Views check (12 Dec 08:35 UTC, researcher run; daily cap 2/2 reached, nothing made)
+- Saylor 1.2K, Bitcoin warning 250, Musk vs Musk 184, 24/7 market 140, Huang $1 124, Neuralese 123, Gold/Fed 119, Musk robots 118, Nvidia deadline 101, Quantum 65, AI "A" 64, Earthquake 47, AI bank lock 40, Nscale 38, OpenAI burn 35, Bolloré 28, Buffett 27, Passport 23 (6.5 h), Nvidia China 23, Dead claims 21, Jobs 6, Astra 3 (2.5 h). Nothing near 10K.
+- Tooling: yt-dlp --flat-playlist gives no view_count now; `curl -s -H "Accept-Language: en-US" https://www.youtube.com/@ViralDecodedTV/shorts | grep -oE '"accessibilityText":"[^"]{0,160}views[^"]{0,40}"'` works for all Shorts' views.
