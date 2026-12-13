@@ -10,6 +10,8 @@
   that machine Short and all later non-uploaded Inside 60 items by +1 day. Examples: shorts/b001-human-heart (scene.js).
   Keep body content clean: no gore, no surgery blood, no reproductive organs.
 
+# >>> 13 Dec: owner turned uploads back ON (Daily uploader task enabled). Non-uploaded items shifted +5 days (b006 → 15 Dec) because their dates had passed. Making new items is still PAUSED. <<<
+
 # >>> PRODUCTION PAUSED (28 Nov, owner approved in main chat) <<<
 Enough videos are stored (Inside 60 until ~25 Mar 2027, Money Machine Files until ~24 Apr 2027) and the owner's
 Claude usage limit was being hit, which made uploads and Instagram posts fail. Until the owner says otherwise:
