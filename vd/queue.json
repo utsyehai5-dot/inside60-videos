@@ -725,5 +725,27 @@
    "competition": 8,
    "loop": 8
   }
+ },
+ {
+  "id": "ep025-401k-lockout",
+  "title": "11 Million Americans Can't Touch Their 401(k) 🔒 #shorts",
+  "topic": "Principal Financial 401(k) lockout: suspicious activity 2 Dec 2026, customer systems offline 3 Dec; 11.3M participants, $625B DC plans, no reopen date (12 Dec); can't withdraw/loan/switch funds; S&P -3.2% week to 11 Dec; lawsuit (Target 2035 -> money market blocked); don't cash out (10% penalty <59 1/2)",
+  "status": "done",
+  "publish_at": "2026-12-13T14:00:00Z",
+  "uploaded_on": "2026-12-13T12:39:11Z",
+  "video_id": "s3yJK5C7Xw8",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/afee8863a5332ec30612d1d23682206e1a1a1ece/vd/up/ep025-401k-lockout.mp4",
+  "score": {
+   "hook": 8,
+   "topic": 9,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 8,
+   "title": 8,
+   "cover": 8,
+   "competition": 8,
+   "loop": 8
+  }
  }
 ]

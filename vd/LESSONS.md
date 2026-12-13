@@ -282,3 +282,12 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 ## Researcher run 13 Dec 08:31 UTC — no wave, nothing made (daily 1/2, month 24 uploads)
 - Views: Saylor 1.2K, Bitcoin warning 250, Musk vs Musk 184, 24/7 market 140, Huang $1 125, Neuralese 123, Gold/Fed 120, Musk robots 118, Nvidia deadline 101, Quantum 65, AI "A" 64, Earthquake 47, Data center 41, AI bank lock 40, Astra 39, Passport 35, OpenAI burn 35, Bolloré 28, Dead claims 28, Buffett 27, Nvidia China 23, Jobs 6, Oil 4 (6.5 h). Nothing near 10K.
 - Checked & skipped: Cybercab Miami $5 rides + Musk/MKBHD haircut bet (Casterline Short 702K, Damage Report 362K; rides began 10 Dec = >48 h, bet ~7 d old, and a wager is not a clean halal angle); Kai Cenat $125M Amazon deal (best 80K); AI-debt crisis selloff (10 Dec, same wave as Ep21); SpaceX "cancelling Falcon 9" + NASA Roman first images (only 1 video at 100K+ each); OYO IPO (India-only).
+
+## Production notes (Ep 25, researcher run 13 Dec 12:31 UTC)
+- Wave: Principal Financial 401(k) lockout (systems offline since 3 Dec, went viral 11-12 Dec). 100K+ < 48 h: CNN 654K, Neal K. Shah 278K, Ox Talks 160K (+ Negocios 93K). Top Shorts on it ~10K (KMOV) -> gap for a calm "what it means + what to do" Short; long videos lean conspiracy ("greatest theft").
+- Angle: "still invested = still moves" (S&P -3.2% week to 11 Dec while savers couldn't act) + lawsuit (blocked switch to safer fund) + don't cash out (10% penalty <59 1/2) + save statement / check every number. Loop "Because right now... 11 million Americans".
+- Engine: acct() + pr* visuals. 54.5 s (long end; aim shorter next time). TTS read "401(k)" correctly.
+- Uploaded 12:39 UTC, publish 14:00 UTC (video s3yJK5C7Xw8). Month total 25 uploads (50 Zapier tasks). Daily 2/2 for 13 Dec. API again echoed publicStatsViewable true.
+- Views 13 Dec 12:35 UTC: Saylor 1.2K, Bitcoin warning 250, Musk vs Musk 184, 24/7 market 140, Huang $1 125, Neuralese 123, Gold/Fed 120, Musk robots 118, Nvidia deadline 101, Quantum 65, AI "A" 64, Earthquake 47, Astra 41, Data center 41, AI bank lock 40, Passport 35, OpenAI burn 35, Bolloré 28, Dead claims 28, Buffett 27, Nvidia China 23, Jobs 6, Oil 5. Subs 6.
+- Also checked: Amodei TIME Person of the Year (10 Dec, >48 h); Anthropic into Nasdaq-100 (no video at 100K); Ryanair 500K breach (only 1 at 100K+); Netanyahu ouster/oil (political, oil covered in Ep24).
+- Tooling: dhoond.py broken (yt-dlp "ytsearchdate" unsupported); curl results page + ytInitialData parse works (sp=CAMSAggD this week by views, EgIYAQ%3D%3D = Shorts).
