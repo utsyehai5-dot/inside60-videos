@@ -3798,6 +3798,191 @@ def _(g,b,lt,d,wt):
     g.text("PRICE PER JOB","Anton",120,0,45*g.u,GR,k2); g.pop()
     receipt(g,g.cx,g.cy+330*g.u,420,300,"YOUR BILL","$?",YE,ap(lt,s2+0.5),0.0,3)
 
+
+# ---------------- Ep24: oil -6% on Fri 11 Dec 2026 -> what it means at the pump
+def barrel(g,x,y,sz,col=(0.25,0.27,0.32),a=1.0,label="OIL"):
+    s=sz*g.u; cr=g.cr
+    g.box(x-s*0.36,y-s*0.5,s*0.72,s,s*0.1,col,0.97*a,WH,3,0.5*a)
+    for f in (-0.28,0.0,0.28):
+        g.box(x-s*0.38,y+s*f-s*0.035,s*0.76,s*0.07,s*0.03,(0.12,0.13,0.16),0.95*a)
+    cr.set_source_rgba(*YE,0.95*a); cr.arc(x,y-s*0.14,s*0.075,0,7); cr.fill()
+    g.text(label,"Anton",sz*0.2,x,y+s*0.17,WH,a)
+def pump(g,x,y,sz,col=CY,a=1.0,screen="$?",scol=YE):
+    s=sz*g.u; cr=g.cr
+    g.box(x-s*0.3,y-s*0.5,s*0.6,s,s*0.06,DK,0.97*a,col,5,a)
+    g.box(x-s*0.22,y-s*0.42,s*0.44,s*0.26,s*0.03,(0.02,0.03,0.05),0.98*a,col,3,a)
+    g.text(screen,"Anton",sz*0.15,x,y-s*0.235,scol,a)
+    for i in range(3): g.box(x-s*0.2+i*s*0.14,y-s*0.05,s*0.11,s*0.11,s*0.02,GY,0.6*a)
+    g.box(x-s*0.36,y+s*0.44,s*0.72,s*0.08,s*0.02,col,0.9*a)
+    cr.set_source_rgba(*col,a); cr.set_line_width(s*0.035); cr.set_line_cap(1)
+    cr.move_to(x+s*0.3,y-s*0.2); cr.curve_to(x+s*0.5,y-s*0.2,x+s*0.5,y+s*0.3,x+s*0.4,y+s*0.36); cr.stroke()
+    g.box(x+s*0.32,y-s*0.34,s*0.09,s*0.2,s*0.02,col,0.95*a)
+def rocket(g,x,y,sz,col=RD,a=1.0,t=0.0):
+    s=sz*g.u; cr=g.cr; cr.save(); cr.translate(x,y)
+    flame(g,0,s*0.62,sz*0.32,t,a)
+    cr.set_source_rgba(*WH,a); cr.move_to(0,-s*0.55); cr.curve_to(s*0.22,-s*0.3,s*0.2,s*0.2,s*0.16,s*0.4); cr.line_to(-s*0.16,s*0.4); cr.curve_to(-s*0.2,s*0.2,-s*0.22,-s*0.3,0,-s*0.55); cr.fill()
+    cr.set_source_rgba(*col,a)
+    cr.move_to(-s*0.16,s*0.1); cr.line_to(-s*0.32,s*0.45); cr.line_to(-s*0.16,s*0.4); cr.fill()
+    cr.move_to(s*0.16,s*0.1); cr.line_to(s*0.32,s*0.45); cr.line_to(s*0.16,s*0.4); cr.fill()
+    cr.arc(0,-s*0.12,s*0.08,0,7); cr.fill(); cr.restore()
+def feather(g,x,y,sz,col=WH,a=1.0,rot=0.0):
+    s=sz*g.u; cr=g.cr; cr.save(); cr.translate(x,y); cr.rotate(rot)
+    cr.set_source_rgba(*col,0.92*a); cr.move_to(0,-s*0.5); cr.curve_to(s*0.28,-s*0.3,s*0.22,s*0.25,0,s*0.42); cr.curve_to(-s*0.22,s*0.25,-s*0.28,-s*0.3,0,-s*0.5); cr.fill()
+    cr.set_source_rgba(*BG,0.8*a); cr.set_line_width(s*0.025); cr.move_to(0,-s*0.45); cr.line_to(0,s*0.55); cr.stroke()
+    for i in range(6):
+        yy=-s*0.3+i*s*0.12; cr.move_to(0,yy); cr.line_to(s*0.18,yy-s*0.08); cr.move_to(0,yy); cr.line_to(-s*0.18,yy-s*0.08)
+    cr.set_line_width(s*0.012); cr.stroke(); cr.restore()
+OILPTS=[(0,0.05),(0.12,0.12),(0.24,0.08),(0.36,0.2),(0.48,0.16),(0.6,0.3),(0.7,0.26),(0.8,0.42),(0.86,0.4),(1,0.95)]
+
+@vis('oihook')
+def _(g,b,lt,d,wt):
+    g.glow(g.cx,g.cy-300*g.u,620*g.u,RD,0.18)
+    g.text("OIL -6%","Anton",170,g.cx,g.cy-500*g.u,RD,1.0,outline=7)
+    g.text("YOUR TANK?","Anton",130,g.cx,g.cy-345*g.u,YE,1.0,outline=6)
+    barrel(g,g.cx-250*g.u,g.cy-20*g.u,330)
+    downchart(g,g.cx-430*g.u,g.cy-210*g.u,360*g.u,300*g.u,1.0,RD,10,OILPTS)
+    s=(wt('your') or 3)-0.2; k=ap(lt,s,0.3)
+    pump(g,g.cx+240*g.u,g.cy-20*g.u,360,CY,1.0,"$?" if k<1 else ("$?" if int(lt*3)%2 else "...") ,YE)
+    g.push(g.cx,g.cy+300*g.u,pulse(lt) if k>=1 else 1)
+    g.box(-420*g.u,-75*g.u,840*g.u,150*g.u,24*g.u,DK,0.95,YE,5,1)
+    g.text("HOW MUCH CHEAPER?","Anton",78,0,28*g.u,YE,1.0); g.pop()
+
+@vis('oidrop')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("FRIDAY, DEC 11","Anton",110,g.cx,g.cy-520*g.u,WH,k0)
+    s1=(wt('Brent') or 0.8)-0.3; k1=ap(lt,s1)
+    barrel(g,g.cx-300*g.u,g.cy-200*g.u,260,a=k1,label="BRENT")
+    p=eo(cl((lt-s1)/1.4))
+    g.box(g.cx-110*g.u,g.cy-390*g.u,540*g.u,380*g.u,24*g.u,DK,0.9*k1,GY,3,k1)
+    end=downchart(g,g.cx-80*g.u,g.cy-350*g.u,480*g.u,300*g.u,p,RD,10,OILPTS) if k1>0 else None
+    s2=(wt('5') or wt('five') or 2)-0.3; k2=ap(lt,s2)
+    bigmoney(g,"-$5.41",g.cx,g.cy+60*g.u,150,RD,k2,1,lt)
+    g.text("BRENT SETTLED  $84.77","Anton",58,g.cx,g.cy+200*g.u,WH,k2)
+    s3=(wt('August') or 4)-0.3
+    stamp(g,"LOWEST SINCE AUGUST",g.cx,g.cy+360*g.u,800,YE,ap(lt,s3,0.3),-0.04,84,BG)
+
+@vis('oiwhy')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("WHY?","Anton",150,g.cx,g.cy-500*g.u,WH,k0)
+    s1=(wt('betting') or 0.8)-0.3; k1=ap(lt,s1)
+    g.text("TRADERS BET THE WAR","Anton",80,g.cx,g.cy-350*g.u,WH,k1)
+    s2=(wt('cooling') or 2)-0.3; k2=ap(lt,s2); p=eo(cl((lt-s2)/1.2))
+    fs=lerp(1.0,0.35,p)
+    flame(g,g.cx-220*g.u,g.cy-10*g.u,400*fs,lt,k1)
+    g.text("FEAR","Anton",56,g.cx-220*g.u,g.cy+160*g.u,RD,k1)
+    # premium bar draining
+    bx=g.cx+60*g.u; by=g.cy-200*g.u; bw=330*g.u; bh=320*g.u
+    g.box(bx,by,bw,bh,20*g.u,DK,0.95*k1,GY,4,k1)
+    fh=bh*lerp(0.9,0.15,p)
+    g.box(bx+12*g.u,by+bh-fh-0*g.u+0,bw-24*g.u,fh-12*g.u,14*g.u,RD,0.85*k1)
+    g.text("WAR PREMIUM","Anton",50,bx+bw/2,by+bh+70*g.u,RD,k1)
+    g.text("IS COOLING","Anton",120,g.cx,g.cy+360*g.u,CY,k2,outline=6)
+
+@vis('oirule')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("THE RULE OF THUMB","Anton",104,g.cx,g.cy-520*g.u,WH,k0)
+    s1=(wt('1') or wt('dollar') or 1.2)-0.3; k1=ap(lt,s1)
+    barrel(g,g.cx-250*g.u,g.cy-170*g.u,280,a=k1)
+    g.text("-$1","Anton",120,g.cx-250*g.u,g.cy+80*g.u,RD,k1,outline=6)
+    g.text("PER BARREL","Anton",46,g.cx-250*g.u,g.cy+150*g.u,GY,k1)
+    s2=(wt('2.4') or wt('cents') or 3)-0.4; k2=ap(lt,s2)
+    g.text("=","Anton",130,g.cx,g.cy-110*g.u,YE,k2)
+    pump(g,g.cx+250*g.u,g.cy-170*g.u,300,GR,k2,"-2.4","GR" and GR)
+    g.text("-2.4 CENTS","Anton",96,g.cx+250*g.u,g.cy+80*g.u,GR,k2,outline=6)
+    g.text("PER GALLON","Anton",46,g.cx+250*g.u,g.cy+150*g.u,GY,k2)
+    g.text("1 BARREL = 42 GALLONS","Anton",60,g.cx,g.cy+330*g.u,CY,ap(lt,s2+0.8))
+
+@vis('oitank')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("DO THE MATH","Anton",130,g.cx,g.cy-520*g.u,WH,k0)
+    g.text("$5 x 2.4 CENTS","Anton",96,g.cx,g.cy-380*g.u,GY,k0)
+    s1=(wt('12') or wt('twelve') or 1.2)-0.3; k1=ap(lt,s1)
+    g.text("= 12 CENTS / GALLON","Anton",90,g.cx,g.cy-255*g.u,GR,k1,outline=6)
+    s2=(wt('15-gallon') or wt('15') or wt('tank') or 2.5)-0.3; k2=ap(lt,s2)
+    # tank gauge
+    p=eo(cl((lt-s2)/1.0))
+    tx=g.cx-330*g.u; ty=g.cy-150*g.u
+    g.box(tx,ty,660*g.u,150*g.u,30*g.u,DK,0.95*k2,CY,5,k2)
+    g.box(tx+14*g.u,ty+14*g.u,(632*p)*g.u,122*g.u,22*g.u,CY,0.75*k2)
+    g.text(f"{int(15*p)} GALLONS","Anton",70,g.cx,ty+100*g.u,WH,k2)
+    s3=(wt('80') or wt('eighty') or 4)-0.5; k3=ap(lt,s3,0.3)
+    g.text("YOU SAVE","Anton",64,g.cx,g.cy+120*g.u,WH,k3)
+    bigmoney(g,"$1.80",g.cx,g.cy+250*g.u,200,YE,k3,1,lt)
+
+@vis('oipie')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("WHAT YOU PAY FOR","Anton",110,g.cx,g.cy-520*g.u,WH,k0)
+    cx=g.cx; cy=g.cy-80*g.u; r=270*g.u; cr=g.cr
+    s1=(wt('half') or 2.5)-0.3; k1=ap(lt,s1)
+    segs=[(0.5,YE),(0.18,CY),(0.16,(0.45,0.3,1.0)),(0.16,GY)]
+    a0=-math.pi/2; p=eo(cl(lt/0.9))
+    for i,(f,col) in enumerate(segs):
+        a1=a0+f*2*math.pi*p; off=(18*g.u*k1 if i==0 else 0)
+        mx=math.cos((a0+a1)/2)*off; my=math.sin((a0+a1)/2)*off
+        cr.move_to(cx+mx,cy+my); cr.arc(cx+mx,cy+my,r,a0,a1); cr.close_path(); cr.set_source_rgba(*col,0.92*k0); cr.fill()
+        a0=a1
+    g.text("CRUDE","Anton",64,cx+130*g.u,cy-20*g.u,BG,k1); g.text("~HALF","Anton",64,cx+130*g.u,cy+55*g.u,BG,k1)
+    k2=ap(lt,s1+0.6)
+    for i,(nm,col) in enumerate((("TAXES",CY),("REFINING",(0.45,0.3,1.0)),("STATIONS",GY))):
+        x=g.cx+(i-1)*300*g.u
+        g.box(x-135*g.u,g.cy+250*g.u,270*g.u,90*g.u,45*g.u,DK,0.95*k2,col,4,k2); g.text(nm,"Anton",48,x,g.cy+313*g.u,col,k2)
+
+@vis('oifeather')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0)
+    s1=(wt('rockets') or 1.2)-0.3; k1=ap(lt,s1)
+    g.text("ROCKETS AND FEATHERS","Anton",92,g.cx,g.cy-520*g.u,YE,k1,outline=6)
+    p=cl((lt-s1)/3.0)
+    rocket(g,g.cx-230*g.u,g.cy+130*g.u-eo(p)*380*g.u,330,RD,k1,lt)
+    g.text("PRICES UP:","Anton",50,g.cx-230*g.u,g.cy+380*g.u,RD,k1); g.text("FAST","Anton",90,g.cx-230*g.u,g.cy+480*g.u,RD,k1)
+    s2=(wt('down') or 3)-0.4; k2=ap(lt,s2); q=cl((lt-s2+0.6)/4.0)
+    feather(g,g.cx+230*g.u+math.sin(lt*2.2)*60*g.u,g.cy-260*g.u+q*330*g.u,300,WH,k2,0.6+math.sin(lt*2.2)*0.35)
+    g.text("PRICES DOWN:","Anton",50,g.cx+230*g.u,g.cy+380*g.u,GR,k2); g.text("SLOW","Anton",90,g.cx+230*g.u,g.cy+480*g.u,GR,k2)
+
+@vis('oisince')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("SINCE LATE OCTOBER","Anton",100,g.cx,g.cy-520*g.u,WH,k0)
+    g.text("US AVERAGE, REGULAR (AAA)","Anton",46,g.cx,g.cy-440*g.u,GY,k0)
+    s1=(wt('4') or wt('dollars') or 1.6)-0.3; s2=(wt('46') or 4.8)-1.0
+    p=eo(cl((lt-s2)/1.0)); v=lerp(4.20,3.46,p)
+    k1=ap(lt,s1)
+    g.box(g.cx-300*g.u,g.cy-360*g.u,600*g.u,420*g.u,30*g.u,DK,0.97*k1,YE,6,k1)
+    g.text("REGULAR","Anton",56,g.cx,g.cy-280*g.u,YE,k1)
+    g.text(f"${v:.2f}","Anton",190,g.cx,g.cy-60*g.u,RD if p<0.5 else GR,k1,outline=6)
+    g.box(g.cx-20*g.u,g.cy+60*g.u,40*g.u,220*g.u,8*g.u,GY,0.8*k1)
+    g.text("OCT 30","Anton",52,g.cx-260*g.u,g.cy+170*g.u,GY,k1); g.text("DEC 10","Anton",52,g.cx+260*g.u,g.cy+170*g.u,GY,ap(lt,s2))
+    stamp(g,"-74 CENTS",g.cx,g.cy+380*g.u,560,GR,ap(lt,s2+1.0,0.3),-0.04,110,BG)
+
+@vis('oicatch')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("THE CATCH","Anton",140,g.cx,g.cy-520*g.u,RD,k0,outline=6)
+    s1=(wt('not') or 1.4)-0.3
+    stamp(g,"WAR NOT OVER",g.cx,g.cy-330*g.u,700,RD,ap(lt,s1,0.3),-0.04,100)
+    s2=(wt('headline') or 3)-0.3; k2=ap(lt,s2)
+    doc(g,g.cx-280*g.u,g.cy-20*g.u,280,CY,k2,"NEWS",-0.06,5)
+    s3=(wt('up') or 4.2)-0.6; p=eo(cl((lt-s3)/1.0))
+    pts=[(0,0.9),(0.15,0.8),(0.3,0.85),(0.45,0.6),(0.6,0.5),(0.75,0.3),(0.9,0.2),(1,0.05)]
+    k3=ap(lt,s3)
+    g.box(g.cx-80*g.u,g.cy-170*g.u,500*g.u,330*g.u,24*g.u,DK,0.9*k3,GY,3,k3)
+    if k3>0: downchart(g,g.cx-50*g.u,g.cy-140*g.u,440*g.u,270*g.u,p,RD,10,pts)
+    g.text("OIL BACK UP?","Anton",110,g.cx,g.cy+330*g.u,YE,k3,outline=6)
+
+@vis('oiloop')
+def _(g,b,lt,d,wt):
+    k0=ap(lt,0); g.text("THE LESSON","Anton",130,g.cx,g.cy-520*g.u,WH,k0)
+    s1=(wt('cheer') or 0.6)-0.3; k1=ap(lt,s1)
+    g.box(g.cx-430*g.u,g.cy-410*g.u,860*g.u,170*g.u,28*g.u,DK,0.95*k1,GY,4,k1)
+    g.text("OIL -6%!","Anton",96,g.cx,g.cy-290*g.u,GY,k1)
+    if lt>s1+0.7:
+        cr=g.cr; cr.set_source_rgba(*RD,ap(lt,s1+0.7)); cr.set_line_width(12*g.u)
+        cr.move_to(g.cx-380*g.u,g.cy-325*g.u); cr.line_to(g.cx+380*g.u,g.cy-325*g.u); cr.stroke()
+    s2=(wt('math') or 2)-0.3; k2=ap(lt,s2)
+    g.push(g.cx,g.cy-30*g.u,pulse(lt) if k2>=1 else lerp(1.3,1,k2))
+    g.box(-440*g.u,-130*g.u,880*g.u,260*g.u,30*g.u,DK,0.95*k2,GR,7,k2)
+    g.text("$ OFF A BARREL","Anton",80,0,-20*g.u,WH,k2); g.text("x 2.4 CENTS","Anton",90,0,90*g.u,GR,k2); g.pop()
+    pump(g,g.cx,g.cy+330*g.u,260,YE,ap(lt,s2+0.5),"$?",YE)
+
+
 # ---------------- pipeline
 def load(spec,which):
     sp=importlib.util.spec_from_file_location('s',spec); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return getattr(m,which)
@@ -3858,7 +4043,7 @@ def make_frame(beats,T,bg,W,H,short,t,surf=None):
             if re.sub(r"[^\w]","",x).lower()==re.sub(r"[^\w]","",w).lower(): return a
         return None
     # beat push-in + flash-in
-    WIDE={'gahook','galaunch','gaprice','gatask','gatokens','gausage','gahours','gacatch','galoop','pphook','ppsix','ppwhy','ppsearch','ppvisa','ppcount','ppchangi','ppfix','pploop','nshook','nssite','nsdeal','nsloss','nsdebt','nspause','nsdow','nslesson','nsloop','uhook','umap','udead','uwhy','uswap','uai','ucovid','uprobe','uloop','hvhook','hvquit','hvprice','hvexec','hvprofit','hvshares','hvmove','hvday','hvloop','nlhook','nlwho','nlwords','nlnums','nlhack','nlcaught','nlban','nlloop','mshook','msoff','msrev','msworth','msprice','mscrash','msvotes','msloop','rhook','rbuild','rboss','rprice','rtotal','rrent','rsplit','repic','rloop','yhook','yfall','ystack','ybreak','ybills','ycash','yshares','ynever','yloop','thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
+    WIDE={'oihook','oidrop','oiwhy','oirule','oitank','oipie','oifeather','oisince','oicatch','oiloop','gahook','galaunch','gaprice','gatask','gatokens','gausage','gahours','gacatch','galoop','pphook','ppsix','ppwhy','ppsearch','ppvisa','ppcount','ppchangi','ppfix','pploop','nshook','nssite','nsdeal','nsloss','nsdebt','nspause','nsdow','nslesson','nsloop','uhook','umap','udead','uwhy','uswap','uai','ucovid','uprobe','uloop','hvhook','hvquit','hvprice','hvexec','hvprofit','hvshares','hvmove','hvday','hvloop','nlhook','nlwho','nlwords','nlnums','nlhack','nlcaught','nlban','nlloop','mshook','msoff','msrev','msworth','msprice','mscrash','msvotes','msloop','rhook','rbuild','rboss','rprice','rtotal','rrent','rsplit','repic','rloop','yhook','yfall','ystack','ybreak','ybills','ycash','yshares','ynever','yloop','thook','tclock','tbreak','tasia','tkorea','tthin','trules','tblue','tloop','nhook','nreport','nnote','nprobe','nchecks','ncrash','ncal','nclock','nloop','phook','pmean','pwhy','pproof','pcrash','pliq','pquant','pdeny','ploop','jhook','jmiss','jrate','jtwo','jvanish','jsplit','jshrink','jrevise','jloop','ohook','oburn','oplan','orev','otarget','osell','obet','oipo','oloop','qhook','qla','qwaves','qsensors','qrace','qseconds','qmiss','qmoney','qloop','xhook','xnsa','xlogos','xcurve','xchart','xwipe','xwin','xcatch','xloop','chook','hours','oath','route','records','loan','serial','dummy','loopC','bhook','bdate','house','pie','kids3','vote','deadline','dynasty','loopB','ahook','emma','tokens','guess','poem','leak','cost','loopA','rules','datecard','factor','bars','risklist','browser','oldmath','curve','timeline','digits','gpus','keys','split3','infra','viral'}
     base=(1.04 if b['v'] in WIDE else 1.2) if short else 1.06
     sc=base*(1.0+0.035*cl(lt/max(d,0.1)))
     cr.save(); cr.translate(g.cx,g.cy); cr.scale(sc,sc); cr.translate(-g.cx,-g.cy)
