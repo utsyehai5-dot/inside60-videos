@@ -704,5 +704,26 @@
    "competition": 8,
    "loop": 8
   }
+ },
+ {
+  "id": "ep024-oil-tank",
+  "title": "Oil Crashed 6%. Here's What Your Tank Actually Saves ⛽ #shorts",
+  "status": "done",
+  "publish_at": "2026-12-13T02:00:00Z",
+  "uploaded_on": "2026-12-13T00:41:12Z",
+  "video_id": "PaAif-UyfEs",
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/38b12d8c1e89b95e761c987ee7cc3134a4c69fc0/vd/up/ep024-oil-tank.mp4",
+  "score": {
+   "hook": 8,
+   "topic": 8,
+   "retention": 8,
+   "visuals": 8,
+   "voice": 8,
+   "script": 8,
+   "title": 8,
+   "cover": 8,
+   "competition": 8,
+   "loop": 8
+  }
  }
 ]

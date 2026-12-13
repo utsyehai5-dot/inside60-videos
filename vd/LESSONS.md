@@ -264,3 +264,12 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 
 ## Views check (12 Dec 20:31 UTC, researcher run; daily cap 2/2 reached, nothing made)
 - yt-dlp 2026.12.06 returned no view counts (flat playlist = None, per-video = player error). Last known: Saylor 1.2K, rest < 300. Nothing near 10K expected.
+
+## Production notes (Ep 24, 13 Dec 2026, researcher run 00:31 UTC)
+- Wave: oil -6% on Fri 11 Dec (Brent -$5.41 to $84.77, lowest since Aug; Iran war risk premium fading). 100K+ < 48 h: Biz Tak 156K, Geo News 156K, MoneyControl Hindi 100K (+ Fox 57K, SAMAA 52K). Best Short ~8K (Geo headline) -> no "what does it mean for me" Short.
+- Angle: pump math. EIA rule $1/bbl ≈ 2.4 cents/gal -> $5 = 12 cents, $1.80 per 15-gal tank; crude ≈ half of pump price; rockets & feathers; AAA $4.20 (30 Oct) -> $3.46 (10 Dec); catch: war not over. Kept politics out (no names).
+- Checked and dropped: "pump hasn't caught up" — false this time (Brent -$33 since 30 Oct ≈ 79 cents by the rule, pump already -74 cents).
+- Skipped: Microsoft/Brad Smith 60-day cyber warning (CNN 2.9M but only 1 video at 100K+, story ~3 days old); MKBHD Cybercab bet (7 d old); AI-breaks-Bitcoin (6 d old, covered).
+- Engine: barrel(), pump(), rocket(), feather() + oi* visuals. 47.6 s.
+- Uploaded 00:41 UTC, publish 02:00 UTC. Month total 24 uploads (48 Zapier tasks). Daily 1/2 for 13 Dec. Note: API echoed publicStatsViewable true despite "false".
+- Views 13 Dec 00:35 UTC: Saylor 1.2K, Bitcoin warning 250, Musk vs Musk 184, 24/7 market 140, Huang $1 124, Neuralese 123, Gold/Fed 119, Musk robots 118, Nvidia deadline 101, Quantum 65, AI "A" 64, Earthquake 47, Data center 41, AI bank lock 40, Astra 36, Passport 35, OpenAI burn 35, Bolloré 28, Dead claims 28, Buffett 27, Nvidia China 23, Jobs 6. Subs 6. Nothing near 10K.
