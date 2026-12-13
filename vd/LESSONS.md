@@ -291,3 +291,7 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Views 13 Dec 12:35 UTC: Saylor 1.2K, Bitcoin warning 250, Musk vs Musk 184, 24/7 market 140, Huang $1 125, Neuralese 123, Gold/Fed 120, Musk robots 118, Nvidia deadline 101, Quantum 65, AI "A" 64, Earthquake 47, Astra 41, Data center 41, AI bank lock 40, Passport 35, OpenAI burn 35, Bolloré 28, Dead claims 28, Buffett 27, Nvidia China 23, Jobs 6, Oil 5. Subs 6.
 - Also checked: Amodei TIME Person of the Year (10 Dec, >48 h); Anthropic into Nasdaq-100 (no video at 100K); Ryanair 500K breach (only 1 at 100K+); Netanyahu ouster/oil (political, oil covered in Ep24).
 - Tooling: dhoond.py broken (yt-dlp "ytsearchdate" unsupported); curl results page + ytInitialData parse works (sp=CAMSAggD this week by views, EgIYAQ%3D%3D = Shorts).
+
+## Researcher run 13 Dec 16:31 UTC — daily cap 2/2 reached, nothing made (month 25 uploads)
+- Views: Saylor 1.2K, Bitcoin warning 250, Musk vs Musk 184, 24/7 market 140, Huang $1 125, Neuralese 123, Gold/Fed 120, Musk robots 118, Nvidia deadline 101, Quantum 65, AI "A" 64, Earthquake 47, Astra 41, Data center 41, AI bank lock 40, Passport 35, OpenAI burn 35, Bolloré 28, Dead claims 28, Buffett 27, Nvidia China 23, Jobs 6, Oil 5 (14.5 h), 401(k) 5 (2.5 h). Subs 6. Nothing near 10K.
+- Note: new Shorts (Oil, 401k) stall at ~5 views — the feed is not testing them; consider fewer, stronger uploads.
