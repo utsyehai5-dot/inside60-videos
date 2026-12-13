@@ -273,3 +273,8 @@ Quality gate: 10-point score card, every item ≥ 8, max 2 fix rounds, else canc
 - Engine: barrel(), pump(), rocket(), feather() + oi* visuals. 47.6 s.
 - Uploaded 00:41 UTC, publish 02:00 UTC. Month total 24 uploads (48 Zapier tasks). Daily 1/2 for 13 Dec. Note: API echoed publicStatsViewable true despite "false".
 - Views 13 Dec 00:35 UTC: Saylor 1.2K, Bitcoin warning 250, Musk vs Musk 184, 24/7 market 140, Huang $1 124, Neuralese 123, Gold/Fed 119, Musk robots 118, Nvidia deadline 101, Quantum 65, AI "A" 64, Earthquake 47, Data center 41, AI bank lock 40, Astra 36, Passport 35, OpenAI burn 35, Bolloré 28, Dead claims 28, Buffett 27, Nvidia China 23, Jobs 6. Subs 6. Nothing near 10K.
+
+## Researcher run 13 Dec 04:31 UTC — no wave, nothing made (daily 1/2, month 24 uploads)
+- Views: Saylor 1.2K, Bitcoin warning 250, Musk vs Musk 184, 24/7 market 140, Huang $1 125, Neuralese 123, Gold/Fed 120, Musk robots 118, Nvidia deadline 101, Quantum 65, AI "A" 64, Earthquake 47, Data center 41, AI bank lock 40, Astra 39, Passport 35, OpenAI burn 35, Bolloré 28, Dead claims 28, Buffett 27, Nvidia China 23, Jobs 6, Oil 2 (2.5 h). Nothing near 10K.
+- Checked & skipped: Maryland AI-cyberattack state of emergency (MBC 446K/337K, NBC4 156K, FOX5 117K) = same wave as Ep20 (covered, 28 views); Nvidia hair-dryer smuggling / Alice Huang (CNN 706K recap, core story 4-5 d old, Nvidia covered 3x); DeepSeek $250B IPO / OpenAI valuation (no video at 100K+); Serbia factory blast (tragedy, off-niche); Denise Coates $311M beach buy (Forbes 41K only).
+- Tooling: curl results page + ytInitialData parse (scratch yts.py) works for search; yt-dlp still no view counts.
