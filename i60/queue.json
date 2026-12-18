@@ -145,9 +145,12 @@
   {
     "slug": "s017-nuclear-reactor",
     "topic": "Nuclear reactor",
-    "status": "ready",
+    "status": "done",
     "publish_at": "2026-12-19T17:05:00Z",
-    "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/e5562aac3ebe3b2569600404ed1e6ba211911abc/i60/up/s017-nuclear-reactor.mp4"
+    "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/e5562aac3ebe3b2569600404ed1e6ba211911abc/i60/up/s017-nuclear-reactor.mp4",
+    "video_id": "X3U-6CuGcMM",
+    "uploaded_on": "2026-12-18",
+    "note": "YouTube reported publicStatsViewable=true despite false sent; untick like count in Studio if needed"
   },
   {
     "slug": "s018-car-brakes",
