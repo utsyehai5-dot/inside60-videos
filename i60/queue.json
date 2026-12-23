@@ -194,9 +194,12 @@
  {
   "slug": "s022-electric-car",
   "topic": "Electric car",
-  "status": "ready",
+  "status": "done",
   "publish_at": "2026-12-24T17:05:00Z",
-  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/4f002bd1ce19754a2e699eadf0c64119bf40ec46/i60/up/s022-electric-car.mp4"
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/4f002bd1ce19754a2e699eadf0c64119bf40ec46/i60/up/s022-electric-car.mp4",
+  "video_id": "ZkGn_v27deY",
+  "uploaded_on": "2026-12-23",
+  "note": "YouTube reported publicStatsViewable=true despite false sent; untick like count in Studio if needed"
  },
  {
   "slug": "s023-hybrid-car",
