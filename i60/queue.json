@@ -204,9 +204,12 @@
  {
   "slug": "s023-hybrid-car",
   "topic": "Hybrid car",
-  "status": "ready",
+  "status": "done",
   "publish_at": "2026-12-25T17:05:00Z",
-  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/713d80d9c3c7a21de72d57624db27335da7bdbc5/i60/up/s023-hybrid-car.mp4"
+  "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/713d80d9c3c7a21de72d57624db27335da7bdbc5/i60/up/s023-hybrid-car.mp4",
+  "video_id": "4X3Qt7NiUe4",
+  "uploaded_on": "2026-12-24",
+  "note": "YouTube reported publicStatsViewable=true despite false sent; untick like count in Studio if needed"
  },
  {
   "slug": "s024-spark-plug",
