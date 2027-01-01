@@ -269,9 +269,11 @@
   {
     "slug": "s030-submarine",
     "topic": "Submarine",
-    "status": "ready",
+    "status": "done",
     "publish_at": "2027-01-01T17:05:00Z",
-    "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/3d98d1ad72f65b90827895c2ec0f5f97322992e6/i60/up/s030-submarine.mp4"
+    "file_url": "https://raw.githubusercontent.com/utsyehai5-dot/inside60-videos/3d98d1ad72f65b90827895c2ec0f5f97322992e6/i60/up/s030-submarine.mp4",
+    "video_id": "I05E6h-afKM",
+    "uploaded_on": "2027-01-01"
   },
   {
     "slug": "s031-ship-propeller",
